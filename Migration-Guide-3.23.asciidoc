@@ -18,3 +18,18 @@ Some properties were renamed to simplify YAML configuration and prepare for futu
 - `quarkus.hibernate-orm.database.generation.halt-on-error` -> `quarkus.hibernate-orm.schema-management.halt-on-error`
 
 The old properties are deprecated but will be honored for a few versions before being dropped. We recommend moving to the new ones when you upgrade.
+
+== 3.23.1
+
+=== Kotlin Protobuf version
+
+Quarkus 3.21 added support for the Kotlin extension of Java gRPC.
+With this support however, protobuf-kotlin was given a protobuf v4 version, while we are using Protobuf v3 for Java.
+
+In 3.23.1, we downgraded protobuf-kotlin to v3 to make sure things are consistent.
+
+=== Elasticsearch container 8.18
+
+We usually don't upgrade container versions for Dev Services in micros but the version we were using (8.15) was causing issues with Apple M4 processors.
+
+In 3.23.1, we upgraded to 8.18.
