@@ -162,7 +162,7 @@ dependencies {
 
 === Upgrade to Hibernate Search 7.0
 
-The Quarkus extensions for Hibernate Search was upgraded to Hibernate Search 7.0.
+The Quarkus extensions for Hibernate Search were upgraded to Hibernate Search 7.0.
 
 Here are the most impactful changes:
 
