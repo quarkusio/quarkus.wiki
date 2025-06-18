@@ -7,6 +7,26 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
 
+= Hibernate ORM
+
+== Database versions checks
+
+The Hibernate ORM extension https://quarkus.io/version/main/guides/hibernate-orm#hibernate-dialect[checks the version of the database] on startup, to make sure its dialect was configured correctly.
+
+This check has been in place for several versions of Quarkus now, but Quarkus 3.25 improves the check to correctly handle some edge cases such as the version of SQL Server on Azure or the version of CockroachDB.
+
+Applications that were previously using workarounds to pass faulty version checks may start experiencing a version check failure on startup after the upgrade to Quarkus 3.25, in which case the datasource version (`quarkus.datasource.db-version`) needs to be updated.
+
+For example when configuring a CockroachDB datasource, Quarkus will now expect the _CockroachDB_ version to be set in `quarkus.datasource.db-version` (instead of the _PostgreSQL_ version previously).
+
+= Hibernate Reactive
+
+== Database versions checks
+
+The Hibernate Reactive extension now https://quarkus.io/version/main/guides/hibernate-orm#hibernate-dialect[checks the version of the database] on startup, just as the Hibernate ORM extension does, to make sure its dialect was configured correctly.
+
+Applications connecting to older or incompatible versions of their chosen database start experiencing a version check failure on startup, in which case the datasource version (`quarkus.datasource.db-version`) needs to be set explicitly.
+
 = OpenTelemetry metrics
 
 When OpenTelemetry metric is active, Quarkus produces HTTP server and JVM related metrics. 
