@@ -25,7 +25,7 @@ For example when configuring a CockroachDB datasource, Quarkus will now expect t
 
 The Hibernate Reactive extension now https://quarkus.io/version/main/guides/hibernate-orm#hibernate-dialect[checks the version of the database] on startup, just as the Hibernate ORM extension does, to make sure its dialect was configured correctly.
 
-Applications connecting to older or incompatible versions of their chosen database start experiencing a version check failure on startup, in which case the datasource version (`quarkus.datasource.db-version`) needs to be set explicitly.
+Applications connecting to older or incompatible versions of their chosen database may start experiencing a version check failure on startup, in which case the datasource version (`quarkus.datasource.db-version`) needs to be set explicitly.
 
 = OpenTelemetry metrics
 
