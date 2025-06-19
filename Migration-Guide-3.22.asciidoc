@@ -45,7 +45,9 @@ If you are using Stork and the REST Client, you will need to add an explicit dep
 
 == `ContextResolver` use with a lambda in REST Client
 
-Using a lambda to define a `ContextResolver` in a REST Client nows throws an `IllegalArgumentException`. This is done because the Quarkus unable to detetmine the generic type that is meant to be used (whereas previous versions fell back to using `Object`).
+Using a lambda to define a `ContextResolver` in a REST Client nows throws an `IllegalArgumentException`.
+
+This is done because Quarkus was unable to determine the generic type that is meant to be used (whereas previous versions fell back to using `Object`).
 
 == `QuarkusTransaction.isActive()` deprecated
 
@@ -53,9 +55,9 @@ The `QuarkusTransaction.isActive()` method is now deprecated as its semantic was
 
 We added a `getStatus()` method that should be used instead.
 
-== Deprecated `HttpAuthenticationMechanism` `getCredentialTransport` method removed
+== Deprecated `HttpAuthenticationMechanism.getCredentialTransport()` method removed
 
-Synchronous `HttpAuthenticationMechanism` `getCredentialTransport()` method which was deprecated and marked for removal since Quarkus 2.8 has now been removed.
+Synchronous `HttpAuthenticationMechanism.getCredentialTransport()` method which was deprecated and marked for removal since Quarkus 2.8 has now been removed.
 
 Implement `Uni<HttpCredentialTransport> getCredentialTransport(RoutingContext context)`, for example, `return Uni.createFrom().item(myHttpCredentialTransport);`
 
