@@ -18,29 +18,26 @@ The TLS registry extension has been reorganized to follow the structure proposed
 With this version, the deserialization support for JSON views gets documented and slightly changed.
 
 For example:
-```
-(1)
-
+[source,java]
+----
 @POST
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
 @JsonView(Views.Private.class)
-public RestResponse<User> create(User user) {
+public RestResponse<User> create(User user) { <1>
     return RestResponse.status(CREATED, user);
 }
 
-(2)
 @POST
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
-@JsonView(Views.Private.class)
+@JsonView(Views.Private.class) <2>
 public RestResponse<User> create(@JsonView(Views.Public.class) User user) {
     return RestResponse.status(CREATED, user);
 }
-```
-
-(1) The method parameter `user` was also deserialized using the `Views.Private` view.
-(2) The method parameter `user` was most likely to correctly use the expected `Views.Public` view for deserialization. For Serialization however, the `Views.Public` was also used, although the method is annoted with the `Views.Private` view.
+----
+<1> The method parameter `user` was also deserialized using the `Views.Private` view.
+<2> The method parameter `user` was most likely to correctly use the expected `Views.Public` view for deserialization. For Serialization however, the `Views.Public` was also used, although the method is annoted with the `Views.Private` view.
  
 
 The behaviour changed, so that now the deserialization is only influenced by the method parameter `@JsonView`. The serialization is now always only influenced by the method (or class level) `@JsonView`.
