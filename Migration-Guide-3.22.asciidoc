@@ -63,4 +63,4 @@ Implement `Uni<HttpCredentialTransport> getCredentialTransport(RoutingContext co
 
 == Gradle
 
-The gradle tasks `testNative` and `quarkusIntTest` both no longer depend on the `test` task. These tasks now only execute native and ntegration tests, respectively.
+The gradle tasks `testNative` and `quarkusIntTest` both no longer depend on the `test` task. These tasks now only execute native and integration tests, respectively.
