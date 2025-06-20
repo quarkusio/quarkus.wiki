@@ -19,6 +19,8 @@ Some properties were renamed to simplify YAML configuration and prepare for futu
 
 The old properties are deprecated but will be honored for a few versions before being dropped. We recommend moving to the new ones when you upgrade.
 
+== Native image
+
 === Integration tests
 
 The long deprecated `quarkus.test.native-image-profile` configuration property has been removed. Users should use `quarkus.test.integration-test-profile` instead
