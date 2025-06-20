@@ -19,6 +19,10 @@ Some properties were renamed to simplify YAML configuration and prepare for futu
 
 The old properties are deprecated but will be honored for a few versions before being dropped. We recommend moving to the new ones when you upgrade.
 
+=== Integration tests
+
+The long deprecated `quarkus.test.native-image-profile` configuration property has been removed. Users should use `quarkus.test.integration-test-profile` instead
+
 == 3.23.1
 
 === Kotlin Protobuf version
@@ -33,7 +37,3 @@ In 3.23.1, we downgraded protobuf-kotlin to v3 to make sure things are consisten
 We usually don't upgrade container versions for Dev Services in micros but the version we were using (8.15) was causing issues with Apple M4 processors.
 
 In 3.23.1, we upgraded to 8.18.
-
-=== Integration tests
-
-The long deprecated `quarkus.test.native-image-profile` configuration property has been removed. Users should use `quarkus.test.integration-test-profile` instead
