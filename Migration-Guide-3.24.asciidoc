@@ -21,9 +21,11 @@ Refer to the https://docs.jboss.org/hibernate/orm/7.0/migration-guide/migration-
 
 === API changes
 
-* https://docs.jboss.org/hibernate/orm/7.0/migration-guide/migration-guide.html#defer-to-jpa[Various deprecated `Session` methods have been removed (or, in some cases, deprecated) in favor of JPA equivalents]. In particular: `load(...)` => `getReference(...)` (no lock options) / `find(...)` (with lock options), `get(...)` => `find(...)`, `delete(...)` => `remove(...)`, `save(...)` => `persist(...)`, `update(...)` => `merge(...)`, `saveOrUpdate(...)` => `persist` (new entity)/`merge` (persisted, then detached entity).
+* https://docs.jboss.org/hibernate/orm/7.0/migration-guide/migration-guide.html#defer-to-jpa[Various deprecated `Session` methods have been removed (or, in some cases, deprecated) in favor of JPA equivalents]. In particular:
+  * :gear: :white_check_mark: : `load(...)` without a lock option => `getReference(...)`, `get(...)` => `find(...)`, `delete(...)` => `remove(...)`, `save(...)` => `persist(...)`, `update(...)` => `merge(...)`
+  * `load(...)` with a lock option => `find(...)`, `saveOrUpdate(...)` => `persist` (new entity) / `merge` (persisted, then detached entity).
 * https://docs.jboss.org/hibernate/orm/7.0/migration-guide/migration-guide.html#removal-annotations[Various deprecated annotations have been removed in favor of JPA equivalents]. In particular: `@Table` = `@jakarta.persistence.Table`, `@Where`/`@WhereJoinTable` => `@SQLRestriction`/`@SQLJoinTableRestriction`, `@OrderBy` => `@SQLOrder` or `@jakarta.persistence.OrderBy`, `@Index` => `@jakarta.persistence.Index`, `@IndexColumn` => `@OrderColumn`.
-* Hibernate's `@Cascade` and `CascadeType` are deprecated in favor of JPA equivalents (e.g. `@OneToMany(cascade = ...)`).
+* :gear: :white_check_mark: (in part): Hibernate's `@Cascade` and `CascadeType` are deprecated in favor of JPA equivalents (e.g. `@OneToMany(cascade = ...)`). 
 * https://docs.jboss.org/hibernate/orm/7.0/migration-guide/migration-guide.html#proxy-annotation[Proxy customization changed significantly]. If you were using `@Proxy, consider `@ConcreteProxy` instead, or taking advantage of `Session#getReference`/`Hibernate#unproxy` as necessary.
 * https://docs.jboss.org/hibernate/orm/7.0/migration-guide/migration-guide.html#misc-api[`org.hibernate.Metamodel` was removed] in favor of `org.hibernate.metamodel.model.domain.JpaMetamodel`.
 * https://docs.jboss.org/hibernate/orm/7.0/migration-guide/migration-guide.html#usertype[`UserType` and `CompositeType` had some method signature change] to no longer refer to internal/SPI types.
@@ -75,6 +77,20 @@ Some pluggable components, that are potentially retrieved before CDI is initiali
 * `org.hibernate.envers.RevisionListener`
 
 If you need to provide a custom implementation of such components, and need access to CDI within that implementation, consider retrieving other beans when first needed, using `Arc.container().instance(OtherBean.class).get()`.
+
+== Hibernate Reactive
+
+=== Upgrade to Hibernate Reactive 3.0
+
+The Quarkus extension for Hibernate Reactive was upgraded to Hibernate Reactive 3.0.
+
+Hibernate Reactive 3.0 is for the most part backwards-compatible with Hibernate Reactive 2.4, and comes with improvements and new features, [like Hibernate ORM does](https://docs.jboss.org/hibernate/orm/7.0/whats-new/whats-new.html).
+
+However, as with any major version, a few breaking changes are to be expected. You will find the breaking changes inherited from Hibernate ORM <<jakarta-persistence--hibernate-orm,above>>. Below are the ones that are specific to Hibernate Reactive.
+
+=== API changes
+
+* https://github.com/hibernate/hibernate-reactive/issues/1826[The `ReactiveIdentifierGenerator` API] changed in various ways. Implementations will need to be rewritten according to the new API.
  
 == Elasticsearch
 
