@@ -91,13 +91,8 @@ However, as with any major version, a few breaking changes are to be expected. Y
 === API changes
 
 * https://github.com/hibernate/hibernate-reactive/issues/1826[The `ReactiveIdentifierGenerator` API] changed in various ways. Implementations will need to be rewritten according to the new API.
- 
-== Elasticsearch
 
-Default connection pool sizes have been bumped https://hibernate.atlassian.net/issues/HSEARCH-5045[to provide a better experience with Hibernate Search], in particular when mass indexing:
-
-* `quarkus.elasticsearch.max-connections` now defaults to `40` instead of `20`.
-* `quarkus.elasticsearch.max-connections-per-route` now defaults to `20` instead of `10`.
+== Hibernate Search
 
 === Upgrade to Hibernate Search 8.0
 
@@ -116,6 +111,13 @@ Refer to the the https://docs.jboss.org/hibernate/search/8.0/migration/html_sing
 * Logging categories have been overhauled. See https://docs.jboss.org/hibernate/search/8.0/reference/en-US/html_single/#logging-categories-aggregated[here for a list of available categories]. In particular, the `org.hibernate.search.elasticsearch.request` logging category, used for logging every request sent to Elasticsearch, has been renamed to `org.hibernate.search.elasticsearch.client.request`.
 * Many Search DSL interfaces now have an extra `SR` type argument to accomodate for the new static metamodel. This mostly affects `*Step` interfaces which should generally not be imported in application code.
 * The format of mass indexing logs has changed -- for the better, as more information is presented in a more condensed format.
+ 
+== Elasticsearch
+
+Default connection pool sizes have been bumped https://hibernate.atlassian.net/issues/HSEARCH-5045[to provide a better experience with Hibernate Search], in particular when mass indexing:
+
+* `quarkus.elasticsearch.max-connections` now defaults to `40` instead of `20`.
+* `quarkus.elasticsearch.max-connections-per-route` now defaults to `20` instead of `10`.
 
 == Dev Services
 
