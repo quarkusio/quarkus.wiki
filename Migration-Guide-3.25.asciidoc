@@ -7,6 +7,16 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
 
+= Legacy config classes
+
+It not possible anymore to build extensions using legacy config classes and the `-AlegacyConfigRoot=true` extension annotation processor option (see https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.14#for-extension-developers for the details).
+
+Building such extensions will fail.
+
+Extensions are now required to use config interfaces annotated with `@ConfigMapping` (and `@ConfigRoot`).
+
+See the https://quarkus.io/blog/quarkus-3-19-1-released/#migration-to-configmapping[Quarkus 3.19 announcement] and the https://quarkus.io/blog/legacy-config-classes-sunsetting/[Sunsetting legacy config classes] blog post for the whole story.
+
 = Hibernate ORM
 
 == Database versions checks
