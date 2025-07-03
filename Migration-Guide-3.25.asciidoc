@@ -9,7 +9,7 @@ Items marked below with :gear: :white_check_mark: are automatically handled by h
 
 = Legacy config classes
 
-It not possible anymore to build extensions using legacy config classes and the `-AlegacyConfigRoot=true` extension annotation processor option (see https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.14#for-extension-developers for the details).
+It not possible anymore to build extensions using legacy config classes and the `-AlegacyConfigRoot=true` extension annotation processor option (see the https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.14#for-extension-developers[3.14 migration guide] for more details about why this option was introduced).
 
 Building such extensions will fail.
 
