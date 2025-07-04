@@ -78,6 +78,13 @@ Some pluggable components, that are potentially retrieved before CDI is initiali
 
 If you need to provide a custom implementation of such components, and need access to CDI within that implementation, consider retrieving other beans when first needed, using `Arc.container().instance(OtherBean.class).get()`.
 
+[[orm-db-versions]]
+=== Minimum database versions
+
+As with every new version of Hibernate ORM, the minimum required version of databases was bumped to the *oldest version still supported* by their respective vendor.
+
+See https://docs.jboss.org/hibernate/orm/7.0/dialect/dialect.html[here] for details on the current minimum versions.
+
 == Hibernate Reactive
 
 === Upgrade to Hibernate Reactive 3.0
@@ -91,6 +98,11 @@ However, as with any major version, a few breaking changes are to be expected. Y
 === API changes
 
 * https://github.com/hibernate/hibernate-reactive/issues/1826[The `ReactiveIdentifierGenerator` API] changed in various ways. Implementations will need to be rewritten according to the new API.
+
+=== Minimum database versions
+
+Hibernate Reactive has the same minimum database version requirements as Hibernate ORM.
+See <<orm-db-versions>> for details.
 
 == Hibernate Search
 
