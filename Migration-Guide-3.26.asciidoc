@@ -1,0 +1,19 @@
+:toc:
+
+[NOTE]
+====
+We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus update`] to update to a new version of Quarkus.
+
+Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
+====
+
+== Legacy config classes support is gone
+
+As https://quarkus.io/blog/legacy-config-classes-sunsetting/[announced previously], we retired the legacy config classes support in 3.26.
+
+This change should only affect extension maintainers.
+
+- `@ConfigRoot` should exclusively be used on interfaces in conjunction with `@ConfigMapping` - the deprecated attributes have also been removed
+- `@ConfigItem` has been dropped as it was only used for legacy config classes
+
+The extension annotation processor will also complain with an error if it encounters a legacy config class.
