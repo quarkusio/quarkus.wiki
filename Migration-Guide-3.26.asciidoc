@@ -10,7 +10,7 @@ Items marked below with :gear: :white_check_mark: are automatically handled by h
 == Legacy config classes support is gone
 
 As https://quarkus.io/blog/legacy-config-classes-sunsetting/[announced previously], we retired the legacy config classes support in 3.26.
-It was deprecated since 3.19.
+They were deprecated since https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.19#config-changes[3.19].
 
 This change should only affect extension maintainers.
 
@@ -19,7 +19,7 @@ This change should only affect extension maintainers.
 
 The extension annotation processor will also complain with an error if it encounters a legacy config class.
 
-The compatibility legacy config classes we kept in 3.19-3.25 are also gone:
+The https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.19#compatibility-layers[compatibility legacy config classes] we kept in 3.19-3.25 are also gone:
 
 - `GlobalDevServicesConfig`: use `DevServicesConfig` instead
 - `HttpConfiguration`: use `VertxHttpConfig` instead
