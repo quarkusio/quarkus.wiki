@@ -13,7 +13,7 @@ Items marked below with :gear: :white_check_mark: are automatically handled by h
 
 The Quarkus extension for Hibernate ORM was upgraded to Hibernate ORM 7.0 / Jakarta Persistence 3.2.
 
-Hibernate ORM 7.0 is for the most part backwards-compatible with Hibernate ORM 6.6, and comes with [many improvements and new features, as well as a switch from the LGPL license to ASL 2](https://docs.jboss.org/hibernate/orm/7.0/whats-new/whats-new.html).
+Hibernate ORM 7.0 is for the most part backwards-compatible with Hibernate ORM 6.6, and comes with https://docs.jboss.org/hibernate/orm/7.0/whats-new/whats-new.html[many improvements and new features, as well as a switch from the LGPL license to ASL 2].
 
 However, as with any major version, a few breaking changes are to be expected. Below are the ones most likely to affect existing applications.
 
