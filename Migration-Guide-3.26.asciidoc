@@ -10,6 +10,7 @@ Items marked below with :gear: :white_check_mark: are automatically handled by h
 == Legacy config classes support is gone
 
 As https://quarkus.io/blog/legacy-config-classes-sunsetting/[announced previously], we retired the legacy config classes support in 3.26.
+It was deprecated since 3.19.
 
 This change should only affect extension maintainers.
 
