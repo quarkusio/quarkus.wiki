@@ -17,3 +17,11 @@ This change should only affect extension maintainers.
 - `@ConfigItem` has been dropped as it was only used for legacy config classes
 
 The extension annotation processor will also complain with an error if it encounters a legacy config class.
+
+The compatibility legacy config classes we kept in 3.19-3.25 are also gone:
+
+- `GlobalDevServicesConfig`: use `DevServicesConfig` instead
+- `HttpConfiguration`: use `VertxHttpConfig` instead
+- `HttpBuildTimeConfig`: use `VertxHttpBuildTimeConfig` instead
+
+We recommend you base your extensions on 3.20 LTS now, and keep a maintenance branch for 3.15 LTS if you think it's required for your extension.
