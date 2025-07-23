@@ -9,6 +9,9 @@ Items marked below with :gear: :white_check_mark: are automatically handled by h
 
 == Legacy config classes support is gone
 
+As https://quarkus.io/blog/legacy-config-classes-sunsetting/[announced previously], we retired the legacy config classes support in 3.26.
+They were deprecated since https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.19#config-changes[3.19].
+
 This change is all about extension development BUT... you need all the extensions of your applications to be in line with this change.
 
 === For your application
@@ -19,8 +22,7 @@ You also need to fix your custom extensions and get them released and updated. S
 
 === For your extensions
 
-As https://quarkus.io/blog/legacy-config-classes-sunsetting/[announced previously], we retired the legacy config classes support in 3.26.
-They were deprecated since https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.19#config-changes[3.19].
+Your extensions need to be in compliance with this change:
 
 - `@ConfigRoot` should exclusively be used on interfaces in conjunction with `@ConfigMapping` - the deprecated attributes have also been removed
 - `@ConfigItem` has been dropped as it was only used for legacy config classes
@@ -33,4 +35,4 @@ The https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.19#compatibility
 - `HttpConfiguration`: use `VertxHttpConfig` instead
 - `HttpBuildTimeConfig`: use `VertxHttpBuildTimeConfig` instead
 
-We recommend you base your extensions on 3.20 LTS now, and keep a maintenance branch for 3.15 LTS if you think it's required for your extension.
+We recommend you base your extensions on 3.20 LTS from now on, and start a specific maintenance branch for 3.15 LTS if you think it's required for your extension.
