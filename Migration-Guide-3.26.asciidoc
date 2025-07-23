@@ -9,10 +9,18 @@ Items marked below with :gear: :white_check_mark: are automatically handled by h
 
 == Legacy config classes support is gone
 
+This change is all about extension development BUT... you need all the extensions of your applications to be in line with this change.
+
+=== For your application
+
+We already fixed all the Quarkiverse extensions: you need to upgrade to their latest versions.
+
+You also need to fix your custom extensions and get them released and updated. See the next paragraph for more details.
+
+=== For your extensions
+
 As https://quarkus.io/blog/legacy-config-classes-sunsetting/[announced previously], we retired the legacy config classes support in 3.26.
 They were deprecated since https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.19#config-changes[3.19].
-
-This change should only affect extension maintainers.
 
 - `@ConfigRoot` should exclusively be used on interfaces in conjunction with `@ConfigMapping` - the deprecated attributes have also been removed
 - `@ConfigItem` has been dropped as it was only used for legacy config classes
