@@ -41,7 +41,8 @@ We recommend you base your extensions on 3.20 LTS from now on, and start a speci
 
 === JSON mapper
 
-The default value of `quarkus.hibernate-orm.mapping.format.global` has changed to `fail`. 
+The default value of `quarkus.hibernate-orm.mapping.format.global` has changed to `fail`.
+
 If the application relies on persisting JSON/XML in the database via Hibernate ORM/Reactive the users should review their serialization/deserialization configuration. If there is no customization to the Quarkus' JSON/XML formatting, 
 it is possible to set `quarkus.hibernate-orm.mapping.format.global=ignore`, 
 this will result in bypassing these formatting facilities and relying on Hibernate ORM to configure the default serialization. 
