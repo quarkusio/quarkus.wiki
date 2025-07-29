@@ -36,3 +36,11 @@ The https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.19#compatibility
 - `HttpBuildTimeConfig`: use `VertxHttpBuildTimeConfig` instead
 
 We recommend you base your extensions on 3.20 LTS from now on, and start a specific maintenance branch for 3.15 LTS if you think it's required for your extension.
+
+== Hibernate ORM
+
+The default value of `quarkus.hibernate-orm.mapping.format.global` has changed to `fail`. 
+If the application relies on persisting JSON/XML in the database via Hibernate ORM/Reactive the users should review their serialization/deserialization configuration. If there is no customization to the Quarkus' JSON/XML formatting, 
+it is possible to set `quarkus.hibernate-orm.mapping.format.global=ignore`, 
+this will result in bypassing these formatting facilities and relying on Hibernate ORM to configure the default serialization. 
+Otherwise, implement the custom `FormatMapper` bean as described https://quarkus.io/guides/hibernate-orm#json_xml_serialization_deserialization[here].
