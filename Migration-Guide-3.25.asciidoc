@@ -183,3 +183,20 @@ These are the now available metrics when using OpenTelemetry Metrics:
 |Y
 
 |===
+
+= Micrometer
+
+We updated to Micrometer 1.15 and switch from the Prometheus Simple Client to the Prometheus v1 Client.
+
+It comes with some breaking changes:
+
+   -  Counters now use Longs instead of Doubles. 
+   Before: `"registry=\"prometheus\",status=\"200\",uri=\"/example/prime/{number}\"} 2.0 ` 
+   Now: `"registry=\"prometheus\",status=\"200\",uri=\"/example/prime/{number}\"} 2 ` 
+   -  `io.micrometer.prometheusmetrics.PrometheusMeterRegistry` must be used instead of the old `io.micrometer.prometheus.PrometheusMeterRegistry`
+   -  `io.prometheus.metrics.tracer.common.SpanContext` must be used instead of the old `io.prometheus.client.exemplars.ExemplarSampler`
+   - The new Prometheus client uses some reserved words that must not be used to name metrics, therefore some metrics were renamed. Some examples of reserved words and renamed metrics:
+      - `info`. Before: `jvm_info_total`. Now: `jvm_total`
+      - `duration`. Before: `http_server_requests_duration_seconds`. Now: `http_server_requests_seconds`
+   - Some metrics would display Tags ending in a comma (,). This tailing comma has now been removed. Example: `"hibernate_flushes_total{entityManagerFactory=\"<default>\",env=\"test\",env2=\"test\",registry=\"prometheus\",} 1.0"`
+   - It is no longer possible to create a metric generating Service Level Objectives and Percentiles at the same time. 
