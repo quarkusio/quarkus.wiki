@@ -50,7 +50,7 @@ For this reason, Quarkus 3.26 will now fail by default if:
 1. The application has a Hibernate mapping involving XML or JSON stored in the database.
 2. The XML or JSON serialization settings for the REST layer are customized.
 
-If you are in this case, you should review your your database serialization settings, as explained in the following subsections.
+If you are in this case, you should review your database serialization settings, as explained in the following subsections.
 
 ==== Jackson-based JSON serialization
 
