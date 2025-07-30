@@ -2,7 +2,7 @@
 
 ### Current version
 
-- [3.24](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.24)
+- [3.25](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.25)
 
 ---
 
