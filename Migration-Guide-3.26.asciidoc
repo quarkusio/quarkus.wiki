@@ -52,10 +52,6 @@ For this reason, Quarkus 3.26 will now fail by default if:
 
 If you are in this case, you should review your your database serialization settings, as explained in the following subsections.
 
-The default value of `quarkus.hibernate-orm.mapping.format.global` has changed to `fail`.
-
-See the following subsections for detailed instructions.
-
 ==== Jackson-based JSON serialization
 
 If the `ObjectMapper` customization applied in your application does not affect the format of the JSON stored in the database,
