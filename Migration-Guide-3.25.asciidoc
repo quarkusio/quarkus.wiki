@@ -186,7 +186,7 @@ These are the now available metrics when using OpenTelemetry Metrics:
 
 = Micrometer
 
-We updated to Micrometer 1.15 and switch from the Prometheus Simple Client to the Prometheus v1 Client.
+We updated to Micrometer 1.15 and switched from the Prometheus Simple Client to the Prometheus Client v1.
 
 It comes with some breaking changes:
 
