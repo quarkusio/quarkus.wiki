@@ -110,7 +110,7 @@ See <<orm-db-versions>> for details.
 
 The Quarkus extensions for Hibernate Search were upgraded to Hibernate Search 8.0.
 
-Hibernate ORM 8.0 is for the most part backwards-compatible with Hibernate Search 7.2, and comes with https://hibernate.org/search/releases/8.0/#whats-new[many improvements and new features], in particular a https://hibernate.org/search/releases/8.0/#static-metamodel[static metamodel]
+Hibernate Search 8.0 is for the most part backwards-compatible with Hibernate Search 7.2, and comes with https://hibernate.org/search/releases/8.0/#whats-new[many improvements and new features], in particular a https://hibernate.org/search/releases/8.0/#static-metamodel[static metamodel]
 
 However, as with any major version, a few breaking changes are to be expected.
 Below are the ones most likely to affect existing applications.
