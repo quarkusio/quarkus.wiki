@@ -37,6 +37,39 @@ The https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.19#compatibility
 
 We recommend you base your extensions on 3.20 LTS from now on, and start a specific maintenance branch for 3.15 LTS if you think it's required for your extension.
 
+== `.enable` -> `.enabled` in configuration properties :gear: :white_check_mark:
+
+We used to have a mix of configuration properties ending with `.enable` or `.enabled` depending on the extensions, even in Core.
+We made things consistent by using `.enabled` for all of them.
+
+`quarkus update` will take care of the update.
+
+The old properties are still supported and deprecated, please use the new ones.
+
+[cols="1,1", options="header"]
+|===
+|Deprecated property |new property
+
+|quarkus.log.console.enable |quarkus.log.console.enabled
+|quarkus.log.console.async.enable |quarkus.log.console.async.enabled
+|quarkus.log.file.enable |quarkus.log.file.enabled
+|quarkus.log.file.async.enable |quarkus.log.file.async.enabled
+|quarkus.log.syslog.enable |quarkus.log.syslog.enabled
+|quarkus.log.syslog.async.enable |quarkus.log.syslog.async.enabled
+|quarkus.log.socket.enable |quarkus.log.socket.enabled
+|quarkus.log.socket.async.enable |quarkus.log.socket.async.enabled
+|quarkus.snapstart.enable |quarkus.snapstart.enabled
+|quarkus.smallrye-health.ui.enable |quarkus.smallrye-health.ui.enabled
+|quarkus.smallrye-graphql.ui.enable |quarkus.smallrye-graphql.ui.enabled
+|quarkus.smallrye-openapi.enable |quarkus.smallrye-openapi.enabled
+|quarkus.swagger-ui.enable |quarkus.swagger-ui.enabled
+|===
+
+[NOTE]
+====
+For the `quarkus.log.\*` properties, the ``quarkus.log.handler.*."handlers-name".enable`` variants for named handlers are also affected.
+====
+
 == Hibernate ORM
 
 === JSON/XML mapping
