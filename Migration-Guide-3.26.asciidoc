@@ -72,6 +72,30 @@ For the `quarkus.log.\*` properties, the ``quarkus.log.handler.*."handlers-name"
 
 == Hibernate ORM
 
+=== Upgrade to Hibernate ORM 7.1
+
+The Quarkus extension for Hibernate ORM was upgraded to Hibernate ORM 7.1.
+
+Hibernate ORM 7.1 is for the most part backwards-compatible with Hibernate ORM 7.0. However, a few breaking changes are to be expected. Below are the ones most likely to affect existing applications.
+
+Refer to the https://docs.jboss.org/hibernate/orm/7.1/migration-guide/migration-guide.html[Hibernate ORM 7.1 migration guide] for more information.
+
+=== API changes
+
+* https://docs.jboss.org/hibernate/orm/7.1/migration-guide/migration-guide.html#lock-options[A few of the more problematic, deprecated features of `LockOptions` have been removed].
+* https://docs.jboss.org/hibernate/orm/7.1/migration-guide/migration-guide.html#session-getLobHelper[`Session#getLobHelper` was deprecated in favor of `Hibernate#getLobHelper`].
+
+[[orm-db-versions]]
+=== Minimum database versions
+
+As with every new version of Hibernate ORM, the minimum required version of databases was bumped to the *oldest version still supported* by their respective vendor. In particular:
+
+* IBM DB2: bumped minimum version from 10.5 to 11.1
+* MariaDB: bumped minimum version from 10.5 to 10.6
+* Microsoft SQL Server: bumped minimum version from 11.0 (2012) to 12.0 (2014)
+
+See https://docs.jboss.org/hibernate/orm/7.1/dialect/dialect.html[here] for details on the current minimum versions.
+
 === JSON/XML mapping
 
 In previous versions of Quarkus, the "format mappers" used by Hibernate to serialize JSON/XML stored in the dabatase, used to rely, by default, on the global serialization settings initially meant for the REST layer.
@@ -206,3 +230,21 @@ From here, you can either:
 Hibernate ORM uses, in which case you can remove the custom `FormatMapper` and then bypass the built-in mapper with `quarkus.hibernate-orm.mapping.format.global=ignore`, or alternatively, adapt the `FormatMapper` implementation to format XML according to your needs.
 
 For more information about the XML format changes, please refer to the Hibernate ORM's link:https://github.com/hibernate/hibernate-orm/blob/7.0/migration-guide.adoc#xml-formatmapper-changes[migration guide].
+
+== Hibernate Reactive
+
+=== Upgrade to Hibernate Reactive 3.1
+
+The Quarkus extension for Hibernate Reactive was upgraded to Hibernate Reactive 3.1.
+
+Hibernate Reactive 3.1 is backwards-compatible with Hibernate Reactive 3.0, with the exception of a few breaking changes inherited from Hibernate ORM and listed xref:#++hibernate-orm++[above].
+
+== Hibernate Search
+
+=== Upgrade to Hibernate Search 8.1
+
+The Quarkus extensions for Hibernate Search were upgraded to Hibernate Search 8.1.
+
+Hibernate Search 8.1 is backwards-compatible with Hibernate Search 8.0, apart from a few deprecations.
+
+Refer to the the https://docs.jboss.org/hibernate/search/8.1/migration/html_single/[Hibernate Search 8.1 migration guide] for more information.
