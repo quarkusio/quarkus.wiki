@@ -231,6 +231,16 @@ Hibernate ORM uses, in which case you can remove the custom `FormatMapper` and t
 
 For more information about the XML format changes, please refer to the Hibernate ORM's link:https://github.com/hibernate/hibernate-orm/blob/7.0/migration-guide.adoc#xml-formatmapper-changes[migration guide].
 
+
+=== MySQL/MariaDB storage engine
+
+Setting the MySQL/MariaDB storage engine through property `quarkus.hibernate-orm.dialect.storage-engine` has been deprecated. Use one of these configuration keys instead:
+
+```
+quarkus.hibernate-orm.dialect.mariadb.storage-engine=...
+quarkus.hibernate-orm.dialect.mysql.storage-engine=...
+```
+
 == Hibernate Reactive
 
 === Upgrade to Hibernate Reactive 3.1
