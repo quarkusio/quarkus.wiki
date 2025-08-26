@@ -12,6 +12,6 @@ Items marked below with :gear: :white_check_mark: are automatically handled by h
 The `quarkus.http.cors` configuration has been deprecated since Quarkus 3.19. It is now removed. Any references to this configuration must be moved to `quarkus.http.cors.enabled`.
 
 
-= Removed deprecated TLS configuration of SmallRye GraphQL clients `quarkus.smallrye-.cors`
+= Removed deprecated TLS configuration of SmallRye GraphQL clients
 
 The `key-store` and `trust-store` properties under` `quarkus.smallrye-graphql.client.CLIENT_NAME` have been deprecated since Quarkus 3.16 are now are removed. To configure TLS for GraphQL clients, users are expected to use the TLS extension (create a TLS configuration using `quarkus.tls` properties and declare GraphQL clients to use it).
