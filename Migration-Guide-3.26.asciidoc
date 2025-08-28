@@ -50,6 +50,7 @@ The old properties are still supported and deprecated, please use the new ones.
 |===
 |Deprecated property |new property
 
+|quarkus.keycloak.policy-enforcer.enable |quarkus.keycloak.policy-enforcer.enabled
 |quarkus.log.console.enable |quarkus.log.console.enabled
 |quarkus.log.console.async.enable |quarkus.log.console.async.enabled
 |quarkus.log.file.enable |quarkus.log.file.enabled
