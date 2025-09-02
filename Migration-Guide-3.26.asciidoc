@@ -259,3 +259,9 @@ The Quarkus extensions for Hibernate Search were upgraded to Hibernate Search 8.
 Hibernate Search 8.1 is backwards-compatible with Hibernate Search 8.0, apart from a few deprecations.
 
 Refer to the the https://docs.jboss.org/hibernate/search/8.1/migration/html_single/[Hibernate Search 8.1 migration guide] for more information.
+
+== Gradle
+
+In 3.26.2, we changed the working directory of `quarkusDev` and `quarkusRun` to be the root of the project.
+
+This is consistent with the Maven behavior and is a lot less error prone.
