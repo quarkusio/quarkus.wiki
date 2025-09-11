@@ -69,11 +69,11 @@ The gradle tasks `testNative` and `quarkusIntTest` both no longer depend on the 
 
 === Impact of blocking JDBC datasources
 
-Quarkus 3.22 makes it possible to use both Hibernate ORM (blocking) and Hibernate Reactive persistence unit in the same application.
+Quarkus 3.22 makes it possible to use both Hibernate ORM (blocking) and Hibernate Reactive persistence units in the same application.
 This should not impact existing applications, except in the following case.
 
 If you only used Hibernate Reactive with its corresponding datasource, but also have configured a named blocking JDBC datasource for other purposes, Hibernate ORM will now be enabled by default.
 Hibernate ORM's default persistence unit requires a datasource to be configured, otherwise your application will fail to start, so you will need to either:
 
-- Disable Hibernate ORM by setting [quarkus.hibernate-orm.blocking](https://quarkus.io/guides/hibernate-orm#quarkus-hibernate-orm_quarkus-hibernate-orm-blocking) to `false`, if you do not wish to use Hibernate ORM (blocking);
-- Configure the datasource used by the default Hibernate ORM (blocking) persistence unit via [quarkus.hibernate-orm.datasource](https://quarkus.io/guides/hibernate-orm#quarkus-hibernate-orm_quarkus-hibernate-orm-datasource).
+- Disable Hibernate ORM by setting https://quarkus.io/guides/hibernate-orm#quarkus-hibernate-orm_quarkus-hibernate-orm-blocking[`quarkus.hibernate-orm.blocking`] to `false`, if you do not wish to use Hibernate ORM (blocking);
+- Configure the datasource used by the default Hibernate ORM (blocking) persistence unit via https://quarkus.io/guides/hibernate-orm#quarkus-hibernate-orm_quarkus-hibernate-orm-datasource[`quarkus.hibernate-orm.datasource`].
