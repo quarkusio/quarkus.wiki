@@ -48,7 +48,7 @@ See https://quarkus.io/guides/hibernate-orm#persistence-unit-active for an examp
 
 Starting with this version of Quarkus, Hibernate Reactive persistence units that are deactivated will lead to a startup failure if Quarkus can detect they are used.
 
-See the <<hibernate-orm-inactive-fail-fast,datasources,similar migration guide entry for Hibernate ORM>> for more information.
+See the <<hibernate-orm-inactive-fail-fast,similar migration guide entry for Hibernate ORM>> for more information.
 
 == Hibernate Search
 
@@ -57,4 +57,4 @@ See the <<hibernate-orm-inactive-fail-fast,datasources,similar migration guide e
 
 Starting with this version of Quarkus, Hibernate Search mappings that are deactivated will lead to a startup failure if Quarkus can detect they are used.
 
-See the <<hibernate-orm-inactive-fail-fast,datasources,similar migration guide entry for Hibernate ORM>> for more information.
+See the <<hibernate-orm-inactive-fail-fast,similar migration guide entry for Hibernate ORM>> for more information.
