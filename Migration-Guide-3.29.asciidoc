@@ -58,3 +58,23 @@ See the <<hibernate-orm-inactive-fail-fast,similar migration guide entry for Hib
 Starting with this version of Quarkus, Hibernate Search mappings that are deactivated will lead to a startup failure if Quarkus can detect they are used.
 
 See the <<hibernate-orm-inactive-fail-fast,similar migration guide entry for Hibernate ORM>> for more information.
+
+[[hibernate-search-client-defaults]]
+=== Hibernate Search Elasticsearch client's defaults
+
+Quarkus changes the defaults for the following Elasticsearch client configuration properties:
+
+* `quarkus.hibernate-search-[orm|standalone].elasticsearch.max-connections` will be `40` by default, instead of `20`
+* `quarkus.hibernate-search-[orm|standalone].elasticsearch.max-connections-per-route` will be `20` by default, instead of `10`
+
+This is done to match the change in Hibernate Search itself that aims to prevent a potential consumption of
+all connections by the indexing queues, leaving no available connections for search requests.
+
+To keep the previous default Elasticsearch configuration, set the following configuration properties
+(pick either `orm` or `standalone` variant depending on the Hibernate Search extension used):
+
+[source,properties]
+----
+quarkus.hibernate-search-[orm|standalone].elasticsearch.max-connections=20
+quarkus.hibernate-search-[orm|standalone].elasticsearch.max-connections-per-route=10
+----
