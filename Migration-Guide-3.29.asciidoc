@@ -7,7 +7,6 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
 
-
 == Hibernate ORM
 
 [[hibernate-orm-inactive-fail-fast]]
@@ -41,6 +40,16 @@ In particular, consider injecting the problematic bean as an `InjectableInstance
 You can check whether that bean is active using `.getHandle().getBean().isActive().result()` on the `InjectableInstance`, and retrieve the bean instance using `InjectableInstance#get()`.
 See https://quarkus.io/guides/hibernate-orm#persistence-unit-active for an example of such a setup for `Session`.
 
+[[hibernate-orm-no-entity]]
+=== Hibernate ORM enabled even no entities are defined
+
+Quarkus will now start Hibernate ORM even if no Hibernate/JPA entities are defined, provided the Hibernate ORM extension is in the classpath and the persistence unit's datasource is configured (URL set, ...).
+This allows running native queries through Hibernate ORM in particular.
+
+To forcefully disable Hibernate ORM at build time even if the extension is in your classpath, set `quarkus.hibernate-orm.enabled` to `false`.
+
+To only prevent Hibernate ORM from starting at runtime (e.g. in certain deployments only), set `quarkus.hibernate-orm.active` or `quarkus.hibernate-orm."persistence-unit-name".active` to `false`.
+
 == Hibernate Reactive
 
 [[hibernate-reactive-inactive-fail-fast]]
@@ -49,6 +58,17 @@ See https://quarkus.io/guides/hibernate-orm#persistence-unit-active for an examp
 Starting with this version of Quarkus, Hibernate Reactive persistence units that are deactivated will lead to a startup failure if Quarkus can detect they are used.
 
 See the <<hibernate-orm-inactive-fail-fast,similar migration guide entry for Hibernate ORM>> for more information.
+
+
+[[hibernate-reactive-no-entity]]
+=== Hibernate Reactive enabled even no entities are defined
+
+Quarkus will now start Hibernate Reactive even if no Hibernate/JPA entities are defined, provided the Hibernate Reactive extension is in the classpath and the persistence unit's (reactive) datasource is configured (URL set, ...).
+This allows running native queries through Hibernate Reactive in particular.
+
+To forcefully disable Hibernate ORM/Reactive at build time even if the extension is in your classpath, set `quarkus.hibernate-orm.enabled` to `false`.
+
+To only prevent Hibernate ORM/Reactive from starting at runtime (e.g. in certain deployments only), set `quarkus.hibernate-orm.active` or `quarkus.hibernate-orm."persistence-unit-name".active` to `false`.
 
 == Hibernate Search
 
