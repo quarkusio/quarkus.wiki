@@ -101,4 +101,6 @@ quarkus.hibernate-search-[orm|standalone].elasticsearch.max-connections-per-rout
 
 == Qute
 
+=== `TemplateInstance#render()` now throws a `TemplateException` instead of the original runtime exception
+
 We fixed some cases where an error thrown from a section helper was not correctly propagated, i.e. rendering of a template could result in a timeout instead of a runtime exception. As a result, the methods that trigger rendering (such as `TemplateInstance#render()`) now throw a `TemplateException` with the original runtime exception as the cause instead of the runtime exception itself.
