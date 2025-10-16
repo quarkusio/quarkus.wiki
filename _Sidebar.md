@@ -16,6 +16,6 @@
 
 ### Next version in `main`
 
-- [3.29](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.29)
+- [3.30](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.30)
 
 ---
