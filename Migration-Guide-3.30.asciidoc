@@ -1,0 +1,14 @@
+:toc:
+
+[NOTE]
+====
+We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus update`] to update to a new version of Quarkus.
+
+Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
+====
+
+== Cache
+
+=== `CacheManagerInfoBuildItem` moved from SPI to the deployment module
+
+Extensions that produce a `CacheManagerInfoBuildItem` must change the import from `io.quarkus.cache.deployment.spi.CacheManagerInfoBuildItem` to `io.quarkus.cache.deployment.CacheManagerInfoBuildItem`.
