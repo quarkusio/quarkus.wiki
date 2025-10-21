@@ -22,8 +22,21 @@ Refer to the https://docs.jboss.org/hibernate/orm/7.0/migration-guide/migration-
 === API changes
 
 * https://docs.jboss.org/hibernate/orm/7.0/migration-guide/migration-guide.html#defer-to-jpa[Various deprecated `Session` methods have been removed (or, in some cases, deprecated) in favor of JPA equivalents]. In particular:
-** :gear: :white_check_mark: : `load(...)` without a lock option => `getReference(...)`, `get(...)` => `find(...)`, `delete(...)` => `remove(...)`, `save(...)` => `persist(...)`, `update(...)` => `merge(...)`
-** `load(...)` with a lock option => `find(...)`, `saveOrUpdate(...)` => `persist` (new entity) / `merge` (persisted, then detached entity).
+** :gear: :white_check_mark: : `load(...)` without a lock option => `getReference(...)`, `get(...)` => `find(...)`, `delete(...)` => `remove(...)`, `save(...)` => `persist(...)`
+** `update(...)` => `merge(...)`, `load(...)` with a lock option => `find(...)`, `saveOrUpdate(...)` => `persist` (new entity) / `merge` (persisted, then detached entity).
++
+[WARNING]
+====
+When migrating from `update`/`saveOrUpdate` to `merge`, be aware of the following differences:
+
+1. `merge` returns an entity instance attached to the persistence context.
++
+Make sure to use that entity and discard the one passed as an argument.
+2. `merge` may load the entity from the database to ensure proper merging.
++
+When using merge on many entities in succession, make sure to first load all entities in the session, for example using `Session#findMultiple`, to avoid any N+1 select problems.
+====
+
 * https://docs.jboss.org/hibernate/orm/7.0/migration-guide/migration-guide.html#removal-annotations[Various deprecated annotations have been removed in favor of JPA equivalents]. In particular: `@Table` = `@jakarta.persistence.Table`, `@Where`/`@WhereJoinTable` => `@SQLRestriction`/`@SQLJoinTableRestriction`, `@OrderBy` => `@SQLOrder` or `@jakarta.persistence.OrderBy`, `@Index` => `@jakarta.persistence.Index`, `@IndexColumn` => `@OrderColumn`.
 * :gear: :white_check_mark: (in part): Hibernate's `@Cascade` and `CascadeType` are deprecated in favor of JPA equivalents (e.g. `@OneToMany(cascade = ...)`). 
 * https://docs.jboss.org/hibernate/orm/7.0/migration-guide/migration-guide.html#proxy-annotation[Proxy customization changed significantly]. If you were using `@Proxy, consider `@ConcreteProxy` instead, or taking advantage of `Session#getReference`/`Hibernate#unproxy` as necessary.
