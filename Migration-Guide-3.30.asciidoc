@@ -9,9 +9,9 @@ Items marked below with :gear: :white_check_mark: are automatically handled by h
 
 == JDBC
 
-=== Apache Derby removed
+=== Apache Derby support removed
 
-On 2025-10-10, the https://db.apache.org/derby/[Apache Derby] developers voted to retire the project into a read-only state (https://issues.apache.org/jira/browse/DERBY-7177[see this issue for more information]). Because the latest released Derby version supporting JDK 17 (10.16.1.1) introduces a https://github.com/advisories/GHSA-rcjc-c4pj-xxrp[CVS vulnerability] and the last released version (10.17.1.0) requires JDK 21 to run, the Quarkus team has decided to remove the components that integrate with Derby starting in this version. 
+On 2025-10-10, the https://db.apache.org/derby/[Apache Derby] developers voted to retire the project into a read-only state (https://issues.apache.org/jira/browse/DERBY-7177[see this issue for more information]). Because the latest released Derby version supporting JDK 17 (10.16.1.1) has a https://github.com/advisories/GHSA-rcjc-c4pj-xxrp[CVS vulnerability] and the last released version (10.17.1.0) requires JDK 21 to run, the Quarkus team has decided to remove the components that integrate with Derby starting with this version. 
 
 The following artifacts are no longer published: 
 ====
