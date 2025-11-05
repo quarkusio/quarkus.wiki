@@ -77,3 +77,8 @@ In preparation to the disappearance of the `db.connection_string` we've started 
 `server.address`
 `server.port`
 
+== Agroal
+
+### Breaking Changes
+
+The previously deprecated configuration `quarkus.datasource.jdbc.enable-metrics` has been removed and the newer configuration property `quarkus.datasource.jdbc.metrics.enabled` must be used instead to enable/disable Micrometer metrics.
