@@ -7,7 +7,11 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
 
-== JDBC
+== Agroal/JDBC
+
+### Breaking Changes
+
+The previously deprecated configuration `quarkus.datasource.jdbc.enable-metrics` has been removed and the newer configuration property `quarkus.datasource.jdbc.metrics.enabled` must be used instead to enable/disable Micrometer metrics.
 
 === Apache Derby support removed
 
@@ -76,9 +80,3 @@ In preparation to the disappearance of the `db.connection_string` we've started 
 `network.peer.port`
 `server.address`
 `server.port`
-
-== Agroal
-
-### Breaking Changes
-
-The previously deprecated configuration `quarkus.datasource.jdbc.enable-metrics` has been removed and the newer configuration property `quarkus.datasource.jdbc.metrics.enabled` must be used instead to enable/disable Micrometer metrics.
