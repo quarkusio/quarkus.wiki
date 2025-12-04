@@ -80,3 +80,9 @@ In preparation to the disappearance of the `db.connection_string` we've started 
 `network.peer.port`
 `server.address`
 `server.port`
+
+== Security
+
+=== Elytron Security Properties File
+
+The default hash algorithm have been updated from `md5` to `sha512`.
