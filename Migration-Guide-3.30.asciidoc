@@ -86,3 +86,8 @@ In preparation to the disappearance of the `db.connection_string` we've started 
 === Elytron Security Properties File
 
 The default hash algorithm have been updated from `md5` to `sha512`.
+
+== AOT
+
+Following the inclusion of https://github.com/quarkusio/quarkus/pull/50949[#50949], the generation of the AOT cache file is now using the simpler workflow specified in https://openjdk.org/jeps/514[JEP-514].
+Consequently, this feature now requires Java 25.
