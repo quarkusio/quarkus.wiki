@@ -21,6 +21,11 @@ The type used for HTTP requests was `io.vertx.core.http.HttpServerRequest`.
 In this release, this changes.
 The used type is now `io.vertx.ext.web.RoutingContext` and it is documented in both `RequestClassifier` and `RequestPrioritizer`.
 
+== Testcontainers
+
+Testcontainers has been updated to Testcontainers 2.0.
+Some artifacts have been renamed together with package names so you might have to adjust your applications if you are using Testcontainers directly.
+
 == Removed deprecated Amazon Lambda Testing module
 
 The Amazon Lambda Testing module `quarkus-test-amazon-lambda` and the `io.quarkus.amazon.lambda.test.LambdaClient`, which has been deprecated in Quarkus 2.3.0, have now been removed from Quarkus. If you are still using this method to test Amazon Lambdas, please move to using `RestAssured` instead: https://quarkus.io/guides/aws-lambda#live-coding-and-unitintegration-testing.
