@@ -24,9 +24,9 @@ There's a good chance we will skip the December release.
 
 ## 3.31 (Proposal)
 
-There's a good chance we will skip the December release so 3.31 will be release in January instead.
-
-- End of January 2026
+- Core CR1 on Jan 14th 2026
+- Core Final on Jan 21th 2026
+- Full Platform release (and official announcement) on Jan 28th 2026
 
 ## 3.30 (Proposal)
 
