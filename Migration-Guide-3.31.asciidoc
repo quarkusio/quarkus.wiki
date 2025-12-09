@@ -29,3 +29,7 @@ Some artifacts have been renamed together with package names so you might have t
 == Removed deprecated Amazon Lambda Testing module
 
 The Amazon Lambda Testing module `quarkus-test-amazon-lambda` and the `io.quarkus.amazon.lambda.test.LambdaClient`, which has been deprecated in Quarkus 2.3.0, have now been removed from Quarkus. If you are still using this method to test Amazon Lambdas, please move to using `RestAssured` instead: https://quarkus.io/guides/aws-lambda#live-coding-and-unitintegration-testing.
+
+== Renamed `io.quarkus.opentelemetry.runtime.tracing.intrumentation` package to `io.quarkus.opentelemetry.runtime.tracing.instrumentation` in the OpenTelemetry extension
+
+A typo in the package name was fixed in the `quarkus-opentelemetry` extension. If your application is consuming any of these classes, make sure they use the correct package name now.
