@@ -28,7 +28,7 @@ There's a good chance we will skip the December release.
 - Core Final on Jan 21th 2026
 - Full Platform release (and official announcement) on Jan 28th 2026
 
-## 3.30 (Proposal)
+## 3.30
 
 - Core CR1 on Nov 12th 2025
 - Core Final on Nov 19th 2025
