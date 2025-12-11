@@ -44,6 +44,8 @@ To avoid any confusion, we renamed all our existing `*-junit5*` artifacts to `*-
 Relocations are in place to make the transition easier for you.
 Also if you are using `quarkus update`, everything will be handled automatically.
 
+You might also be interested in https://docs.openrewrite.org/recipes/java/testing/junit6/junit5to6migration[OpenRewrite recipes to update from JUnit 5 to JUnit 6]. They are not applied automatically when running `quarkus update` as they are not Open Source.
+
 === Testcontainers 2
 
 Testcontainers has been updated to Testcontainers 2.0.
