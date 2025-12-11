@@ -7,6 +7,48 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
 
+== Major component upgrades
+
+== JUnit 6 :gear: :white_check_mark:
+
+We updated to JUnit 6 in place of JUnit 5.
+Please refer to the https://docs.junit.org/6.0.0/release-notes/[JUnit 6 release notes] for more information.
+
+To avoid any confusion, we renamed all our existing `*-junit5*` artifacts to `*-junit*`:
+
+|===
+|Old name |New name
+
+|quarkus-junit5
+|quarkus-junit
+
+|quarkus-junit5-component
+|quarkus-junit-component
+
+|quarkus-junit5-config
+|quarkus-junit-config
+
+|quarkus-junit5-internal
+|quarkus-junit-internal
+
+|quarkus-junit5-mockito
+|quarkus-junit-mockito
+
+|quarkus-junit5-mockito-config
+|quarkus-junit-mockito-config
+
+|io.quarkus.junit5:junit5-virtual-threads
+|io.quarkus.junit:junit-virtual-threads
+|===
+
+Relocations are in place to make the transition easier for you.
+Also if you are using `quarkus update`, everything will be handled automatically.
+
+=== Testcontainers 2
+
+Testcontainers has been updated to Testcontainers 2.0.
+Some Testcontainers artifacts have been renamed together with package names so you might have to adjust your applications if you are using Testcontainers directly.
+
 == Agroal/JDBC
 
 The default maximum size of the JDBC connection pool has been raised from 20 to 50, to be more in line with modern standards.
@@ -20,11 +62,6 @@ The type used for HTTP requests was `io.vertx.core.http.HttpServerRequest`.
 
 In this release, this changes.
 The used type is now `io.vertx.ext.web.RoutingContext` and it is documented in both `RequestClassifier` and `RequestPrioritizer`.
-
-== Testcontainers
-
-Testcontainers has been updated to Testcontainers 2.0.
-Some artifacts have been renamed together with package names so you might have to adjust your applications if you are using Testcontainers directly.
 
 == Removed deprecated Amazon Lambda Testing module
 
