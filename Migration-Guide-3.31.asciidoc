@@ -75,4 +75,4 @@ The typo in the `io.quarkus.opentelemetry.runtime.tracing.intrumentation` packag
 
 == Removed SmallRye Metrics
 
-The Smallrye Metrics extension was deprecated in 2022 and is now being removed from Quarkus. Please check https://quarkus.io/blog/quarkus-observability-roadmap-2023/[Quarkus Observability Roadmap 2023]
+The Smallrye Metrics extension was deprecated in 2022 and is now being removed from Quarkus. Please check https://quarkus.io/blog/quarkus-observability-roadmap-2023/[Quarkus Observability Roadmap 2023].
