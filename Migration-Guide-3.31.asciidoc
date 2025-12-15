@@ -72,3 +72,7 @@ The Amazon Lambda Testing module `quarkus-test-amazon-lambda` and the `io.quarku
 == Package name typo fixed in the OpenTelemetry extension
 
 The typo in the `io.quarkus.opentelemetry.runtime.tracing.intrumentation` package is now fixed to `io.quarkus.opentelemetry.runtime.tracing.instrumentation` in the OpenTelemetry extension. If your application is consuming any of these classes, make sure they use the correct package name now.
+
+== Removed SmallRye Metrics
+
+The Smallrye Metrics extension was deprecated in 2022 and is now being removed from Quarkus. Please check https://quarkus.io/blog/quarkus-observability-roadmap-2023/[Quarkus Observability Roadmap 2023]
