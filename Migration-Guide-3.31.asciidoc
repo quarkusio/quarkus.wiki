@@ -76,3 +76,50 @@ The typo in the `io.quarkus.opentelemetry.runtime.tracing.intrumentation` packag
 == Removed SmallRye Metrics
 
 The Smallrye Metrics extension was deprecated in 2022 and is now being removed from Quarkus. Please check https://quarkus.io/blog/quarkus-observability-roadmap-2023/[Quarkus Observability Roadmap 2023].
+
+== Security interceptors run before transaction interceptors
+
+Security CDI interceptors now run before transaction interceptors to ensure no attempt to allocate transaction resources is made before a security control check has succeeded.
+
+It might impact a `@PermissionChecker` implementation that itself relies on the current transaction started at the REST endpoint method which has both `@PermissionsAllowed` and `@Transactional` annotations. For example:
+
+```java
+@Path("/service")
+public class Service {
+
+@PermissionsAllowed("my-permission")
+@Transactional
+@GET
+public String get() {}
+
+}
+
+@ApplicationScoped
+public class PermissionCheckers {
+
+@PermissionChecker("my-permission")
+public boolean checkItInDB(...) {}
+}
+```
+
+In the above case, the `PermissionCheckers#checkItInDB` permission checker relies on a transaction started at the `Service#get` method level. This permission checker must complete for a `@PermissionsAllowed("my-permission")` permission control to succeed. However, since a `@PermissionsAllowed` security interceptor now runs before a transaction interceptor, the permission needs to have its own `@Transactional` annotation:
+
+
+```java
+@Path("/service")
+public class Service {
+
+@PermissionsAllowed("my-permission")
+@GET
+public String get() {}
+
+}
+
+@ApplicationScoped
+public class PermissionCheckers {
+
+@PermissionChecker("my-permission")
+@Transactional
+public boolean checkItInDB(...) {}
+}
+```
