@@ -9,7 +9,7 @@ Items marked below with :gear: :white_check_mark: are automatically handled by h
 
 == Major component upgrades
 
-== JUnit 6 :gear: :white_check_mark:
+=== JUnit 6 :gear: :white_check_mark:
 
 We updated to JUnit 6 in place of JUnit 5.
 Please refer to the https://docs.junit.org/6.0.0/release-notes/[JUnit 6 release notes] for more information.
@@ -50,6 +50,50 @@ You might also be interested in https://docs.openrewrite.org/recipes/java/testin
 
 Testcontainers has been updated to Testcontainers 2.0.
 Some Testcontainers artifacts have been renamed together with package names so you might have to adjust your applications if you are using Testcontainers directly.
+
+== Hibernate ORM
+
+=== Upgrade to Hibernate ORM 7.2
+
+The Quarkus extension for Hibernate ORM was upgraded to Hibernate ORM 7.2.
+
+Hibernate ORM 7.2 is for the most part backwards-compatible with Hibernate ORM 7.1, apart from a few changes affecting only advanced or infrequent use cases.
+
+Refer to the https://docs.jboss.org/hibernate/orm/7.2/migration-guide/[Hibernate ORM 7.2 migration guide] for more information.
+
+[[orm-db-versions]]
+=== Minimum database versions
+
+The minimum required version of databases did not change in Hibernate ORM 7.2.
+
+See https://docs.hibernate.org/orm/7.2/dialect/[here] for details on the current minimum versions.
+
+== Hibernate Reactive
+
+=== Upgrade to Hibernate Reactive 3.2
+
+The Quarkus extension for Hibernate Reactive was upgraded to Hibernate Reactive 3.2.
+
+Hibernate Reactive 3.2 is backwards-compatible with Hibernate Reactive 3.1, with the exception of a few breaking changes inherited from Hibernate ORM and listed xref:#++hibernate-orm++[above].
+
+== Hibernate Search
+
+=== Upgrade to Hibernate Search 8.2
+
+The Quarkus extensions for Hibernate Search were upgraded to Hibernate Search 8.2.
+
+Hibernate Search 8.2 is backwards-compatible with Hibernate Search 8.1, apart from a few deprecations.
+
+Refer to the the https://docs.hibernate.org/search/8.2/migration/html_single/[Hibernate Search 8.2 migration guide] for more information.
+
+== Dev Services
+
+Several Dev Services default images have been updated:
+
+* Elasticsearch from 9.1 to 9.2
+* OpenSearch from 3.1 to 3.3
+
+NOTE: You can configure Quarkus explicitly to use a specific image for each Dev Service, e.g. see https://quarkus.io/guides/elasticsearch-dev-services#configuring-the-image[here for Elasticsearch/OpenSearch].
 
 == Agroal/JDBC
 
