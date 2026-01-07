@@ -51,6 +51,8 @@ You might also be interested in https://docs.openrewrite.org/recipes/java/testin
 Testcontainers has been updated to Testcontainers 2.0.
 Some Testcontainers artifacts have been renamed together with package names so you might have to adjust your applications if you are using Testcontainers directly.
 
+The changes in artifact names are handled by `quarkus update`.
+
 === LZ4-java groupId change
 
 Quarkus has upgraded the https://github.com/yawkat/lz4-java[lz4-java] library to the new group ID. Instead of `org.lz4:lz4-java`, which is now abandoned and contains a https://github.com/advisories/ghsa-cmp6-m4wj-q63q[security vulnerability], Quarkus now uses `at.yawk.lz4:lz4-java`. If any library that your application adds on top uses the old LZ4-java, you should exclude it and use the new group ID instead.
