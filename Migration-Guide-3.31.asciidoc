@@ -96,6 +96,8 @@ Refer to the the https://docs.hibernate.org/search/8.2/migration/html_single/[Hi
 
 If you were using `System.getProperty` to query for `quarkus.http.port`, `quarkus.http.test-port`, or `test.url`, this will no longer work. Instead, use the Quarkus Config System as `ConfigProvider.getConfig().unwrap(SmallRyeConfig.class).getValue(...)` or use the new recommended way, the API `io.quarkus.vertx.http.HttpServer`, which can be injected in application classes or tests. Please check https://quarkus.io/guides/http-reference#listening-on-a-random-port.
 
+Removed the old legacy configuration properties `quarkus.https.port` and `quarkus.https.test-port`. Please use `quarkus.http.ssl-port` and `quarkus.http.test-ssl-port` instead.
+
 == Dev Services
 
 Several Dev Services default images have been updated:
