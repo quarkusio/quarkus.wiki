@@ -7,6 +7,57 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
 
+== Maven and Java 25
+
+[NOTE]
+====
+To our Gradle users, this should also be handled transparently for Gradle and doesn't require any changes in your project.
+
+If you see warnings from the JVM, please report them to us.
+====
+
+=== `<extensions>` :gear: :white_check_mark:
+
+Quarkus projects have been generated for quite a while with extensions enabled for the Quarkus Maven Plugin,
+but please make sure you have the `<extensions>true</extensions>` element in your Quarkus Maven Plugin configuration:
+
+[source,xml]
+----
+            <plugin>
+                <groupId>${quarkus.platform.group-id}</groupId>
+                <artifactId>quarkus-maven-plugin</artifactId>
+                <version>${quarkus.platform.version}</version>
+                <extensions>true</extensions>
+            </plugin>
+----
+
+=== Surefire/Failsafe configuration :gear: :white_check_mark:
+
+Quarkus 3.31 now supports Java 25 out of the box and to make sure we don't display warnings when running the tests, we need to pass additional arguments to the JVM when running the tests with Surefire and Failsafe.
+
+The good news is that we are passing the arguments automatically... except if you have a `<argLine>` already defined in your Surefire/Failsafe configuration, in which case, you need to pass an extra argument to the `<argLine>`.
+Even if you don't use `<argLine>` at the moment, we recommend that add it, so that you don't get hit by the problem if you want to adjust the `-Xmx` of your tests at some point.
+
+The Surefire configuration of a newly created project now looks like:
+
+[source,xml]
+----
+            <plugin>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>${surefire-plugin.version}</version>
+                <configuration>
+                    <argLine>@{argLine}</argLine> <1>
+                    <systemPropertyVariables>
+                        <java.util.logging.manager>org.jboss.logmanager.LogManager</java.util.logging.manager>
+                        <maven.home>${maven.home}</maven.home>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
+----
+<1> This property will automatically include the extra JVM parameters.
+
+If you already have `-Xmx256m` in your `<argLine>`, update it as follows: `<argLine>@{argLine} -Xmx256m</argLine>`.
+
 == New quarkus packaging and Maven lifecycle
 
 Quarkus 3.31 introduces a https://quarkus.io/blog/building-large-applications/#doing-less[new `quarkus` packaging and Maven lifecycle], that avoids running the `maven-jar-plugin`: it is useless given the Quarkus Maven Plugin generates the actual runner jars.
