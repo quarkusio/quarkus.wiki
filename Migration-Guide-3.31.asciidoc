@@ -7,6 +7,52 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
 
+== New quarkus packaging and Maven lifecycle
+
+Quarkus 3.31 introduces a https://quarkus.io/blog/building-large-applications/#doing-less[new `quarkus` packaging and Maven lifecycle], that avoids running the `maven-jar-plugin`: it is useless given the Quarkus Maven Plugin generates the actual runner jars.
+
+You don't have to migrate to this new packaging: your project will still work with the default `jar` packaging and its default lifecycle.
+
+But if you want to benefit from this build optimization, you can apply the following change to your project:
+
+[source,diff]
+----
+diff --git a/pom.xml b/pom.xml
+index 98660b8..3c60220 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -5,6 +5,7 @@
+     <groupId>org.acme</groupId>
+     <artifactId>your-app</artifactId>
+     <version>1.0.0-SNAPSHOT</version>
++    <packaging>quarkus</packaging> <1>
+
+     <properties>
+         <compiler-plugin.version>3.14.0</compiler-plugin.version>
+@@ -66,16 +67,6 @@
+                 <artifactId>quarkus-maven-plugin</artifactId>
+                 <version>${quarkus.platform.version}</version>
+                 <extensions>true</extensions> <2>
+-                <executions> <3>
+-                    <execution>
+-                        <goals>
+-                            <goal>build</goal>
+-                            <goal>generate-code</goal>
+-                            <goal>generate-code-tests</goal>
+-                            <goal>native-image-agent</goal>
+-                        </goals>
+-                    </execution>
+-                </executions>
+             </plugin>
+             <plugin>
+                 <artifactId>maven-compiler-plugin</artifactId>
+----
+<1> Use the `quarkus` packaging instead of the default `jar` packaging.
+<2> This is important and has been present in the generated projects for quite some time. Add it if not already there.
+<3> Drop the goals, they will be handled automatically and we don't want to run them twice.
+
+We do NOT automatically migrate your projects to this new packaging using `quarkus update` to stay on the safe side.
+
 == Major component upgrades
 
 === JUnit 6 :gear: :white_check_mark:
