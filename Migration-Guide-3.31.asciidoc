@@ -65,8 +65,8 @@ Quarkus 3.31 introduces a https://quarkus.io/blog/building-large-applications/#d
 Note that if you switch to this new `quarkus` packaging:
 
 - The `maven-quarkus-plugin` will assemble your Quarkus application as usual and produce the application jar(s)/Docker images you are used to
-- The `maven-jar-plugin` won't be run: the default `jar` file that was assembled won't be assembled - for Quarkus applications, it is not runnable anyway
-- The `maven-install-plugin` and `maven-deploy-plugin` won't be run: they used to install and deploy the default `jar` file in most cases.
+- The `maven-jar-plugin` won't be run: the default `jar` file that was assembled won't be assembled - for Quarkus applications using the default `fast-jar` packaging, it is not runnable anyway
+- The `maven-install-plugin` and `maven-deploy-plugin` won't be run: they used to install and deploy the default `jar` file when using the default `fast-jar` packaging.
 
 [TIP]
 ====
