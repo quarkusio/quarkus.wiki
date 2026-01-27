@@ -66,7 +66,15 @@ Note that if you switch to this new `quarkus` packaging:
 
 - The `maven-quarkus-plugin` will assemble your Quarkus application as usual and produce the application jar(s)/Docker images you are used to
 - The `maven-jar-plugin` won't be run: the default `jar` file that was assembled won't be assembled - for Quarkus applications, it is not runnable anyway
-- The `maven-install-plugin` and `maven-deploy-plugin` won't be run: they used to install and deploy the default `jar` file
+- The `maven-install-plugin` and `maven-deploy-plugin` won't be run: they used to install and deploy the default `jar` file in most cases.
+
+[TIP]
+====
+If you package an uber-jar, and want it installed and deployed, then you can:
+
+- either stick to the traditional `jar` packaging (and ideally, unbind the `maven-jar-plugin` manually)
+- or move to the `quarkus` packaging and add the `maven-install-plugin` and `maven-deploy-plugin` in your `pom.xml` file
+====
 
 You don't have to migrate to this new packaging: your project will still work with the default `jar` packaging and its default lifecycle.
 
