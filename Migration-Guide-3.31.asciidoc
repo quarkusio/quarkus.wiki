@@ -62,6 +62,12 @@ If you already have `-Xmx256m` in your `<argLine>`, update it as follows: `<argL
 
 Quarkus 3.31 introduces a https://quarkus.io/blog/building-large-applications/#doing-less[new `quarkus` packaging and Maven lifecycle], that avoids running the `maven-jar-plugin`: it is useless given the Quarkus Maven Plugin generates the actual runner jars.
 
+Note that if you switch to this new `quarkus` packaging:
+
+- The `maven-quarkus-plugin` will assemble your Quarkus application as usual and produce the application jar(s)/Docker images you are used to
+- The `maven-jar-plugin` won't be run: the default `jar` file that was assembled won't be assembled - for Quarkus applications, it is not runnable anyway
+- The `maven-install-plugin` and `maven-deploy-plugin` won't be run: they used to install and deploy the default `jar` file
+
 You don't have to migrate to this new packaging: your project will still work with the default `jar` packaging and its default lifecycle.
 
 But if you want to benefit from this build optimization, you can apply the following change to your project:
