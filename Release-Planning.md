@@ -22,7 +22,7 @@ There's a good chance we will skip the December release.
 - End of February 2026
 - Feature freeze for next LTS
 
-## 3.31 (Proposal)
+## 3.31
 
 - Core CR1 on Jan 14th 2026
 - Core Final on Jan 21st 2026
