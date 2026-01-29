@@ -17,7 +17,7 @@ Discussions about the release planning in relation to the Quarkus Platform are t
 
 ## 3.32 (Proposal)
 
-** Feature freeze for 3.33 LTS **
+**Feature freeze for 3.33 LTS**
 
 - Core CR1 on Feb 11th 2026 - Feature freeze for 3.33 LTS
 - Core Final on Feb 18th 2026
