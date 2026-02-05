@@ -118,7 +118,7 @@ index 98660b8..3c60220 100644
 
 We do NOT automatically migrate your projects to this new packaging using `quarkus update` to stay on the safe side.
 
-== TLS
+== TLS v1.3 only by default
 
 By default, the TLS registry is now configured to only support TLS v1.3.
 
