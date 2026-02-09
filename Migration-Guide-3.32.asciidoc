@@ -1,0 +1,17 @@
+:toc:
+
+[NOTE]
+====
+We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus update`] to update to a new version of Quarkus.
+
+Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
+====
+
+## For extension developers
+
+### List<BuildItem> immutable
+
+We used to return a mutable copy of list of build items when consuming a `MultiBuildItem` in a `@BuildStep`.
+We decided to return an immutable list instead and avoid the copy.
+
+If you want to sort this list, copy it, or use a `stream().sorted()`.
