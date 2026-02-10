@@ -15,3 +15,7 @@ We used to return a mutable copy of list of build items when consuming a `MultiB
 We decided to return an immutable list instead and avoid the copy.
 
 If you want to sort this list, copy it, or use a `stream().sorted()`.
+
+### Datasource Dev Services 
+
+The datasource Dev Services have been converted to use the https://quarkus.io/blog/new-dev-services-api/[new Dev Services model]. This changed the `io.quarkus.datasource.deployment.spi` SPI. If you're producing a `DevServicesDatasourceProviderBuildItem` in your extension, the parameters used to construct it have changed. See the https://github.com/quarkusio/quarkus/pull/52413/changes[MS SQL] conversion for an example of what to do. Be aware that if the Dev Service depends on resource lookups in the `start()` method, it will need to re-use the thread context classloader from the container creation step (a fix for this is coming shortly).
