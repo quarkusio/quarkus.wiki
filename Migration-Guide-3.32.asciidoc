@@ -7,6 +7,10 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
 
+## Apicurio Registry
+
+Apicurio Registry was updated to a new major version, Apicurio Registry 3.
+
 ## For extension developers
 
 ### List<BuildItem> immutable
