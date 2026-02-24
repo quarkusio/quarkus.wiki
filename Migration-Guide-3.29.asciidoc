@@ -41,7 +41,7 @@ You can check whether that bean is active using `.getHandle().getBean().isActive
 See https://quarkus.io/guides/hibernate-orm#persistence-unit-active for an example of such a setup for `Session`.
 
 [[hibernate-orm-no-entity]]
-=== Hibernate ORM enabled even no entities are defined
+=== Hibernate ORM enabled even when no entities are defined
 
 Quarkus will now start Hibernate ORM even if no Hibernate/JPA entities are defined, provided the Hibernate ORM extension is in the classpath and the persistence unit's datasource is configured (URL set, ...).
 This allows running native queries through Hibernate ORM in particular.
@@ -61,7 +61,7 @@ See the <<hibernate-orm-inactive-fail-fast,similar migration guide entry for Hib
 
 
 [[hibernate-reactive-no-entity]]
-=== Hibernate Reactive enabled even no entities are defined
+=== Hibernate Reactive enabled even when no entities are defined
 
 Quarkus will now start Hibernate Reactive even if no Hibernate/JPA entities are defined, provided the Hibernate Reactive extension is in the classpath and the persistence unit's (reactive) datasource is configured (URL set, ...).
 This allows running native queries through Hibernate Reactive in particular.
