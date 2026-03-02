@@ -1,0 +1,19 @@
+:toc:
+
+[NOTE]
+====
+We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus update`] to update to a new version of Quarkus.
+
+Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
+====
+
+== Major component upgrades
+
+=== REST Assured
+
+We updated to REST Assured 6.0.
+
+== Groovy
+
+Following the REST Assured upgrade, we made Groovy artifacts parent first.
+If you have some strange Groovy-related class loader issues, please report them.
