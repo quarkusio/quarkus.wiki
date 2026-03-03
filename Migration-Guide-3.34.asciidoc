@@ -17,3 +17,10 @@ We updated to REST Assured 6.0.
 
 Following the REST Assured upgrade, we made Groovy artifacts parent first.
 If you have some strange Groovy-related class loader issues, please report them.
+
+== Micrometer Prometheus registry
+
+Registering the same metrics with different tags will throw an exception from now on. Before, the second metric was being silently dropped, causing confusion. 
+
+Please use https://docs.micrometer.io/micrometer/reference/concepts/meter-provider.html[MeterProvider] to delay meter registration and avoid duplicating the registration.
+
