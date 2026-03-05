@@ -12,8 +12,9 @@ Discussions about the release planning in relation to the Quarkus Platform are t
 
 ## 3.33 LTS (Proposal)
 
-- End of March 2026
-- Branched from 3.32
+- Core CR1 on Mar 11th 2026
+- Core Final on Mar 18th 2026
+- Full Platform release (and official announcement) on Mar 25th 2026
 
 ## 3.32 (Proposal)
 
