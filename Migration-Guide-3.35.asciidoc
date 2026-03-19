@@ -1,0 +1,18 @@
+:toc:
+
+[NOTE]
+====
+We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus update`] to update to a new version of Quarkus.
+
+Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
+====
+
+== Quarkus REST
+
+=== Methods annotated with `@Transactional` are no longer automatically considered blocking by Quarkus
+
+Removed forced dispatch to the worker thread when a resource endpoint is annotated with `@Transactional`. Such endpoints now rely on the default behavior: check on the return type (event loop if it returns a `Uni<T>`, otherwise worker thread).
+
+If a method is blocking but returns a `Uni<T>`, it requires an explicit `@Blocking` annotation.
+
+This change was necessary to support `@Transactional` in Hibernate Reactive; see https://github.com/quarkusio/quarkus/pull/51063
