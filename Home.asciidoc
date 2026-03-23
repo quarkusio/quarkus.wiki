@@ -30,3 +30,16 @@ LTS maintenance releases have https://github.com/quarkusio/quarkus/wiki/LTS-Rele
 ## Extension maintainers
 
 Looking for the maintainers of a particular extension? Here you go: https://github.com/quarkusio/quarkus/blob/master/MAINTAINERS.adoc .
+
+## GitHub Actions
+
+In the `quarkusio` org, we plan to have an approve list of actions you can use in your GitHub Actions workflows.
+
+This list will be extremely limited by default and we will need a VERY good reason to extend it.
+We might allow actions from very trusted vendors (and even that will have to be discussed) but definitely not actions coming from individuals.
+
+This is to reduce our exposure to supply chain attacks.
+
+The plan is to enforce these restrictions on April 30th.
+
+Our https://github.com/quarkusio/quarkus/wiki/GitHubActions[GitHub Actions] page contains more information about this initiative.
