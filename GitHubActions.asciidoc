@@ -1,0 +1,47 @@
+In the `quarkusio` org, we plan to have an approve list of actions you can use in your GitHub Actions workflows.
+
+This list will be extremely limited by default and we will need a VERY good reason to extend it.
+We might allow actions from very trusted vendors (and even that will have to be discussed) but definitely not actions coming from individuals.
+
+This is to reduce our exposure to supply chain attacks.
+
+The plan is to enforce these restrictions on April 30th.
+
+@gsmet will coordinate this initiative so if you have a question, contact him.
+
+== Actions that we consider safe enough
+
+Are considered safe the following actions/prefixes:
+
+* `actions/*`
+* `quarkusio/*`
+* `azure/*`
+* `dependabot/*`
+* `docker/*`
+
+== Actions that requires clarification
+
+We are not sure how safe these actions are and if we need to find alternatives, people using them should reach out to us:
+
+* `container-tools/kind-action`
+
+== Actions that will for sure go away and alternatives
+
+This list is non exhaustive and will be amended in the future.
+
+If you have tips on how to replace a specific action, please contribute.
+
+[options="header"]
+|===
+|Action |Alternative
+
+|`actions-cool/maintain-one-comment` |use our own, see https://github.com/quarkusio/quarkusio.github.io/blob/main/.github/workflows/preview.yml#L46-L70
+|`ad-m/github-push-action` |use `gh` CLI
+|`christian-korneck/delete-run-artifacts-action` | not sure what it is used for, needs an alternative
+|`crazy-max/ghaction-import-gpg` | in most cases, `setup-java` now handles that fine. If not covered, please raise an issue
+|`dawidd6/action-download-artifact` | the standard upload-artifact/download-artifact should have all the features we need nowadays, if not, please raise an issue
+|`dcarbone/install-yq-action`  | if I'm not mistaken, yq is now available on action runners by default, if not it should be easy to install with apt
+|`peter-evans/create-pull-request` | use gh CLI
+|===
+
+== List of actions per repositories
