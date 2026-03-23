@@ -18,12 +18,19 @@ Are considered safe the following actions/prefixes:
 * `azure/*`
 * `dependabot/*`
 * `docker/*`
+* `graalvm/*`
+* `gradle/*`
+* `jbangdev/*`
 
 == Actions that requires clarification
 
 We are not sure how safe these actions are and if we need to find alternatives, people using them should reach out to us:
 
 * `container-tools/kind-action`
+* `huang195/actions-install-istio` - this one, I'm pretty sure I want to drop but I don't know if we need an alternative
+* `ilammy/msvc-dev-cmd` - I'm not sure what this one does but I'm pretty sure we should drop it too
+* `ishworkh/container-image-artifact-download/upload` - a bit worried about these ones too
+* `JamesIves/github-pages-deploy-action` - do we actually need an external action for that?
 
 == Actions that will for sure go away and alternatives
 
@@ -41,6 +48,7 @@ If you have tips on how to replace a specific action, please contribute.
 |`crazy-max/ghaction-import-gpg` | in most cases, `setup-java` now handles that fine. If not covered, please raise an issue
 |`dawidd6/action-download-artifact` | the standard upload-artifact/download-artifact should have all the features we need nowadays, if not, please raise an issue
 |`dcarbone/install-yq-action`  | if I'm not mistaken, yq is now available on action runners by default, if not it should be easy to install with apt
+|`errata-ai/vale-action` | I think we are not using this anymore? I plan to drop it.
 |`peter-evans/create-pull-request` | use gh CLI
 |===
 
