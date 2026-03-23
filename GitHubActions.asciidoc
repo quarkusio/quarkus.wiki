@@ -11,7 +11,7 @@ The plan is to enforce these restrictions on April 30th.
 
 == Actions that we consider safe enough
 
-Are considered safe the following actions/prefixes:
+Are considered safe the following actions:
 
 * `actions/*`
 * `quarkusio/*`
@@ -21,6 +21,14 @@ Are considered safe the following actions/prefixes:
 * `graalvm/*`
 * `gradle/*`
 * `jbangdev/*`
+* `jreleaser/*`
+* `manusa/*` - but I wonder if these should be moved to an official org?
+* `oracle-actions/*`
+* `quarkiverse/*`
+* `redhat-actions/*`
+* `ruby/setup-ruby`
+
+Note that I will probably not allow the whole prefix but rather point to the current actions we are using (except for `actions/*` and `quarkusio/*`)
 
 == Actions that requires clarification
 
@@ -31,6 +39,11 @@ We are not sure how safe these actions are and if we need to find alternatives, 
 * `ilammy/msvc-dev-cmd` - I'm not sure what this one does but I'm pretty sure we should drop it too
 * `ishworkh/container-image-artifact-download/upload` - a bit worried about these ones too
 * `JamesIves/github-pages-deploy-action` - do we actually need an external action for that?
+* `limjh16/jekyll-action-ts` - I think we should probably use Jekyll right away
+* `peaceiris/actions-gh-pages` - we need to clarify why this is used and I would be for dropping it
+* `sibiraj-s/action-eslint` - we need to clarify why this is used and I would be for dropping it
+* `softprops/action-gh-release` - we need to clarify why this is used and I would be for dropping it
+* `stefanzweifel/git-auto-commit-action` - we need to clarify why this is used and I would be for dropping it
 
 == Actions that will for sure go away and alternatives
 
@@ -53,3 +66,168 @@ If you have tips on how to replace a specific action, please contribute.
 |===
 
 == List of actions per repositories
+
+Please have a look at this list if you are a maintainer of a repository under the `quarkusio` org.
+
+```
+--- actions-cool/maintain-one-comment ---
+  quarkusio/quarkus-workshops
+
+--- ad-m/github-push-action ---
+  quarkusio/resteasy-reactive-testsuite
+
+--- Azure/docker-login ---
+  quarkusio/registry.quarkus.io
+
+--- azure/setup-helm ---
+  quarkusio/search.quarkus.io
+
+--- Azure/static-web-apps-deploy ---
+  quarkusio/quarkus-super-heroes
+
+--- christian-korneck/delete-run-artifacts-action ---
+  quarkusio/quarkus-super-heroes
+
+--- container-tools/kind-action ---
+  quarkusio/quarkus
+
+--- crazy-max/ghaction-import-gpg ---
+  quarkusio/code.quarkus.io
+
+--- dawidd6/action-download-artifact ---
+  quarkusio/quarkus-workshops
+
+--- dcarbone/install-yq-action ---
+  quarkusio/quarkus-devtools-compat
+  quarkusio/quarkus-updates
+
+--- dependabot/fetch-metadata ---
+  quarkusio/quarkus-super-heroes
+  quarkusio/spring-quarkus-perf-comparison
+
+--- docker/build-push-action ---
+  quarkusio/quarkus-super-heroes
+  quarkusio/spring-quarkus-perf-comparison
+
+--- docker/login-action ---
+  quarkusio/quarkus
+  quarkusio/quarkus-super-heroes
+  quarkusio/search.quarkus.io
+  quarkusio/spring-quarkus-perf-comparison
+
+--- docker/setup-buildx-action ---
+  quarkusio/quarkus-super-heroes
+  quarkusio/spring-quarkus-perf-comparison
+
+--- docker/setup-qemu-action ---
+  quarkusio/quarkus-super-heroes
+  quarkusio/spring-quarkus-perf-comparison
+
+--- dorny/test-reporter ---
+  quarkusio/quarkus-devtools-compat
+
+--- errata-ai/vale-action ---
+  quarkusio/quarkus
+
+--- graalvm/setup-graalvm ---
+  quarkusio/quarkus
+  quarkusio/quarkus-super-heroes
+
+--- gradle/actions/setup-gradle ---
+  quarkusio/quarkus
+
+--- gradle/develocity-actions/maven-publish-build-scan ---
+  quarkusio/quarkus
+
+--- gradle/develocity-actions/setup-maven ---
+  quarkusio/quarkus
+
+--- huang195/actions-install-istio ---
+  quarkusio/quarkus
+
+--- ilammy/msvc-dev-cmd ---
+  quarkusio/quarkus
+
+--- ishworkh/container-image-artifact-download ---
+  quarkusio/quarkus-super-heroes
+
+--- ishworkh/container-image-artifact-upload ---
+  quarkusio/quarkus-super-heroes
+
+--- JamesIves/github-pages-deploy-action ---
+  quarkusio/extensions
+
+--- jbangdev/jbang-action ---
+  quarkusio/extensions
+  quarkusio/quarkus-release
+
+--- jbangdev/setup-jbang ---
+  quarkusio/.github
+  quarkusio/quarkus-extension-catalog
+  quarkusio/quarkusio.github.io
+  quarkusio/quarkus-reveal
+  quarkusio/spring-quarkus-perf-comparison
+
+--- jreleaser/release-action ---
+  quarkusio/code.quarkus.io
+  quarkusio/quarkus-release
+
+--- limjh16/jekyll-action-ts ---
+  quarkusio/quarkus
+  quarkusio/quarkusio.github.io
+
+--- manusa/actions-setup-minikube ---
+  quarkusio/quarkus
+
+--- manusa/actions-setup-openshift ---
+  quarkusio/quarkus
+
+--- oracle-actions/setup-java ---
+  quarkusio/quarkus
+
+--- peaceiris/actions-gh-pages ---
+  quarkusio/quarkusio.github.io
+  quarkusio/quarkus-workshop-agentic
+  quarkusio/quarkus-workshop-langchain4j
+  quarkusio/quarkus-workshops
+
+--- peter-evans/create-pull-request ---
+  quarkusio/quarkus-super-heroes
+
+--- quarkiverse/.github/.github/workflows/perform-release.yml ---
+  quarkusio/quarkus
+
+--- quarkiverse/.github/.github/workflows/prepare-release.yml ---
+  quarkusio/quarkus
+
+--- quarkiverse/.github/.github/workflows/pre-release.yml ---
+  quarkusio/quarkus
+
+--- redhat-actions/oc-login ---
+  quarkusio/quarkus-github-lottery
+  quarkusio/registry-db-dump
+  quarkusio/registry.quarkus.io
+  quarkusio/search.quarkus.io
+
+--- redhat-actions/openshift-tools-installer ---
+  quarkusio/quarkus-github-lottery
+  quarkusio/search.quarkus.io
+
+--- redhat-actions/podman-login ---
+  quarkusio/quarkus-images
+
+--- ruby/setup-ruby ---
+  quarkusio/quarkus
+  quarkusio/quarkus.dev
+  quarkusio/quarkusio.github.io
+
+--- sibiraj-s/action-eslint ---
+  quarkusio/extensions
+
+--- softprops/action-gh-release ---
+  quarkusio/quarkus-agent-mcp
+  quarkusio/quarkus-reveal
+
+--- stefanzweifel/git-auto-commit-action ---
+  quarkusio/quarkus-agent-mcp
+```
