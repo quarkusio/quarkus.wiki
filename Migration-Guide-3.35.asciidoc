@@ -16,3 +16,20 @@ Removed forced dispatch to the worker thread when a resource endpoint is annotat
 If a method is blocking but returns a `Uni<T>`, it requires an explicit `@Blocking` annotation.
 
 This change was necessary to support `@Transactional` in Hibernate Reactive; see https://github.com/quarkusio/quarkus/pull/51063
+
+== Major component upgrades
+
+=== REST Assured
+
+We updated to REST Assured 6.0.
+
+== Groovy
+
+Following the REST Assured upgrade, we made Groovy artifacts parent first.
+If you have some strange Groovy-related class loader issues, please report them.
+
+== Micrometer Prometheus registry
+
+Registering the same metrics with different tags will throw an exception from now on. Before, the second metric was being silently dropped, causing confusion.
+
+Please use https://docs.micrometer.io/micrometer/reference/concepts/meter-provider.html[MeterProvider] to delay meter registration and avoid duplicating the registration.
