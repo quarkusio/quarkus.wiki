@@ -33,3 +33,53 @@ If you have some strange Groovy-related class loader issues, please report them.
 Registering the same metrics with different tags will throw an exception from now on. Before, the second metric was being silently dropped, causing confusion.
 
 Please use https://docs.micrometer.io/micrometer/reference/concepts/meter-provider.html[MeterProvider] to delay meter registration and avoid duplicating the registration.
+
+=== Upgrade to Hibernate ORM 7.3
+
+The Quarkus extension for Hibernate ORM was upgraded to Hibernate ORM 7.3.
+
+Hibernate ORM 7.3 is for the most part backwards-compatible with Hibernate ORM 7.2. However, a few breaking changes are to be expected. Below are the ones most likely to affect existing applications.
+
+Refer to the https://docs.hibernate.org/orm/7.3/migration-guide/[Hibernate ORM 7.3 migration guide] for more information.
+
+==== API changes
+
+* https://docs.hibernate.org/orm/7.3/migration-guide/#columns-annotation[The obsolete `@Columns` annotation was removed].
+
+==== Behavioral changes
+
+* https://docs.hibernate.org/orm/7.3/migration-guide/#_collections_belonging_to_read_only_entities[Collections belonging to read-only entities are now also marked as read-only; modifications will result in an error].
+* https://docs.hibernate.org/orm/7.3/migration-guide/#_result_deduplication[`getSingleResult()` and `getSingleResultOrNull()` now always throw when the result list contains more than one element].
+* https://docs.hibernate.org/orm/7.3/migration-guide/#_timeout_exceptions_and_transaction_rollback[Timeout exceptions now follow Jakarta Persistence spec: `PersistenceException` is thrown instead of `QueryTimeoutException`/`LockTimeoutException` when the transaction is marked for rollback].
+
+==== DDL changes
+
+* https://docs.hibernate.org/orm/7.3/migration-guide/#_not_null_constraints_on_version_columns[`@Version` columns are now declared `not null` by default.]
+
+==== Minimum database versions
+
+* CockroachDB: bumped minimum version from 23.1 to 23.2
+
+See https://docs.hibernate.org/orm/7.3/dialect/[here] for details on the current minimum versions.
+
+=== Upgrade to Hibernate Reactive 3.3
+
+The Quarkus extension for Hibernate Reactive was upgraded to Hibernate Reactive 3.3.
+
+Hibernate Reactive 3.3 is backwards-compatible with Hibernate Reactive 3.2, with the exception of a few breaking changes inherited from Hibernate ORM and listed above.
+
+=== Upgrade to Hibernate Search 8.3
+
+The Quarkus extensions for Hibernate Search were upgraded to Hibernate Search 8.3.
+
+Hibernate Search 8.3 is fully backwards-compatible with 8.2: no reindexing, schema updates, or code changes are necessary.
+
+Refer to the https://docs.hibernate.org/search/8.3/migration/html_single/[Hibernate Search 8.3 migration guide] for more information.
+
+== Dev Services
+
+=== Elasticsearch and OpenSearch Dev Services
+
+The Elasticsearch Dev Services now default to starting Elasticsearch 9.3, instead of 9.2 previously.
+
+The OpenSearch Dev Services now default to starting OpenSearch 3.5, instead of 3.4 previously.
