@@ -44,21 +44,21 @@ Hibernate ORM 7.3 is for the most part backwards-compatible with Hibernate ORM 7
 
 Refer to the https://docs.hibernate.org/orm/7.3/migration-guide/[Hibernate ORM 7.3 migration guide] for more information.
 
-==== API changes
+=== API changes
 
 * https://docs.hibernate.org/orm/7.3/migration-guide/#columns-annotation[The obsolete `@Columns` annotation was removed].
 
-==== Behavioral changes
+=== Behavioral changes
 
 * https://docs.hibernate.org/orm/7.3/migration-guide/#_collections_belonging_to_read_only_entities[Collections belonging to read-only entities are now also marked as read-only; modifications will result in an error].
 * https://docs.hibernate.org/orm/7.3/migration-guide/#_result_deduplication[`getSingleResult()` and `getSingleResultOrNull()` now always throw when the result list contains more than one element].
 * https://docs.hibernate.org/orm/7.3/migration-guide/#_timeout_exceptions_and_transaction_rollback[Timeout exceptions now follow Jakarta Persistence spec: `PersistenceException` is thrown instead of `QueryTimeoutException`/`LockTimeoutException` when the transaction is marked for rollback].
 
-==== DDL changes
+=== DDL changes
 
 * https://docs.hibernate.org/orm/7.3/migration-guide/#_not_null_constraints_on_version_columns[`@Version` columns are now declared `not null` by default.]
 
-==== Minimum database versions
+=== Minimum database versions
 
 * CockroachDB: bumped minimum version from 23.1 to 23.2
 
