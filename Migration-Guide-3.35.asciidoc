@@ -34,6 +34,8 @@ Registering the same metrics with different tags will throw an exception from no
 
 Please use https://docs.micrometer.io/micrometer/reference/concepts/meter-provider.html[MeterProvider] to delay meter registration and avoid duplicating the registration.
 
+== Hibernate ORM
+
 === Upgrade to Hibernate ORM 7.3
 
 The Quarkus extension for Hibernate ORM was upgraded to Hibernate ORM 7.3.
@@ -62,11 +64,15 @@ Refer to the https://docs.hibernate.org/orm/7.3/migration-guide/[Hibernate ORM 7
 
 See https://docs.hibernate.org/orm/7.3/dialect/[here] for details on the current minimum versions.
 
+== Hibernate Reactive
+
 === Upgrade to Hibernate Reactive 3.3
 
 The Quarkus extension for Hibernate Reactive was upgraded to Hibernate Reactive 3.3.
 
 Hibernate Reactive 3.3 is backwards-compatible with Hibernate Reactive 3.2, with the exception of a few breaking changes inherited from Hibernate ORM and listed above.
+
+== Hibernate Search
 
 === Upgrade to Hibernate Search 8.3
 
