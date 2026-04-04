@@ -17,6 +17,23 @@ If a method is blocking but returns a `Uni<T>`, it requires an explicit `@Blocki
 
 This change was necessary to support `@Transactional` in Hibernate Reactive; see https://github.com/quarkusio/quarkus/pull/51063
 
+== Management Interface
+
+=== CORS
+
+To make your Quarkus management interface accessible to another application running on a different domain, CORS must now be explicitly configured. The management interface uses the same CORS filter mechanism as the main HTTP server, but with separate configuration under `quarkus.management.cors.*`.
+
+For example, to allow requests from a specific origin:
+
+[source, properties]
+----
+quarkus.management.enabled=true
+quarkus.management.cors.enabled=true
+quarkus.management.cors.origins=http://example.com
+----
+
+When CORS is enabled without configuring specific origins, only same-origin requests are allowed.
+
 == Major component upgrades
 
 === REST Assured
