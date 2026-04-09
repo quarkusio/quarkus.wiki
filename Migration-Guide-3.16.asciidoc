@@ -77,7 +77,7 @@ You can disable this behavior by setting the `quarkus.keycloak.devservices.enabl
 
 == OIDC TLS properties
 
-Existing `quarkus.oidc.tls.*` and `quarkus.oidc-client.tls.*` configuration groups for configuring TLS connection properties with the OIDC providers are now deprecated, use a new `quarkus.oidc.tls.tls-configuration-name` property to refer to a https://quarkus.io/guides/tls-registry-reference[TLS Registry] configuration instead.
+Existing properties in the `quarkus.oidc.tls` and `quarkus.oidc-client.tls` configuration groups for configuring TLS connection properties with OIDC providers are now deprecated. Use a new `quarkus.oidc.tls.tls-configuration-name` property to refer to a https://quarkus.io/guides/tls-registry-reference[TLS Registry] configuration instead.
 For example, instead of
 
 ```properties
