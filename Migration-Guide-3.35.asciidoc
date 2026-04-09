@@ -106,3 +106,9 @@ Refer to the https://docs.hibernate.org/search/8.3/migration/html_single/[Hibern
 The Elasticsearch Dev Services now default to starting Elasticsearch 9.3, instead of 9.2 previously.
 
 The OpenSearch Dev Services now default to starting OpenSearch 3.5, instead of 3.4 previously.
+
+=== Kafka Dev Service
+
+The Kafka dev service now has two new providers, upstream-kafka (based on https://hub.docker.com/r/apache/kafka) and upstream-kafka-native (based on https://hub.docker.com/r/apache/kafka-native).
+The upstream-kafka-native is now the default provider, instead of Redpanda previously.
+The existing kafka-native provider is now deprecated in favour of upstream-kafka-native. 
