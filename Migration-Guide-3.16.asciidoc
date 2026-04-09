@@ -74,3 +74,23 @@ Quarkus 3.15 shipped with a version of `@WithTestResource` that was fundamentall
 When the OIDC Client is used and not configured to point to a specific URL, a Keycloak Dev Services will be started in dev mode.
 
 You can disable this behavior by setting the `quarkus.keycloak.devservices.enabled` property to true.
+
+== OIDC TLS properties
+
+Existing `quarkus.oidc.tls.*` and `quarkus.oidc-client.tls.*` configuration groups for configuring TLS connection properties with the OIDC providers are now deprecated, use a new `quarkus.oidc.tls.tls-configuration-name` property to refer to a https://quarkus.io/guides/tls-registry-reference[TLS Registry] configuration instead.
+For example, instead of
+
+```properties
+quarkus.oidc.tls.key-store-file=keystore.p12
+quarkus.oidc.tls.key-store-password=${key-store-password}
+```
+
+do
+
+```properties
+quarkus.oidc.tls.tls-configuration-name=oidc
+
+quarkus.tls.oidc.key-store.p12.path=keystore.p12
+quarkus.tls.oidc.key-store.p12.password=${key-store-password}
+```
+
