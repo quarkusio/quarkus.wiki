@@ -109,6 +109,8 @@ The OpenSearch Dev Services now default to starting OpenSearch 3.5, instead of 3
 
 === Kafka Dev Service
 
-The Kafka dev service now has two new providers, upstream-kafka (based on https://hub.docker.com/r/apache/kafka) and upstream-kafka-native (based on https://hub.docker.com/r/apache/kafka-native).
-The upstream-kafka-native is now the default provider, instead of Redpanda previously.
-The existing kafka-native provider is now deprecated in favour of upstream-kafka-native. 
+The Kafka dev service now has two new providers, `upstream-kafka` (based on https://hub.docker.com/r/apache/kafka) and `upstream-kafka-native` (based on https://hub.docker.com/r/apache/kafka-native).
+The existing `kafka-native` provider is now deprecated in favour of `upstream-kafka-native`. 
+
+The `upstream-kafka-native` is now the default provider, instead of `redpanda` previously. 
+The provider can be set back to the previous default using the `quarkus.kafka.devservices.provider=redpanda`.
