@@ -6,3 +6,9 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
+
+# Panache Next (experimental)
+
+The API has been updated to use the https://jakarta.ee/specifications/data/1.1/apidocs/jakarta.data/jakarta/data/order[Jakarta Data `Order` type] instead of the Panache `Sort` type.
+
+Please note that https://github.com/quarkusio/quarkus/issues/53431[this will be the case for the `Page` type too] in the near future.
