@@ -15,5 +15,19 @@ Please note that https://github.com/quarkusio/quarkus/issues/53431[this will be 
 
 # OpenTelemetry
 
+## New
+
+### Reusable Data memory mode option in the OTel exporters.
+
+The `quarkus.otel.exporter.otlp.memory-mode` property configures the memory allocation strategy for OTLP exporters.
+The default value `immutable-data` creates new serialization objects for each export.
+Setting it to `reusable-data` enables object pooling to reduce garbage collection pressure, which can be beneficial in memory-constrained environments.
+
+### OTel resource attributes for Kubernetes
+
+When running the application in Kubernetes, the https://opentelemetry.io/docs/specs/semconv/resource/k8s/[OpenTelemetry Kubernetes resource attributes] can be populated manually or by using the `quarkus-kubernetes` extension.
+
+## Deprecated
+
 `LateBoundSpanProcessor` and `RemoveableLateBoundSpanProcessor` have been deprecated and marked for removal.
 If you rely on the behavior of those classes, please checkout the new proposed code and prepare accordingly. The `SpanProcessorCustomizer` should be used in the future. See: https://github.com/quarkusio/quarkus/pull/52752
