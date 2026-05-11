@@ -31,3 +31,47 @@ When running the application in Kubernetes, the https://opentelemetry.io/docs/sp
 
 `LateBoundSpanProcessor` and `RemoveableLateBoundSpanProcessor` have been deprecated and marked for removal.
 If you rely on the behavior of those classes, please checkout the new proposed code and prepare accordingly. The `SpanProcessorCustomizer` should be used in the future. See: https://github.com/quarkusio/quarkus/pull/52752
+
+# TLS registry
+
+## `KeyStoreProvider` and `TrustStoreProvider` moved to SPI module
+
+The following classes have been moved from the `io.quarkus.tls.runtime` package (in the `quarkus-tls-registry` runtime module) to the `io.quarkus.tls` package (in the `quarkus-tls-registry-spi` module):
+
+| Old class (3.35) | New class (3.36) |
+|---|---|
+| `io.quarkus.tls.runtime.KeyStoreProvider` | `io.quarkus.tls.KeyStoreProvider` |
+| `io.quarkus.tls.runtime.KeyStoreAndKeyCertOptions` | `io.quarkus.tls.KeyStoreAndKeyCertOptions` |
+| `io.quarkus.tls.runtime.TrustStoreProvider` | `io.quarkus.tls.TrustStoreProvider` |
+| `io.quarkus.tls.runtime.TrustStoreAndTrustOptions` | `io.quarkus.tls.TrustStoreAndTrustOptions` |
+
+If your code implements `KeyStoreProvider` or `TrustStoreProvider`, update the import statements:
+
+```java
+// Before
+import io.quarkus.tls.runtime.KeyStoreProvider;
+import io.quarkus.tls.runtime.KeyStoreAndKeyCertOptions;
+import io.quarkus.tls.runtime.TrustStoreProvider;
+import io.quarkus.tls.runtime.TrustStoreAndTrustOptions;
+
+// After
+import io.quarkus.tls.KeyStoreProvider;
+import io.quarkus.tls.KeyStoreAndKeyCertOptions;
+import io.quarkus.tls.TrustStoreProvider;
+import io.quarkus.tls.TrustStoreAndTrustOptions;
+```
+
+The old classes no longer exist — this is a compile-breaking change.
+
+## New `other` keystore/truststore type
+
+The TLS Registry now supports arbitrary keystore and truststore types (e.g., BCFKS) via a new `other` configuration group, without requiring custom code for standard types. Configure it with:
+
+```properties
+quarkus.tls.key-store.other.type=BCFKS
+quarkus.tls.key-store.other.provider=BCFIPS
+quarkus.tls.key-store.other.path=server-keystore.bcfks
+quarkus.tls.key-store.other.password=secret
+```
+
+For types that require custom loading logic, implement a `KeyStoreFactory` or `TrustStoreFactory` CDI bean annotated with `@Identifier` that matches the type value. See the [TLS Registry reference](https://quarkus.io/guides/tls-registry-reference) for details.
