@@ -38,12 +38,14 @@ If you rely on the behavior of those classes, please checkout the new proposed c
 
 The following classes have been moved from the `io.quarkus.tls.runtime` package (in the `quarkus-tls-registry` runtime module) to the `io.quarkus.tls` package (in the `quarkus-tls-registry-spi` module):
 
-| Old class (3.35) | New class (3.36) |
-|---|---|
-| `io.quarkus.tls.runtime.KeyStoreProvider` | `io.quarkus.tls.KeyStoreProvider` |
-| `io.quarkus.tls.runtime.KeyStoreAndKeyCertOptions` | `io.quarkus.tls.KeyStoreAndKeyCertOptions` |
-| `io.quarkus.tls.runtime.TrustStoreProvider` | `io.quarkus.tls.TrustStoreProvider` |
-| `io.quarkus.tls.runtime.TrustStoreAndTrustOptions` | `io.quarkus.tls.TrustStoreAndTrustOptions` |
+[%header,format=csv,separator=|]
+|===
+Old class (3.35) | New class (3.36)
+`io.quarkus.tls.runtime.KeyStoreProvider` | `io.quarkus.tls.KeyStoreProvider`
+`io.quarkus.tls.runtime.KeyStoreAndKeyCertOptions` | `io.quarkus.tls.KeyStoreAndKeyCertOptions`
+`io.quarkus.tls.runtime.TrustStoreProvider` | `io.quarkus.tls.TrustStoreProvider`
+`io.quarkus.tls.runtime.TrustStoreAndTrustOptions` | `io.quarkus.tls.TrustStoreAndTrustOptions`
+|===
 
 If your code implements `KeyStoreProvider` or `TrustStoreProvider`, update the import statements:
 
