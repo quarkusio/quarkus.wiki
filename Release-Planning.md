@@ -13,7 +13,13 @@ Releases get announced here: https://groups.google.com/g/quarkus-dev.
 > - The [Quarkus Platform](https://github.com/quarkusio/quarkus-platform) is released one week after so that Platform members have the time to contribute updates to the Platform. The Platform release is what is consumed by end users (via `io.quarkus.platform:quarkus-bom`) and we announce the new Quarkus release only then.
 
 
-## 3.35 (Proposal)
+## 3.36
+
+- Core CR1 on May 13th 2026
+- Core Final on May 20th 2026
+- Full Platform release (and official announcement) on May 27th 2026
+
+## 3.35
 
 - Core CR1 on Apr 15th 2026
 - Core Final on Apr 22nd 2026
