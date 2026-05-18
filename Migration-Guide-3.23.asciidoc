@@ -25,6 +25,10 @@ The old properties are deprecated but will be honored for a few versions before 
 
 The long deprecated `quarkus.test.native-image-profile` configuration property has been removed. Users should use `quarkus.test.integration-test-profile` instead
 
+== @InjectMock
+
+The deprecated `@io.quarkus.test.junit.mockito.InjectMock` has been removed. Users are encouraged to switch to `@io.quarkus.test.InjectMock`
+
 == 3.23.1
 
 === Kotlin Protobuf version
