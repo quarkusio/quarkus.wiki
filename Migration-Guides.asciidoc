@@ -1,5 +1,6 @@
- * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.36[main] - will be 3.36
- * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.35[3.35] - soon to be released
+ * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.37[main] - will be 3.37
+ * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.36[3.36] - soon to be released
+ * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.35[3.35] - released on May 1st
  * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.34[3.34] - released on March 25th
  * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.33[3.33] **LTS** - released on March 25th
  * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.32[3.32] - released on February 25th 2026
