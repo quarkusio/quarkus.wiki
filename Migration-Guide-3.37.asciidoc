@@ -6,3 +6,13 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
+
+== Panache Next -> Quarkus Data
+
+Panache Next was https://github.com/quarkusio/quarkus/issues/53145[renamed to Quarkus Data].
+
+Update your dependencies accordingly:
+
+* `quarkus-hibernate-panache-next` -> `quarkus-data-hibernate`
+* `quarkus-hibernate-panache-next-deployment` -> `quarkus-data-hibernate-deployment`
+* `quarkus-hibernate-panache-next-parent` -> `quarkus-data-hibernate-parent`
