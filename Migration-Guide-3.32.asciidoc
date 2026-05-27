@@ -11,6 +11,10 @@ Items marked below with :gear: :white_check_mark: are automatically handled by h
 
 Apicurio Registry was updated to a new major version, Apicurio Registry 3.
 
+The main user-visible change is the schema ID format: Apicurio Registry 3.x uses 4-byte identifiers instead of 8-byte identifiers used in 2.x. This affects Kafka message compatibility between v2 and v3 producers/consumers.
+
+For detailed migration scenarios and configuration options, see the https://quarkus.io/guides/kafka-schema-registry-avro#migrating-from-apicurio-registry-2-x-to-3-x[Migrating from Apicurio Registry 2.x to 3.x]
+
 == For extension developers
 
 === List<BuildItem> immutable
