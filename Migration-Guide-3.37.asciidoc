@@ -23,5 +23,6 @@ Update your dependencies accordingly:
 === Database Dev Services
 
 The Postgres Dev Services https://github.com/quarkusio/quarkus/issues/54288[now default] to using a `postgis` image when `hibernate-spatial` is in the classpath, or a `pgvector` image when `hibernate-vector` is in the classpath.
+See https://quarkus.io/guides/databases-dev-services#automatic-image-selection[this section of the documentation] for more information.
 
 If this doesn't match your requirements, make sure to configure the Dev Services image explicitly with https://quarkus.io/guides/databases-dev-services#quarkus-datasource_quarkus-datasource-devservices_quarkus-datasource-devservices-image-name[`quarkus.datasource.devservices.image-name`/`quarkus.datasource."datasource-name".devservices.image-name`].
