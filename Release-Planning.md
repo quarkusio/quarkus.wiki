@@ -12,6 +12,31 @@ Releases get announced here: https://groups.google.com/g/quarkus-dev.
 > - The Core release is released first. It contains all the artifacts from the [Core repository](https://github.com/quarkusio/quarkus). Extension maintainers usually depend on this release.
 > - The [Quarkus Platform](https://github.com/quarkusio/quarkus-platform) is released one week after so that Platform members have the time to contribute updates to the Platform. The Platform release is what is consumed by end users (via `io.quarkus.platform:quarkus-bom`) and we announce the new Quarkus release only then.
 
+## 3.40 LTS (Proposal)
+
+- Core CR1 on September 16th 2026 (@jmartisk will handle this one as I will be on PTO)
+- Core Final on September 23th 2026
+- Full Platform release (and official announcement) on September 30th 2026
+
+## 3.39 (Proposal)
+
+**Feature freeze for 3.40 LTS**
+
+- Core CR1 on August 12th 2026 - Feature freeze for 3.40 LTS
+- Core Final on August 19th 2026
+- Full Platform release (and official announcement) on August 26th 2026
+
+## 3.38 (Proposal)
+
+- Core CR1 on July 15th 2026
+- Core Final on July 22th 2026
+- Full Platform release (and official announcement) on July 29th 2026
+
+## 3.37 (Proposal)
+
+- Core CR1 on June 10th 2026
+- Core Final on June 17th 2026
+- Full Platform release (and official announcement) on June 24th 2026
 
 ## 3.36
 
