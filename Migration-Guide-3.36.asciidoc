@@ -77,3 +77,7 @@ quarkus.tls.key-store.other.password=secret
 ```
 
 For types that require custom loading logic, implement a `KeyStoreFactory` or `TrustStoreFactory` CDI bean annotated with `@Identifier` that matches the type value. See the [TLS Registry reference](https://quarkus.io/guides/tls-registry-reference) for details.
+
+# GraphQL Client / TLS integration
+
+GraphQL clients that use the TLS registry will now dynamically reload its TLS configuration immediately when the respective TLS registry configuration is updated (for example, with a new certificate). Previously, a single instance of GraphQL client kept its TLS configuration unchanged and so the changes affected only newly created instances, so they had to have a short CDI scope. Now, the change will be applied immediately independent of the GraphQL client's CDI scope.
