@@ -18,6 +18,57 @@ Update your dependencies accordingly:
 * `quarkus-hibernate-panache-next-deployment` -> `quarkus-data-hibernate-deployment`
 * `quarkus-hibernate-panache-next-parent` -> `quarkus-data-hibernate-parent`
 
+[[hibernate-orm]]
+== Hibernate ORM
+
+=== Upgrade to Hibernate ORM 7.4
+
+The Quarkus extension for Hibernate ORM was upgraded to Hibernate ORM 7.4.
+
+Hibernate ORM 7.4 includes several behavioral changes. Below are the ones most likely to affect existing applications.
+
+Refer to the https://docs.hibernate.org/orm/7.4/migration-guide/[Hibernate ORM 7.4 migration guide] for more information.
+
+=== Behavioral changes
+
+* https://docs.hibernate.org/orm/7.4/migration-guide/#behavior-changes[HQL `current date` and `local date` on Oracle now translate to `trunc(current_date)`, zeroing out the time part].
+* https://docs.hibernate.org/orm/7.4/migration-guide/#behavior-changes[MySQL no longer has a dialect-specific default for `hibernate.max_fetch_depth`. Applications relying on the implicit default of `2` should set it explicitly].
+* https://docs.hibernate.org/orm/7.4/migration-guide/#behavior-changes[Eager `@Any` associations are now join-fetched by default when loading by id, instead of using a separate `SELECT`].
+* https://docs.hibernate.org/orm/7.4/migration-guide/#behavior-changes[When pagination or a limit is used with a query that fetches a collection, the limit is now processed as part of the SQL query. Use the query hint `org.hibernate.limitInMemory` to recover the previous behavior].
+* https://docs.hibernate.org/orm/7.4/migration-guide/#behavior-changes[Schema actions (including `import.sql` execution) are now processed even when no `@Entity` classes are mapped. Applications with an accidental `import.sql` on the classpath may see it executed].
+* https://docs.hibernate.org/orm/7.4/migration-guide/#behavior-changes[`SpannerPostgreSQLDialect` moved from `hibernate-community-dialects` (`org.hibernate.community.dialect`) to `hibernate-core` (`org.hibernate.dialect`). Update dialect configuration if using it explicitly].
+
+=== DDL changes
+
+* https://docs.hibernate.org/orm/7.4/migration-guide/#ddl-changes[A unique constraint is now added to `@ElementCollection` set tables where appropriate].
+* https://docs.hibernate.org/orm/7.4/migration-guide/#ddl-changes[`@CreationTimestamp` and `@UpdateTimestamp` columns now have a `NOT NULL` constraint added automatically].
+
+=== Minimum database versions
+
+* PostgreSQL: bumped minimum version from 13 to 14
+
+See https://docs.hibernate.org/orm/7.4/dialect/dialect.html[here] for details on the current minimum versions.
+
+[[hibernate-reactive]]
+== Hibernate Reactive
+
+=== Upgrade to Hibernate Reactive 3.4
+
+The Quarkus extension for Hibernate Reactive was upgraded to Hibernate Reactive 3.4.0.Final
+
+Hibernate Reactive 3.4.0.Final is backwards-compatible with Hibernate Reactive 3.3, with the exception of a few breaking changes inherited from Hibernate ORM and listed above.
+
+[[hibernate-search]]
+== Hibernate Search
+
+=== Upgrade to Hibernate Search 8.4
+
+The Quarkus extensions for Hibernate Search were upgraded to Hibernate Search 8.4.
+
+Hibernate Search 8.4 is fully backwards-compatible with 8.3: no reindexing, schema updates, or code changes are necessary.
+
+Refer to the https://docs.hibernate.org/search/8.4/migration/html_single/[Hibernate Search 8.4 migration guide] for more information.
+
 == Dev Services
 
 === Database Dev Services
@@ -26,3 +77,9 @@ The PostgreSQL Dev Services https://github.com/quarkusio/quarkus/issues/54288[no
 See https://quarkus.io/guides/databases-dev-services#automatic-image-selection[this section of the documentation] for more information.
 
 If this doesn't match your requirements, make sure to configure the Dev Services image explicitly with https://quarkus.io/guides/databases-dev-services#quarkus-datasource_quarkus-datasource-devservices_quarkus-datasource-devservices-image-name[`quarkus.datasource.devservices.image-name`/`quarkus.datasource."datasource-name".devservices.image-name`].
+
+== Elasticsearch and OpenSearch Dev Services
+
+The Elasticsearch Dev Services now default to starting Elasticsearch 9.4, instead of 9.3 previously.
+
+The OpenSearch Dev Services now default to starting OpenSearch 3.6, instead of 3.5 previously.
