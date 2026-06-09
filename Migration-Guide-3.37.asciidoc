@@ -83,3 +83,11 @@ If this doesn't match your requirements, make sure to configure the Dev Services
 The Elasticsearch Dev Services now default to starting Elasticsearch 9.4, instead of 9.3 previously.
 
 The OpenSearch Dev Services now default to starting OpenSearch 3.6, instead of 3.5 previously.
+
+== ArC
+
+=== Interceptor bindings on default interface methods
+
+Method-level interceptor bindings declared directly on `default` interface methods are now https://github.com/quarkusio/quarkus/issues/53825[applied]. Previously, only class-level interceptor bindings were applied to default methods; method-level bindings (e.g. `@Transactional`) were silently ignored.
+
+If you have a method-level interceptor binding on a default interface method that you do not want to be intercepted, remove the binding annotation from the default method.
