@@ -6,3 +6,11 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
+
+== @QuarkusIntegrationTest and @QuarkusMainIntegrationTest
+
+The priority order of configuration for `@QuarkusIntegrationTest` and `@QuarkusMainIntegrationTest` is now first `QuarkusTestProfile#getConfigOverrides` and then `QuarkusTestResourceLifecycleManager#start()` (it was the opposite until now), making it consistent with `@QuarkusTest` configuration ordering.
+
+== RESTAssured and Servlet Testing
+
+The RESTAssured configuration now accounts for the `quarkus.servlet.context-path` when setting the test base path. Previously, calls to RESTAssured required the `quarkus.servlet.context-path` value to be part of the endpoint path to be called. 
