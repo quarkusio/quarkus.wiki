@@ -17,4 +17,6 @@ The RESTAssured configuration now accounts for the `quarkus.servlet.context-path
 
 == OpenTelemetry
 
-Previously deprecated class `LateBoundSpanProcessor` has now been removed. 
+=== Breaking
+
+Previously deprecated class `LateBoundSpanProcessor` has now been removed. `SpanProcessorCustomizer` should be used instead.
