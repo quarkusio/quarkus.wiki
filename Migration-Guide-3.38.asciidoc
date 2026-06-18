@@ -14,3 +14,7 @@ The priority order of configuration for `@QuarkusIntegrationTest` and `@QuarkusM
 == RESTAssured and Servlet Testing
 
 The RESTAssured configuration now accounts for the `quarkus.servlet.context-path` when setting the test base path. Previously, calls to RESTAssured required the `quarkus.servlet.context-path` value to be part of the endpoint path to be called. 
+
+== OpenTelemetry
+
+Previously deprecated class `LateBoundSpanProcessor` has now been removed. 
