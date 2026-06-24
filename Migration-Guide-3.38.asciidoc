@@ -20,3 +20,9 @@ The RESTAssured configuration now accounts for the `quarkus.servlet.context-path
 === Breaking
 
 Previously deprecated class `LateBoundSpanProcessor` has now been removed. `SpanProcessorCustomizer` should be used instead.
+
+== SmallRye GraphQL
+
+Blocking GraphQL resolvers (queries, mutations, and `@Source` resolvers not annotated with `@NonBlocking`) now automatically run within a JTA transaction when `quarkus-narayana-jta` is present. This ensures that lazy-loaded JPA associations work correctly, especially in concurrent `@Source` resolvers.
+
+If this behavior is not desired, you can annotate your resolver method or class with `@jakarta.transaction.Transactional(Transactional.TxType.NEVER)` to explicitly opt out.
