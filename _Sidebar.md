@@ -16,9 +16,15 @@
 
 ---
 
+### Next version in `3.x`
+
+- [3.38](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.38)
+
+---
+
 ### Next version in `main`
 
 <!-- NEXT_VERSION -->
-- [3.38](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.38)
+- [4.0](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-4.0)
 
 ---
