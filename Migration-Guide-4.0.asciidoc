@@ -6,3 +6,9 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
+
+## Scala
+
+The long deprecated Scala 2 extension present in the Core repository has been dropped.
+
+If you're interested in using Quarkus with Scala, there is a https://github.com/quarkiverse/quarkus-scala3[Scala 3 extension in the Quarkiverse].
