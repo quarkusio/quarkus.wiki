@@ -26,3 +26,20 @@ Previously deprecated class `LateBoundSpanProcessor` has now been removed. `Span
 Blocking GraphQL resolvers (queries, mutations, and `@Source` resolvers not annotated with `@NonBlocking`) now automatically run within a JTA transaction when `quarkus-narayana-jta` is present. This ensures that lazy-loaded JPA associations work correctly, especially in concurrent `@Source` resolvers.
 
 If this behavior is not desired, you can annotate your resolver method or class with `@jakarta.transaction.Transactional(Transactional.TxType.NEVER)` to explicitly opt out.
+
+
+== AMQP Dev Services
+
+The default AMQP Dev Services container image has changed from `quay.io/artemiscloud/activemq-artemis-broker` to `quay.io/arkmq-org/arkmq-org-broker`, following the upstream ArtemisCloud project rebranding to https://arkmq.org/[ArkMQ]. The versioning scheme also changed from `1.0.x` to `artemis.X.Y.Z`.
+
+If you have hardcoded the old image name in `quarkus.amqp.devservices.image-name`, update it to use the new repository and version scheme:
+
+```properties
+# Before
+quarkus.amqp.devservices.image-name=quay.io/artemiscloud/activemq-artemis-broker:1.0.32
+
+# After
+quarkus.amqp.devservices.image-name=quay.io/arkmq-org/arkmq-org-broker:artemis.2.55.0
+```
+
+If you do not set `quarkus.amqp.devservices.image-name`, no action is needed — the default will use the new image automatically.
