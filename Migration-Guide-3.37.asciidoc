@@ -69,23 +69,6 @@ Hibernate Search 8.4 is fully backwards-compatible with 8.3: no reindexing, sche
 
 Refer to the https://docs.hibernate.org/search/8.4/migration/html_single/[Hibernate Search 8.4 migration guide] for more information.
 
-[[elasticsearch-rest]]
-== Elasticsearch REST client
-
-=== Switch from `elasticsearch-rest-client` to `elasticsearch-rest5-client`
-
-The Elasticsearch low-level REST client extension now uses the new rest5-client based on Apache HTTP Client 5.
-
-- The Elasticsearch low-level REST client changed from `org.elasticsearch.client.RestClient`
-  to `co.elastic.clients.transport.rest5_client.low_level.Rest5Client`.
-  This also affects the client related Request/Response types.
-  The change should be a straightforward package switch to `co.elastic.clients.transport.rest5_client.low_level`.
-- This change also implies the move from Apache HTTP REST client 4 to 5 with the respective consequences. For example,
-  classes like `ContentType`, `EntityUtils`, or `StringEntity` changed packages from `org.apache.http.*` to `org.apache.hc.core5.http.*`.
-  Best to refer to the Apache HTTP client https://hc.apache.org/httpcomponents-client-5.6.x/migration-guide/index.html[migration guide] for details.
-- Programmatic client configuration that previously required implementing `RestClientBuilder.HttpClientConfigCallback`
-  now requires implementing `ElasticsearchClientConfigConfigurer`.
-
 == Dev Services
 
 === Database Dev Services
