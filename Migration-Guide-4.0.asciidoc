@@ -12,3 +12,23 @@ Items marked below with :gear: :white_check_mark: are automatically handled by h
 The long deprecated Scala 2 extension present in the Core repository has been dropped.
 
 If you're interested in using Quarkus with Scala, there is a https://github.com/quarkiverse/quarkus-scala3[Scala 3 extension in the Quarkiverse].
+
+## Quarkus Data
+
+### Packages and types
+
+- Package renamed from `io.quarkus.hibernate.panache` to `io.quarkus.data.hibernate`
+- `PanacheEntity` was split into `ManagedEntity` (for `Session`-backed entities) and `RecordEntity` (for `StatelessSession`-backed entities)
+- Use `.Reactive` suffix (first) for the reactive variant
+- Use `.CustomId` suffix (second) if you want to define your own `@Id`
+- Similarly for `PanacheRepository`
+- `PanacheQuery` renamed to `DataQuery`
+- Most internal types renmaed to drop the `Panache` or `Panache Next` names and better readability
+- Switched from `org.hibernate:hibernate-jpamodelgen` annotation processor to `io.quarkus:quarkus-data-processor`
+
+### Sorting, ordering, paging
+
+- Switched to the Jakarta Data sorting, ordering and paging types
+- Grouped the paging operations in new `DataQuery.pages()` and `DataQuery.limits()`
+- Support cursors
+- Moved the optional `Sort` parameter from repositories operations to `DataQuery`
