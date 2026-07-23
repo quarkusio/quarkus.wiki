@@ -71,7 +71,7 @@ To save you a click:
 [NOTE]
 .Why?
 ====
-When building a Quarkus application, a Hibernate dialect is determined at build time, along with the version of the database it targets, which allows generating Hibernate metadata early and reduce startup times, especially in native mode.
+When building a Quarkus application, a Hibernate dialect is determined at build time, along with the version of the database it targets, which allows generating Hibernate metadata early and reduces startup times, especially in native mode.
 
 Historically, the version of the database has always defaulted to the earliest supported version, which maximizes compatibility with older versions of databases, but with newer versions of databases leads to sub-par performance and potentially makes some features unavailable. This is true regardless of the actual DB version being used at runtime, because that part of Hibernate's behavior is set at build time.
 
