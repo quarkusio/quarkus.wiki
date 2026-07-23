@@ -32,3 +32,10 @@ If you're interested in using Quarkus with Scala, there is a https://github.com/
 - Grouped the paging operations in new `DataQuery.pages()` and `DataQuery.limits()`
 - Support cursors
 - Moved the optional `Sort` parameter from repositories operations to `DataQuery`
+
+## Jakarta REST
+
+- Upgraded to Jakarta REST 4 APIs
+- Partial support for Jakarta REST 4 in Quarkus REST
+- Upgraded to RESTEasy 7
+- `SseEventSink.close()` now throws `IOException`
