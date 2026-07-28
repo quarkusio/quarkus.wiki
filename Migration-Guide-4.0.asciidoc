@@ -98,11 +98,6 @@ Jackson 3 moved the core and databind packages:
 User code that imports from `com.fasterxml.jackson.databind` (e.g. `ObjectMapper`, `JsonNode`, `JsonSerializer`, `JsonDeserializer`) must change to `tools.jackson.databind`.
 Similarly, `com.fasterxml.jackson.core` imports (e.g. `JsonParser`, `JsonGenerator`) become `tools.jackson.core`.
 
-### Maven coordinates :gear: :white_check_mark:
-
-The Maven group ID changed from `com.fasterxml.jackson.core` to `tools.jackson.core` (and similarly for `datatype`, `module`, etc.).
-If your project declares explicit Jackson dependencies, update their coordinates.
-
 ### CDI bean type change
 
 Quarkus now produces a `JsonMapper` bean instead of `ObjectMapper`.
@@ -189,16 +184,10 @@ For example, to revert to Jackson 2's lenient trailing-token behavior:
 quarkus.jackson.fail-on-trailing-tokens=false
 ----
 
-### `readTree()` is stricter
+### Full list of changes
 
-Because `FAIL_ON_TRAILING_TOKENS` now defaults to `true`, code like `objectMapper.readTree(jsonWithExtraContent)` that previously silently ignored trailing content will now throw.
-Either strip the trailing content before parsing, or disable the feature on your mapper:
+The full migration guide can be found https://github.com/FasterXML/jackson/blob/main/jackson3/MIGRATING_TO_JACKSON_3.md#changes-mapperfeature[text]
 
-[source,java]
-----
-JsonMapper mapper = JsonMapper.builder()
-    .disable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
-    .build();
 ----
 
 ## Datasources
