@@ -7,12 +7,6 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
 
-## Scala
-
-The long deprecated Scala 2 extension present in the Core repository has been dropped.
-
-If you're interested in using Quarkus with Scala, there is a https://github.com/quarkiverse/quarkus-scala3[Scala 3 extension in the Quarkiverse].
-
 ## Quarkus Data
 
 ### Packages and types
@@ -214,3 +208,9 @@ JsonMapper mapper = JsonMapper.builder()
 `H2DatabaseTestResource` is now deprecated. Dev Services for H2 automatically starts an in-process database when `quarkus.datasource.db-kind=h2` is set and no JDBC URL is configured. In the case of H2, this does not require docker/podman.
 
 See https://quarkus.io/guides/databases-dev-services[Dev Services for databases] for details.
+
+## Scala
+
+The long deprecated Scala 2 extension present in the Core repository has been dropped.
+
+If you're interested in using Quarkus with Scala, there is a https://github.com/quarkiverse/quarkus-scala3[Scala 3 extension in the Quarkiverse].
