@@ -211,5 +211,5 @@ If you're interested in using Quarkus with Scala, there is a https://github.com/
 
 == Micrometer OpenTelemetry Bridge
 
-* The default time unit for metrics, like the `http.server.request.duration` and `http.client.request.duration`, has been changed from milliseconds to *seconds*. This was done per the [OpenTelemetry document](https://opentelemetry.io/docs/specs/semconv/http/http-metrics/#metric-httpserverrequestduration).
+* The default time unit for metrics, like the `http.server.request.duration` and `http.client.request.duration`, has been changed from milliseconds to *seconds*. This was done per the https://opentelemetry.io/docs/specs/semconv/http/http-metrics/#metric-httpserverrequestduration[OpenTelemetry document].
 
