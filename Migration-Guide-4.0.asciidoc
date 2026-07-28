@@ -188,7 +188,6 @@ quarkus.jackson.fail-on-trailing-tokens=false
 
 The full migration guide can be found https://github.com/FasterXML/jackson/blob/main/jackson3/MIGRATING_TO_JACKSON_3.md#changes-mapperfeature[text]
 
-----
 
 ## Datasources
 
