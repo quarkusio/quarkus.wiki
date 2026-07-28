@@ -93,7 +93,7 @@ See https://quarkus.io/guides/databases-dev-services[Dev Services for databases]
 
 Quarkus 4.0 upgrades from Jackson 2 to Jackson 3.
 
-=== Package rename :gear: :white_check_mark:
+=== Package rename
 
 Jackson 3 moved the core and databind packages:
 
