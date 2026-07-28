@@ -7,9 +7,9 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
 
-## Quarkus Data
+== Quarkus Data
 
-### Packages and types
+=== Packages and types
 
 - Package renamed from `io.quarkus.hibernate.panache` to `io.quarkus.data.hibernate`
 - `PanacheEntity` was split into `ManagedEntity` (for `Session`-backed entities) and `RecordEntity` (for `StatelessSession`-backed entities)
@@ -20,14 +20,14 @@ Items marked below with :gear: :white_check_mark: are automatically handled by h
 - Most internal types renmaed to drop the `Panache` or `Panache Next` names and better readability
 - Switched from `org.hibernate:hibernate-jpamodelgen` annotation processor to `io.quarkus:quarkus-data-processor`
 
-### Sorting, ordering, paging
+=== Sorting, ordering, paging
 
 - Switched to the Jakarta Data sorting, ordering and paging types
 - Grouped the paging operations in new `DataQuery.pages()` and `DataQuery.limits()`
 - Support cursors
 - Moved the optional `Sort` parameter from repositories operations to `DataQuery`
 
-## Jakarta REST
+== Jakarta REST
 
 - Upgraded to Jakarta REST 4 APIs
 - Partial support for Jakarta REST 4 in Quarkus REST
@@ -129,7 +129,7 @@ public class MyCustomizer implements JsonMapperBuilderCustomizer {
 
 A new `JsonFactoryBuilderCustomizer` interface is also available for customizing the underlying `JsonFactory`.
 
-### Default behavior changes
+=== Default behavior changes
 
 Several Jackson features changed their defaults between Jackson 2 and Jackson 3.
 Quarkus provides configuration properties to control these, so you can revert to Jackson 2 behavior where needed:
@@ -189,7 +189,7 @@ quarkus.jackson.fail-on-trailing-tokens=false
 The full migration guide can be found https://github.com/FasterXML/jackson/blob/main/jackson3/MIGRATING_TO_JACKSON_3.md#changes-mapperfeature[here]
 
 
-=== Datasources
+== Datasources
 
 === `H2DatabaseTestResource` deprecated
 
