@@ -200,3 +200,16 @@ The full migration guide can be found https://github.com/FasterXML/jackson/blob/
 The long deprecated Scala 2 extension present in the Core repository has been dropped.
 
 If you're interested in using Quarkus with Scala, there is a https://github.com/quarkiverse/quarkus-scala3[Scala 3 extension in the Quarkiverse].
+
+== OpenTelemetry
+
+=== Sampling 
+
+* The `quarkus.opentelemtry.tracer.sampler` default value was changed from `parentbased_always_on` to `parentbased_traceidratio`.
+* The `quarkus.opentelemetry.tracer.sampler.ratio` default value was changed from `1.0d` (100%) to `0.1d` (10%).
+** Do note that for dev mode, the default value remains at `1.0d` (100%)
+
+== Micrometer OpenTelemetry Bridge
+
+* The default time unit for metrics like the `http.server.request.duration` and `http.client.request.duration`, has been changed from milliseconds to *seconds*. This was done per the [OpenTelemetry document](https://opentelemetry.io/docs/specs/semconv/http/http-metrics/#metric-httpserverrequestduration).
+
