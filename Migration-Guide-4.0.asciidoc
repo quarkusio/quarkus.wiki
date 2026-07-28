@@ -25,14 +25,7 @@ Items marked below with :gear: :white_check_mark: are automatically handled by h
 - Switched to the Jakarta Data sorting, ordering and paging types
 - Grouped the paging operations in new `DataQuery.pages()` and `DataQuery.limits()`
 - Support cursors
-- Moved the optional `Sort` parameter from repositories operations to `DataQuery`
-
-== Jakarta REST
-
-- Upgraded to Jakarta REST 4 APIs
-- Partial support for Jakarta REST 4 in Quarkus REST
-- Upgraded to RESTEasy 7
-- `SseEventSink.close()` now throws `IOException`
+- Moved the optional `Sort` parameter from repositories operations to `DataQuery
 
 == Hibernate ORM
 
@@ -81,6 +74,20 @@ This change allows Quarkus to deliver the best performance and functionality by 
 
 See <<hibernate-orm-default-db-version>> for details.
 
+== Datasources
+
+=== `H2DatabaseTestResource` deprecated
+
+`H2DatabaseTestResource` is now deprecated. Dev Services for H2 automatically starts an in-process database when `quarkus.datasource.db-kind=h2` is set and no JDBC URL is configured. In the case of H2, this does not require docker/podman.
+
+See https://quarkus.io/guides/databases-dev-services[Dev Services for databases] for details.
+
+== Jakarta REST
+
+- Upgraded to Jakarta REST 4 APIs
+- Partial support for Jakarta REST 4 in Quarkus REST
+- Upgraded to RESTEasy 7
+- `SseEventSink.close()` now throws `IOException`
 
 == Jackson
 
@@ -187,15 +194,6 @@ quarkus.jackson.fail-on-trailing-tokens=false
 === Full list of changes
 
 The full migration guide can be found https://github.com/FasterXML/jackson/blob/main/jackson3/MIGRATING_TO_JACKSON_3.md#changes-mapperfeature[here]
-
-
-== Datasources
-
-=== `H2DatabaseTestResource` deprecated
-
-`H2DatabaseTestResource` is now deprecated. Dev Services for H2 automatically starts an in-process database when `quarkus.datasource.db-kind=h2` is set and no JDBC URL is configured. In the case of H2, this does not require docker/podman.
-
-See https://quarkus.io/guides/databases-dev-services[Dev Services for databases] for details.
 
 == Scala
 
