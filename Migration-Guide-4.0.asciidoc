@@ -88,6 +88,125 @@ This change allows Quarkus to deliver the best performance and functionality by 
 See <<hibernate-orm-default-db-version>> for details.
 
 
+## Jackson
+
+Quarkus 4.0 upgrades from Jackson 2 to Jackson 3.
+
+### Package rename :gear: :white_check_mark:
+
+Jackson 3 moved the core and databind packages:
+
+- `com.fasterxml.jackson.core` → `tools.jackson.core`
+- `com.fasterxml.jackson.databind` → `tools.jackson.databind`
+
+**Annotations are NOT renamed** — they remain under `com.fasterxml.jackson.annotation`.
+
+User code that imports from `com.fasterxml.jackson.databind` (e.g. `ObjectMapper`, `JsonNode`, `JsonSerializer`, `JsonDeserializer`) must change to `tools.jackson.databind`.
+Similarly, `com.fasterxml.jackson.core` imports (e.g. `JsonParser`, `JsonGenerator`) become `tools.jackson.core`.
+
+### Maven coordinates :gear: :white_check_mark:
+
+The Maven group ID changed from `com.fasterxml.jackson.core` to `tools.jackson.core` (and similarly for `datatype`, `module`, etc.).
+If your project declares explicit Jackson dependencies, update their coordinates.
+
+### CDI bean type change
+
+Quarkus now produces a `JsonMapper` bean instead of `ObjectMapper`.
+Injecting `ObjectMapper` still works because `JsonMapper extends ObjectMapper`, but programmatic CDI lookup by the exact `ObjectMapper` type may need adjustment.
+
+### Customizer API rename
+
+`ObjectMapperCustomizer` has been renamed to `JsonMapperBuilderCustomizer`.
+The API also changed: instead of receiving a mutable `ObjectMapper`, you now receive a `JsonMapper.Builder`:
+
+[source,java]
+----
+// Jackson 2
+@Singleton
+public class MyCustomizer implements ObjectMapperCustomizer {
+    public void customize(ObjectMapper mapper) {
+        mapper.enable(SerializationFeature.INDENT_OUTPUT);
+    }
+}
+
+// Jackson 3
+@Singleton
+public class MyCustomizer implements JsonMapperBuilderCustomizer {
+    public void customize(JsonMapper.Builder builder) {
+        builder.enable(SerializationFeature.INDENT_OUTPUT);
+    }
+}
+----
+
+A new `JsonFactoryBuilderCustomizer` interface is also available for customizing the underlying `JsonFactory`.
+
+### Default behavior changes
+
+Several Jackson features changed their defaults between Jackson 2 and Jackson 3.
+Quarkus provides configuration properties to control these, so you can revert to Jackson 2 behavior where needed:
+
+[cols="3,1,1,3,1"]
+|===
+|Behavior |Jackson 2 |Jackson 3 |Quarkus property |Quarkus default
+
+|Fail on trailing tokens after deserialized value
+|`false`
+|`true`
+|`quarkus.jackson.fail-on-trailing-tokens`
+|`true` (Jackson 3)
+
+|Fail on null for primitive types
+|`false`
+|`true`
+|`quarkus.jackson.fail-on-null-for-primitives`
+|`true` (Jackson 3)
+
+|Include un-annotated properties when `@JsonView` is active
+|`true`
+|`false`
+|`quarkus.jackson.default-view-inclusion`
+|`false` (Jackson 3)
+
+|Use getters of Collection/Map types as setters
+|`true`
+|`false`
+|`quarkus.jackson.use-getters-as-setters`
+|`false` (Jackson 3)
+
+|Fail on empty beans (no accessors)
+|`true`
+|`false`
+|`quarkus.jackson.fail-on-empty-beans`
+|`true` (Jackson 2)
+
+|Write durations as numeric timestamps
+|`true`
+|`false`
+|`quarkus.jackson.write-durations-as-timestamps`
+|`true` (Jackson 2)
+|===
+
+NOTE: For `fail-on-empty-beans` and `write-durations-as-timestamps`, Quarkus defaults to the *Jackson 2* behavior to avoid breaking existing applications.
+
+For example, to revert to Jackson 2's lenient trailing-token behavior:
+
+[source,properties]
+----
+quarkus.jackson.fail-on-trailing-tokens=false
+----
+
+### `readTree()` is stricter
+
+Because `FAIL_ON_TRAILING_TOKENS` now defaults to `true`, code like `objectMapper.readTree(jsonWithExtraContent)` that previously silently ignored trailing content will now throw.
+Either strip the trailing content before parsing, or disable the feature on your mapper:
+
+[source,java]
+----
+JsonMapper mapper = JsonMapper.builder()
+    .disable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
+    .build();
+----
+
 ## Datasources
 
 ### `H2DatabaseTestResource` deprecated
