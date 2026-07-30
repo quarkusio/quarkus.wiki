@@ -201,6 +201,28 @@ The long deprecated Scala 2 extension present in the Core repository has been dr
 
 If you're interested in using Quarkus with Scala, there is a https://github.com/quarkiverse/quarkus-scala3[Scala 3 extension in the Quarkiverse].
 
+== Micrometer
+
+* Make sure we register http.server.requests always with the same tags. Micrometer will now send a warning if we register the same metric more than once with different Tag names.
+
+=== Use Prometheus client v1.x on Micrometer
+
+We have stopped using the simple client. All changes are based on: https://github.com/micrometer-metrics/micrometer/wiki/1.13-Migration-Guide. Namely:
+
+  * Counters now use Longs instead of Doubles.
+  ** Before: `"registry="prometheus",status="200",uri="/example/prime/{number}"} 2.0 `
+  ** Now: `"registry="prometheus",status="200",uri="/example/prime/{number}"} 2 `
+  * `io.micrometer.prometheusmetrics.PrometheusMeterRegistry` must be used instead of the old `io.micrometer.prometheus.PrometheusMeterRegistry`
+  * `io.prometheus.metrics.tracer.common.SpanContext` must be used instead of the old `io.prometheus.client.exemplars.ExemplarSampler`
+  * The new Prometheus client uses some reserved words that must not be used to name metrics, therefore some metrics were renamed. Some examples of reserved words and renamed
+  metrics:
+  ** `info`. Before: `jvm_info_total`. Now: `jvm_total`
+  ** `duration`. Before: `http_server_requests_duration_seconds`. Now: `http_server_requests_seconds`
+  * Some metrics would display Tags ending in a comma (,). This trailing comma has now been removed. Example:
+  `"hibernate_flushes_total{entityManagerFactory=\"<default>\",env=\"test\",env2=\"test\",registry=\"prometheus\",} 1.0"`
+  * It is no longer possible to create a metric generating Service Level Objectives and Percentiles at the same time.
+
+
 == OpenTelemetry
 
 === Sampling 
@@ -212,4 +234,3 @@ If you're interested in using Quarkus with Scala, there is a https://github.com/
 == Micrometer OpenTelemetry Bridge
 
 * The default time unit for metrics, like the `http.server.request.duration` and `http.client.request.duration`, has been changed from milliseconds to *seconds*. This was done per the https://opentelemetry.io/docs/specs/semconv/http/http-metrics/#metric-httpserverrequestduration[OpenTelemetry document].
-
