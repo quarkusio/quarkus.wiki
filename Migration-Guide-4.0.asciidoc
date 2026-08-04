@@ -227,7 +227,7 @@ We have stopped using the simple client. All changes are based on: https://githu
 
 === Sampling 
 
-* The `quarkus.opentelemtry.tracer.sampler` default value was changed from `parentbased_always_on` to `parentbased_traceidratio`.
+* The `quarkus.opentelemetry.tracer.sampler` default value was changed from `parentbased_always_on` to `parentbased_traceidratio`.
 * The `quarkus.opentelemetry.tracer.sampler.ratio` default value was changed from `1.0d` (100%) to `0.1d` (10%).
 ** Do note that for dev mode, the default value remains at `1.0d` (100%)
 
