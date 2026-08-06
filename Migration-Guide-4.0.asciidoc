@@ -304,6 +304,109 @@ This means your collector is likely still listening only on port `4317` (gRPC). 
 * The `quarkus.opentelemetry.tracer.sampler.ratio` default value was changed from `1.0d` (100%) to `0.1d` (10%).
 ** Do note that for dev mode, the default value remains at `1.0d` (100%)
 
+=== OpenTelemetry Semantic Convention Updates
+
+This release updates the Quarkus OpenTelemetry extension to align with the latest OpenTelemetry semantic conventions. Some deprecated code has been removed and if you have dashboards, alerts, or queries that filter on the attributes listed below, you must update them.
+
+==== gRPC / RPC Attribute Changes
+
+[cols="1,1,1", options="header"]
+|===
+| Old Attribute | New Attribute | Notes
+
+| `rpc.system`
+| `rpc.system.name`
+| Renamed upstream
+
+| `rpc.grpc.status_code` (long)
+| `rpc.response.status_code` (string)
+| Renamed, type changed from integer to string
+
+| `rpc.service`
+| _(removed)_
+| Service name is now part of `rpc.method`
+
+| `rpc.method` = `"SayHello"`
+| `rpc.method` = `"helloworld.Greeter/SayHello"`
+| Now contains the full qualified method name (`service/method`) instead of the bare method name
+|===
+
+**Example — before:**
+
+----
+rpc.system = "grpc"
+rpc.service = "helloworld.Greeter"
+rpc.method = "SayHello"
+rpc.grpc.status_code = 0
+----
+
+**Example — after:**
+
+----
+rpc.system.name = "grpc"
+rpc.method = "helloworld.Greeter/SayHello"
+rpc.response.status_code = "0"
+----
+
+**Grafana / Tempo query migration:**
+
+Before
+
+----
+{ span.rpc.system = "grpc" && span.rpc.grpc.status_code != 0 }
+----
+
+After
+
+----
+{ span.rpc.system.name = "grpc" && span.rpc.response.status_code != "0" }
+----
+
+==== Database Attribute Removals
+
+The following deprecated database attributes are no longer emitted by the Redis and SQL client instrumentations:
+
+[cols="1,1", options="header"]
+|===
+| Removed Attribute | Replacement
+
+| `db.connection_string`
+| Use `network.peer.address` + `network.peer.port` instead
+
+| `db.user`
+| No direct replacement — attribute was deprecated by OTel semconv
+|===
+
+==== End User Attribute Changes
+
+[cols="1,1,1", options="header"]
+|===
+| Old Attribute | New Attribute | Notes
+
+| `enduser.role` (string)
+| `user.roles` (string array)
+| Renamed and type changed from a single string to a list of strings
+|===
+
+==== Resource Attribute Changes
+
+[cols="1,1,1", options="header"]
+|===
+| Old Attribute | New Attribute | Notes
+
+| `deployment.environment`
+| `deployment.environment.name`
+| Renamed upstream. Users setting this via `quarkus.otel.resource.attributes` must update the key.
+|===
+
+`service.namespace` has graduated from incubating to stable — the attribute key is unchanged, no action needed.
+
+==== Code Attribute Stabilization
+
+`code.function.name` and `code.line.number` have graduated from incubating to stable in the OTel semantic conventions. The attribute keys are unchanged — no action needed on your side. This only affects internal imports
+within the Quarkus source.
+
+
 == Micrometer OpenTelemetry Bridge
 
 * The default time unit for metrics, like the `http.server.request.duration` and `http.client.request.duration`, has been changed from milliseconds to *seconds*. This was done per the https://opentelemetry.io/docs/specs/semconv/http/http-metrics/#metric-httpserverrequestduration[OpenTelemetry document].
