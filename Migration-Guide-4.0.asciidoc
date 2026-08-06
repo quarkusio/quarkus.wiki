@@ -225,6 +225,79 @@ We have stopped using the simple client. All changes are based on: https://githu
 
 == OpenTelemetry
 
+=== The default OpenTelemetry OTLP protocol changed to `http/protobuf`
+
+==== What changed
+
+Starting with Quarkus 4.x, the default OTLP exporter protocol has changed from `grpc` to `http/protobuf`, and the default endpoint port from `4317` to `4318`. This aligns Quarkus with the
+https://github.com/open-telemetry/opentelemetry-specification/blob/v1.28.0/specification/protocol/exporter.md#specify-protocol[OpenTelemetry specification] and its
+https://github.com/open-telemetry/opentelemetry-java-instrumentation/pull/9993[Java implementation.]
+
+[cols="1,1,1", options="header"]
+|===
+|| Before | After
+
+| Default protocol
+| `grpc`
+| `http/protobuf`
+
+| Default endpoint
+| `\http://localhost:4317`
+| `\http://localhost:4318`
+|===
+
+WARNING: **Protocol and port must match.**
+
+==== Who is affected
+
+* Applications that rely on the **default** OTLP exporter configuration (i.e., no explicit `quarkus.otel.exporter.otlp.protocol` or `quarkus.otel.exporter.otlp.endpoint` set)
+* Applications sending telemetry to a collector that only listens on the gRPC port (4317)
+
+If you already set `quarkus.otel.exporter.otlp.protocol` and `quarkus.otel.exporter.otlp.endpoint` explicitly, **no action is required**.
+
+==== How to migrate
+
+===== Option 1: Accept the new default (recommended)
+
+If your OTLP collector supports `http/protobuf` on port 4318 (most modern collectors do), no configuration change is needed. Just verify your collector is listening on port 4318.
+
+===== Option 2: Keep using gRPC
+
+If you need to continue using gRPC, explicitly set the protocol and endpoint:
+
+[source,properties]
+----
+# To all signals:
+
+quarkus.otel.exporter.otlp.protocol=grpc
+quarkus.otel.exporter.otlp.endpoint=http://localhost:4317
+
+# Or per-signal:
+
+quarkus.otel.exporter.otlp.traces.protocol=grpc
+quarkus.otel.exporter.otlp.traces.endpoint=http://localhost:4317
+
+quarkus.otel.exporter.otlp.metrics.protocol=grpc
+quarkus.otel.exporter.otlp.metrics.endpoint=http://localhost:4317
+
+quarkus.otel.exporter.otlp.logs.protocol=grpc
+quarkus.otel.exporter.otlp.logs.endpoint=http://localhost:4317
+----
+
+==== Misconfiguration example
+
+After upgrading, if you see warnings like this in your application logs, your exporter protocol and collector port might be mismatched:
+
+[source,log]
+----
+WARN  [io.qua.ope.run.exp.otl.sen.VertxHttpSender] Failed to export spans. The request could not be executed. Full error message: Connection refused: localhost/127.0.0.1:4318
+----
+
+This means your collector is likely still listening only on port `4317` (gRPC). Either:
+
+* Configure your collector to also accept `http/protobuf` on port `4318`, or
+* Explicitly set the Quarkus exporter back to gRPC
+
 === Sampling 
 
 * The `quarkus.opentelemetry.tracer.sampler` default value was changed from `parentbased_always_on` to `parentbased_traceidratio`.
