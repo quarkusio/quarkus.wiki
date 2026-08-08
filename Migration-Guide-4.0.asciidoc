@@ -410,3 +410,30 @@ within the Quarkus source.
 == Micrometer OpenTelemetry Bridge
 
 * The default time unit for metrics, like the `http.server.request.duration` and `http.client.request.duration`, has been changed from milliseconds to *seconds*. This was done per the https://opentelemetry.io/docs/specs/semconv/http/http-metrics/#metric-httpserverrequestduration[OpenTelemetry document].
+
+== OIDC Client
+
+=== Deprecated `io.quarkus.oidc.client.OidcClientConfig` class removed
+
+Deprecated legacy `io.quarkus.oidc.client.OidcClientConfig` configuration class has been removed. When creating OIDC clients programmatically, use the `io.quarkus.oidc.client.runtime.OidcClientConfig` builder, as described in the [Use OidcClients](https://quarkus.io/guides/security-openid-connect-client-reference#use-oidc-clients) section of the OpenID Connect Client Reference guide.
+
+**Before:**
+```java
+import io.quarkus.oidc.client.OidcClientConfig;
+
+OidcClientConfig oidcClientConfig = new OidcClientConfig();
+oidcClientConfig.setClientId("client");
+oidcClientConfig.setId("clientId");
+// ...
+```
+
+**After:**
+```java
+import io.quarkus.oidc.client.runtime.OidcClientConfig;
+
+OidcClientConfig oidcClientConfig = OidcClientConfig.builder()
+        .clientId("client")
+        .id("clientId")
+        // ...
+        .build();
+```
