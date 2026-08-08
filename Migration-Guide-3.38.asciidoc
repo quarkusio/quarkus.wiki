@@ -60,3 +60,15 @@ The Elasticsearch low-level REST client extension now uses the new rest5-client 
   Best to refer to the Apache HTTP client https://hc.apache.org/httpcomponents-client-5.6.x/migration-guide/index.html[migration guide] for details.
 - Programmatic client configuration that previously required implementing `RestClientBuilder.HttpClientConfigCallback`
   now requires implementing `ElasticsearchClientConfigConfigurer`.
+
+== HTTP Host header must be localhost when `quarkus.http.host` is localhost.
+
+When `quarkus.http.host` is set to a valid localhost name (`localhost`, `127.0.0.1`, or `[::1]`), HTTP `Host` header validation is now automatically enabled in **dev** and **production** modes. Only requests whose `Host` header matches one of the known localhost names are accepted, all others receive a `400 Bad Request` response.
+
+This is done to minimize DNS rebinding attack risks.
+
+If your application runs behind a reverse proxy that propagates the external request's `Host` header to Quarkus, you may need to:
+
+* configure the allowed hosts explicitly with `quarkus.http.host-validation.allowed-hosts` or
+* disable the automatic validation with `quarkus.http.host-validation.require-localhost=false` or
+* configure the reverse proxy not to propagate the external request's `Host` header to Quarkus.
