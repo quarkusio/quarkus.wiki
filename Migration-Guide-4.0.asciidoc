@@ -415,7 +415,9 @@ within the Quarkus source.
 
 === Deprecated `io.quarkus.oidc.client.OidcClientConfig` class removed
 
-Deprecated legacy `io.quarkus.oidc.client.OidcClientConfig` configuration class has been removed. When creating OIDC clients programmatically, use the `io.quarkus.oidc.client.runtime.OidcClientConfig` builder, as described in the [Use OidcClients](https://quarkus.io/guides/security-openid-connect-client-reference#use-oidc-clients) section of the OpenID Connect Client Reference guide.
+Deprecated legacy `io.quarkus.oidc.client.OidcClientConfig` configuration class has been removed from the `quarkus-oidc-client` extension.
+
+When creating OIDC clients programmatically, use the `io.quarkus.oidc.client.runtime.OidcClientConfig` builder, as described in the [Use OidcClients](https://quarkus.io/guides/security-openid-connect-client-reference#use-oidc-clients) section of the OpenID Connect Client Reference guide.
 
 **Before:**
 ```java
@@ -424,7 +426,6 @@ import io.quarkus.oidc.client.OidcClientConfig;
 OidcClientConfig oidcClientConfig = new OidcClientConfig();
 oidcClientConfig.setClientId("client");
 oidcClientConfig.setId("clientId");
-// ...
 ```
 
 **After:**
@@ -434,6 +435,13 @@ import io.quarkus.oidc.client.runtime.OidcClientConfig;
 OidcClientConfig oidcClientConfig = OidcClientConfig.builder()
         .clientId("client")
         .id("clientId")
-        // ...
         .build();
 ```
+
+=== Deprecated RESTEasy `io.quarkus.oidc.client.filter.OidcClientRequestFilter` class removed
+
+Deprecated RESTEasy `io.quarkus.oidc.client.filter.OidcClientRequestFilter` class was removed from the `quarkus-resteasy-client-oidc-filter`.
+
+If you already use an `io.quarkus.oidc.client.filter.OidcClientFilter` annotation, your application is not impacted.
+
+If you explicitly register an OIDC client request filter by listing this deprecated class with `@RegisterProvider(io.quarkus.oidc.client.filter.OidcClientRequestFilter)` then either switch to `@OidcClientFilter` or `@RegisterProvider(io.quarkus.oidc.client.resteasy.filter.OidcClientRequestFilter)`.
