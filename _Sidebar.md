@@ -19,7 +19,7 @@
 ### Next version in `3.x`
 
 <!-- NEXT_VERSION_3X -->
-- [3.39](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.39)
+- [3.40](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.40)
 
 ---
 
