@@ -13,6 +13,10 @@ Starting with Quarkus 4, Java 21 is the minimum version to use.
 Java 25 is recommended.
 Java 17 is not supported anymore.
 
+== UBI 10 for container images
+
+By default, the container images are now based on UBI 10.
+
 == Quarkus Data
 
 === Packages and types
