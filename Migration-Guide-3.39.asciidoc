@@ -6,3 +6,23 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
+
+== Quarkus Data
+
+=== Packages and types :gear: :white_check_mark:
+
+- Package renamed from `io.quarkus.hibernate.panache` to `io.quarkus.data.hibernate`
+- `PanacheEntity` was split into `ManagedEntity` (for `Session`-backed entities) and `RecordEntity` (for `StatelessSession`-backed entities)
+- Use `.Reactive` suffix (first) for the reactive variant
+- Use `.CustomId` suffix (second) if you want to define your own `@Id`
+- Similarly for `PanacheRepository`
+- `PanacheQuery` renamed to `DataQuery`
+- Most internal types renmaed to drop the `Panache` or `Panache Next` names and better readability
+- Switched from `org.hibernate:hibernate-jpamodelgen` annotation processor to `io.quarkus:quarkus-data-processor`
+
+=== Sorting, ordering, paging
+
+- Switched to the Jakarta Data sorting, ordering and paging types
+- Grouped the paging operations in new `DataQuery.pages()` and `DataQuery.limits()`
+- Support cursors
+- Moved the optional `Sort` parameter from repositories operations to `DataQuery`
