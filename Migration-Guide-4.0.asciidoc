@@ -215,6 +215,16 @@ We have stopped using the simple client. All changes are based on: https://githu
 
 == OpenTelemetry
 
+=== OpenTelemetry Metrics and Logs are now stable and enabled by default
+
+This also makes `quarkus-micrometer-opentelemetry` stable. This includes the Micrometer to OpenTelemetry metrics bridge.
+
+Please mind that using the `quarkus-micrometer-registry-prometheus` along with `quarkus-opentelemetry` will now produce independent Micrometer metrics and OpenTelemetry metrics. If you don't need the later, you can disable it explicitly at build time with:
+
+```
+quarkus.otel.metrics.enabled=false
+```
+
 === The default OpenTelemetry OTLP protocol changed to `http/protobuf`
 
 ==== What changed
