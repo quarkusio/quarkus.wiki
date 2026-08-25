@@ -445,3 +445,7 @@ Deprecated RESTEasy `io.quarkus.oidc.client.filter.OidcClientRequestFilter` clas
 If you already use an `io.quarkus.oidc.client.filter.OidcClientFilter` annotation, your application is not impacted.
 
 If you explicitly register an OIDC client request filter by listing this deprecated class with `@RegisterProvider(io.quarkus.oidc.client.filter.OidcClientRequestFilter)` then either switch to `@OidcClientFilter` or `@RegisterProvider(io.quarkus.oidc.client.resteasy.filter.OidcClientRequestFilter)`.
+
+== Redis client
+
+The interface `RedisHostsProvider` used to have a method `Set<URI> getHosts()`. This method now returns `Collection<URI>`. This change is binary incompatible, but it is source compatible. You don't have to change your `RedisHostsProvider` implementations.
