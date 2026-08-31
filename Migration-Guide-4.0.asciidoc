@@ -120,7 +120,7 @@ The following configuration properties (deprecated prior to Quarkus 3.33) have b
 | `quarkus.vertx.worker-pool-size` | 3.4.0.CR1 | `quarkus.vertx.event-loops-pool-size` or Vert.x defaults
 |===
 
-
+If you are still using any of these deprecated configurations, update to their replacements. Remember to check any `ConfigSource` in use (`application.properties`, System, Environment, `pom.xml`, or others in use). These removed properties wil be flagged by Quarkus as being unused.
 
 == Core                                                                                  
 
