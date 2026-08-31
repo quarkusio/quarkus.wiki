@@ -17,6 +17,111 @@ Java 17 is not supported anymore.
 
 By default, the container images are now based on UBI 10.
 
+== Config
+
+The following configuration properties (deprecated prior to Quarkus 3.33) have been removed:
+
+[cols="3,1,2", options="header"]
+|===
+| Removed Configuration Property | Deprecated Since | Replacement
+
+| `quarkus.debug.dump-build-metrics` | 3.31 | `quarkus.builder.metrics.enabled`
+| `quarkus.snapstart.enable` | 3.26 | `quarkus.snapstart.enabled`
+| `quarkus.native.enable-vm-inspection` | 3.0.0.Alpha3 | `quarkus.native.monitoring.`
+| `quarkus.native.resources.excludes` | 3.29 | Use of `reachability-metadata.json` for Mandrel/GraalVM
+| `quarkus.log.console.enable` | 3.26 | `quarkus.log.console.enabled`
+| `quarkus.log.file.enable` | 3.26 | `quarkus.log.file.enabled`
+| `quarkus.log.syslog.enable` | 3.26 | `quarkus.log.syslog.enabled`
+| `quarkus.log.socket.enable` | 3.26 | `quarkus.log.socket.enabled`
+| `quarkus.log.console.async` | 3.24 | `quarkus.log.console.async.enabled`
+| `quarkus.log.file.async` | 3.24 | `quarkus.log.file.async.enabled`
+| `quarkus.log.syslog.async` | 3.24 | `quarkus.log.syslog.async.enabled`
+| `quarkus.log.console.json` | 3.19 | `quarkus.log.console.json.enabled`
+| `quarkus.package.create-appcds` | 3.32 | `quarkus.package.jar.aot.enabled`
+| `quarkus.package.appcds-builder-image` | 3.32 | `quarkus.package.jar.aot.builder-image`
+| `quarkus.package.appcds-use-container` | 3.32 | `quarkus.package.jar.aot.use-container`
+| `quarkus.package.jar.appcds.enabled` | 3.32 | `quarkus.package.jar.aot.enabled`
+| `quarkus.package.jar.appcds.builder-image` | 3.32 | `quarkus.package.jar.aot.builder-image`
+| `quarkus.package.jar.appcds.use-container` | 3.32 | `quarkus.package.jar.aot.use-container`
+| `quarkus.package.jar.appcds.use-aot` | 3.32 | `quarkus.package.jar.aot.enabled`
+| `quarkus.hibernate-orm.database.generation` | 3.22 | `quarkus.hibernate-orm.schema-management.strategy`
+| `quarkus.hibernate-orm.database.generation.create-schemas` | 3.22 | `quarkus.hibernate-orm.schema-management.create-schemas`
+| `quarkus.hibernate-orm.database.generation.halt-on-error` | 3.22 | `quarkus.hibernate-orm.schema-management.halt-on-error`
+| `quarkus.hibernate-orm.database.globally-quoted-identifiers` | 3.0.0.Alpha3 | `quarkus.hibernate-orm.quote-identifiers.strategy`
+| `quarkus.hibernate-orm.batch-fetch-size` | 1.9.0.CR1 | `quarkus.hibernate-orm.fetch.batch-size`
+| `quarkus.hibernate-orm.max-fetch-depth` | 1.9.0.CR1 | `quarkus.hibernate-orm.fetch.max-depth`
+| `quarkus.hibernate-orm.metadata-builder-contributor` | 3.31.0.CR1 | `TypeContributor`, `FunctionContributor`, or `AdditionalMappingContributor`
+| `quarkus.hibernate-orm.multitenant-schema-datasource` | 3.12.0.CR1 | `quarkus.hibernate-orm.datasource`
+| `quarkus.hibernate-orm.dialect.storage-engine` | 3.26.0.CR1 | `quarkus.hibernate-orm.dialect.mysql.storage-engine` or `quarkus.hibernate-orm.dialect.mariadb.storage-engine`
+| `quarkus.hibernate-orm.validation.enabled` | 3.19 | `quarkus.hibernate-orm.validation.mode`
+| `quarkus.hibernate-orm.log.bind-param` | 1.10.0.CR1 | `quarkus.hibernate-orm.log.bind-parameters`
+| `quarkus.hibernate-search-orm.automatic-indexing.synchronization.strategy` | 3.3.0.CR1 | `quarkus.hibernate-search-orm.indexing.plan.synchronization.strategy`
+| `quarkus.hibernate-search-orm.automatic-indexing.enable-dirty-check` | 3.3.0.CR1 | None
+| `quarkus.oidc.tls.verification` | 3.16.0.CR1 | https://quarkus.io/guides/tls-registry-reference/[TLS Registry]
+| `quarkus.oidc.tls.trust-store-file` | 3.16.0.CR1 | https://quarkus.io/guides/tls-registry-reference/[TLS Registry]
+| `quarkus.oidc.tls.trust-store-password` | 3.16.0.CR1 | https://quarkus.io/guides/tls-registry-reference/[TLS Registry]
+| `quarkus.oidc.tls.trust-store-cert-alias` | 3.16.0.CR1 | https://quarkus.io/guides/tls-registry-reference/[TLS Registry]
+| `quarkus.oidc.tls.trust-store-file-type` | 3.16.0.CR1 | https://quarkus.io/guides/tls-registry-reference/[TLS Registry]
+| `quarkus.oidc.tls.trust-store-provider` | 3.16.0.CR1 | https://quarkus.io/guides/tls-registry-reference/[TLS Registry]
+| `quarkus.oidc.tls.key-store-file` | 3.16.0.CR1 | https://quarkus.io/guides/tls-registry-reference/[TLS Registry]
+| `quarkus.oidc.tls.key-store-file-type` | 3.16.0.CR1 | https://quarkus.io/guides/tls-registry-reference/[TLS Registry]
+| `quarkus.oidc.tls.key-store-provider` | 3.16.0.CR1 | https://quarkus.io/guides/tls-registry-reference/[TLS Registry]
+| `quarkus.oidc.tls.key-store-password` | 3.16.0.CR1 | https://quarkus.io/guides/tls-registry-reference/[TLS Registry]
+| `quarkus.oidc.tls.key-store-key-alias` | 3.16.0.CR1 | https://quarkus.io/guides/tls-registry-reference/[TLS Registry]
+| `quarkus.oidc.tls.key-store-key-password` | 3.16.0.CR1 | https://quarkus.io/guides/tls-registry-reference/[TLS Registry]
+| `quarkus.oidc.proxy.host` | 3.31 | `quarkus.oidc.proxy.proxy-configuration-name`
+| `quarkus.oidc.proxy.port` | 3.31 | `quarkus.oidc.proxy.proxy-configuration-name`
+| `quarkus.oidc.proxy.username` | 3.31 | `quarkus.oidc.proxy.proxy-configuration-name`
+| `quarkus.oidc.proxy.password` | 3.31 | `quarkus.oidc.proxy.proxy-configuration-name`
+| `quarkus.oidc.authentication.pkce-secret` | 3.3.0.CR1 | `quarkus.oidc.authentication.state-secret`
+| `quarkus.keycloak.policy-enforcer.enable` | 3.26 | `quarkus.keycloak.policy-enforcer.enabled`
+| `quarkus.keycloak.policy-enforcer.paths.*.path` | 3.10 | `quarkus.keycloak.policy-enforcer.paths.*.paths`
+| `quarkus.rest-client.proxy-address` | 3.31.0.CR1 | `quarkus.rest-client.proxy-configuration-name`
+| `quarkus.rest-client.proxy-user` | 3.31.0.CR1 | `quarkus.rest-client.proxy-configuration-name`
+| `quarkus.rest-client.proxy-password` | 3.31.0.CR1 | `quarkus.rest-client.proxy-configuration-name`
+| `quarkus.rest-client.non-proxy-hosts` | 3.31.0.CR1 | `quarkus.rest-client.proxy-configuration-name`
+| `quarkus.rest-client.proxy-connect-timeout` | 3.31.0.CR1 | `quarkus.rest-client.proxy-configuration-name`
+| `*/mp-rest/proxyAddress` | 3.31.0.CR1 | `quarkus.rest-client.*.proxy-configuration-name`
+| `quarkus.rest-client.multipart.max-chunk-size` | 3.14.0.CR1 | `quarkus.rest-client.max-chunk-size`
+| `quarkus.rest.qute.template-instance-non-blocking-type` | 3.10 | None
+| `quarkus.infinispan-client.server-list` | 2.16.0.CR1 | `quarkus.infinispan-client.hosts`
+| `quarkus.infinispan-client.auth-username` | 2.16.0.CR1 | `quarkus.infinispan-client.username`
+| `quarkus.infinispan-client.auth-password` | 2.16.0.CR1 | `quarkus.infinispan-client.password`
+| `quarkus.infinispan-client.near-cache-max-entries` | 3.1.0.CR1 | Per-cache near cache configuration
+| `quarkus.infinispan-client.devservices.tracing.enabled` | 3.12.0.CR1 | Infinispan config files
+| `quarkus.infinispan-client.devservices.tracing.exporter.otlp.endpoint` | 3.12.0.CR1 | Infinispan config files
+| `quarkus.mailer.ssl` | 3.12.0.CR1 | `quarkus.mailer.tls`
+| `quarkus.mailer.trust-all` | 3.12.0.CR1 | https://quarkus.io/guides/tls-registry-reference/[TLS Registry]
+| `quarkus.mailer.key-store` | 2.1.0.CR1 | `quarkus.mailer.trust-store.path`
+| `quarkus.mailer.key-store-password` | 2.1.0.CR1 | `quarkus.mailer.trust-store.password`
+| `quarkus.micrometer.binder.vertx.match-patterns` | 1.12.0.CR1 | `quarkus.micrometer.binder.http-server.match-patterns`
+| `quarkus.micrometer.binder.vertx.ignore-patterns` | 1.12.0.CR1 | `quarkus.micrometer.binder.http-server.ignore-patterns`
+| `quarkus.mongodb.tls-insecure` | 3.21 | https://quarkus.io/guides/tls-registry-reference/[TLS Registry]
+| `quarkus.mongodb.native.dns.use-vertx-dns-resolver` | 2.12.0.CR1 | The resolver is always used
+| `quarkus.transaction-manager.unsafe-multiple-last-resources` | 3.11.0.CR1 | None. Not recoomended for use.
+| `quarkus.cache.redis.ttl` | 3.3.0 | `quarkus.cache.redis.expire-after-write`
+| `quarkus.redis.*.proxy.host` | 3.30.0.CR1 | `quarkus.redis.*.proxy-configuration-name`
+| `quarkus.redis.*.proxy.port` | 3.30.0.CR1 | `quarkus.redis.*.proxy-configuration-name`
+| `quarkus.redis.*.proxy.username` | 3.30.0.CR1 | `quarkus.redis.*.proxy-configuration-name`
+| `quarkus.redis.*.proxy.password` | 3.30.0.CR1 | `quarkus.redis.*.proxy-configuration-name`
+| `quarkus.redis.*.net.non-proxy-hosts` | 3.30.0.CR1 | `quarkus.redis.*.proxy-configuration-name`
+| `quarkus.smallrye-graphql-client.*.proxy-host` | 3.31.0 | `quarkus.smallrye-graphql-client.*.proxy-configuration-name`
+| `quarkus.smallrye-graphql-client.*.proxy-port` | 3.31.0 | `quarkus.smallrye-graphql-client.*.proxy-configuration-name`
+| `quarkus.smallrye-graphql-client.*.proxy-username` | 3.31.0 | `quarkus.smallrye-graphql-client.*.proxy-configuration-name`
+| `quarkus.smallrye-graphql-client.*.proxy-password` | 3.31.0 | `quarkus.smallrye-graphql-client.*.proxy-configuration-name`
+| `quarkus.smallrye-graphql.enable` | 3.26 | `quarkus.smallrye-graphql.enabled`
+| `quarkus.smallrye-health.enable` | 3.26 | `quarkus.smallrye-health.enabled`
+| `quarkus.smallrye-health.context-propagation` | 3.30 | Context is always propagated
+| `quarkus.swagger-ui.enable` | 3.26 | `quarkus.swagger-ui.enabled`
+| `quarkus.kubernetes.init-task.image` | 3.5 | `quarkus.kubernetes.init-task.wait-for-container.image`
+| `quarkus.http.ssl.certificate.key-store-key-alias` | 3.9.0.CR1 | `quarkus.http.ssl.certificate.key-store-alias`
+| `quarkus.http.ssl.certificate.key-store-key-password` | 3.9.0.CR1 | `quarkus.http.ssl.certificate.key-store-alias-password`
+| `quarkus.http.ssl.certificate.key-store-key-password-key` | 3.9.0.CR1 | `quarkus.http.ssl.certificate.key-store-alias-password-key`
+| `quarkus.vertx.worker-pool-size` | 3.4.0.CR1 | `quarkus.vertx.event-loops-pool-size` or Vert.x defaults
+|===
+
+
+
 == Core                                                                                  
 
 === Deprecated code removed from `core/runtime` and `core/devmode-spi`                   
