@@ -17,6 +17,16 @@ Java 17 is not supported anymore.
 
 By default, the container images are now based on UBI 10.
 
+== Core                                                                                  
+
+=== Deprecated code removed from `core/runtime` and `core/devmode-spi`                   
+
+Several APIs that had been deprecated for over 12 months were removed:                   
+
+* `MemorySize(BigInteger)` constructor was removed from `io.quarkus.runtime.configuration.MemorySize`. Use one of the `MemorySize.of(*)` static factory methods instead.                                                                   
+* `io.quarkus.runtime.configuration.MemorySizeConverter` was removed entirely. Use `MemorySize.of(String)` directly instead of referencing this converter.
+* `TestWatchedFiles.setWatchedFilePaths(Map<String, Boolean>)` and `TestWatchedFiles.setWatchedFilesListener(Consumer<Map<String, Boolean>>)` were removed from `io.quarkus.dev.testing.TestWatchedFiles`. Use `setWatchedFilePaths(Map, List)` and `setWatchedFilesListener(BiConsumer)` instead.
+
 == Hibernate ORM
 
 [[hibernate-orm-default-db-version]]
