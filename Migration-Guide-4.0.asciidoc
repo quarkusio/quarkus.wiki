@@ -193,6 +193,7 @@ See https://quarkus.io/guides/databases-dev-services[Dev Services for databases]
 - Partial support for Jakarta REST 4 in Quarkus REST
 - Upgraded to RESTEasy 7
 - `SseEventSink.close()` now throws `IOException`
+- It is no longer allowed to return Quarkus REST Client `Response` or `RestResponse` responses as return values from Quarkus REST endpoints (server). This is a security precaution because most client HTTP responses need some filtering before exposing them as server responses.
 
 == Jackson
 
