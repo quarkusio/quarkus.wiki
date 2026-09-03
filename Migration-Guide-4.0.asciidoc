@@ -124,13 +124,72 @@ If you are still using any of these deprecated configurations, update to their r
 
 == Core                                                                                  
 
-=== Deprecated code removed from `core/runtime` and `core/devmode-spi`                   
+=== Deprecated code removed from `core`
 
-Several APIs that had been deprecated for over 12 months were removed:                   
+Several APIs that had been deprecated for over 12 months were removed.
 
-* `MemorySize(BigInteger)` constructor was removed from `io.quarkus.runtime.configuration.MemorySize`. Use one of the `MemorySize.of(*)` static factory methods instead.                                                                   
-* `io.quarkus.runtime.configuration.MemorySizeConverter` was removed entirely. Use `MemorySize.of(String)` directly instead of referencing this converter.
-* `TestWatchedFiles.setWatchedFilePaths(Map<String, Boolean>)` and `TestWatchedFiles.setWatchedFilesListener(Consumer<Map<String, Boolean>>)` were removed from `io.quarkus.dev.testing.TestWatchedFiles`. Use `setWatchedFilePaths(Map, List)` and `setWatchedFilesListener(BiConsumer)` instead.
+==== `CodeGenProvider` - `inputExtension()` removed
+
+The `inputExtension()` method (single extension) has been removed from `io.quarkus.deployment.CodeGenProvider`.
+The `inputExtensions()` method (array) was previously delegating to it; it now returns an empty array by default.
+
+Override `inputExtensions()` instead of `inputExtension()`:
+
+[source,java]
+----
+// Before
+@Override
+public String inputExtension() {
+    return "acme";
+}
+
+// After
+@Override
+public String[] inputExtensions() {
+    return new String[] { "acme" };
+}
+----
+
+==== `Capability.SMALLRYE_REACTIVE_MESSAGING` constant removed
+
+The `io.quarkus.deployment.Capability#SMALLRYE_REACTIVE_MESSAGING` constant has been removed.
+Use `Capability.MESSAGING` instead.
+
+==== `PackageTypeBuildItem`, `LegacyJarRequiredBuildItem`, and `UberJarRequiredBuildItem` removed
+
+The following build items in `io.quarkus.deployment.pkg.builditem` have been removed:
+
+* `PackageTypeBuildItem`
+* `LegacyJarRequiredBuildItem`
+* `UberJarRequiredBuildItem`
+
+These items were already ignored at runtime.
+To force a specific JAR type, implement a configuration customizer that sets `quarkus.package.jar.type` to `legacy-jar` or `uber-jar`, and add a build-step validation that asserts the expected type is configured.
+
+==== `LocaleProcessor.nativeImageUserLanguage()` and `nativeImageUserCountry()` made private
+
+The static methods `nativeImageUserLanguage(NativeConfig, LocalesBuildTimeConfig)` and `nativeImageUserCountry(NativeConfig, LocalesBuildTimeConfig)` on `io.quarkus.deployment.steps.LocaleProcessor` were deprecated and are now `private`.
+Obtain the default locale information through `LocalesBuildTimeConfig.defaultLocale()` directly.
+
+==== `ExecUtil` class removed
+
+The class `io.quarkus.deployment.util.ExecUtil` has been removed.
+Use the `smallrye-common-process` API instead for launching external processes.
+
+==== `MemorySize(BigInteger)` constructor removed
+
+The `MemorySize(BigInteger)` constructor has been removed from `io.quarkus.runtime.configuration.MemorySize`.
+Use one of the `MemorySize.of(*)` static factory methods instead.
+
+==== `MemorySizeConverter` removed
+
+`io.quarkus.runtime.configuration.MemorySizeConverter` has been removed entirely.
+Use `MemorySize.of(String)` directly instead.
+
+==== `TestWatchedFiles` method signatures changed
+
+`TestWatchedFiles.setWatchedFilePaths(Map<String, Boolean>)` and `TestWatchedFiles.setWatchedFilesListener(Consumer<Map<String, Boolean>>)` have been removed from `io.quarkus.dev.testing.TestWatchedFiles`.
+Use `setWatchedFilePaths(Map, List)` and `setWatchedFilesListener(BiConsumer)` instead.
 
 == Hibernate ORM
 
