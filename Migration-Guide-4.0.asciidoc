@@ -191,6 +191,83 @@ Use `MemorySize.of(String)` directly instead.
 `TestWatchedFiles.setWatchedFilePaths(Map<String, Boolean>)` and `TestWatchedFiles.setWatchedFilesListener(Consumer<Map<String, Boolean>>)` have been removed from `io.quarkus.dev.testing.TestWatchedFiles`.
 Use `setWatchedFilePaths(Map, List)` and `setWatchedFilesListener(BiConsumer)` instead.
 
+== Independent Projects
+
+=== Deprecated code removed from `independent-projects`
+
+Several APIs in the bootstrap, devtools, and ArC modules that had been deprecated for over 12 months were removed.
+These are extension-author and tooling-author level APIs; typical application developers are not affected.
+
+==== `QuarkusBootstrap.builder(Path)` removed
+
+The `builder(Path applicationRoot)` factory method has been removed from `io.quarkus.bootstrap.app.QuarkusBootstrap`.
+Use `builder()` and set the application root explicitly:
+
+[source,java]
+----
+// Before
+QuarkusBootstrap.builder(applicationRoot);
+
+// After
+QuarkusBootstrap.builder().setApplicationRoot(PathList.of(applicationRoot));
+----
+
+==== `AdditionalDependency.getArchivePath()` removed
+
+The `getArchivePath()` method has been removed from `io.quarkus.bootstrap.app.AdditionalDependency`.
+Use `getResolvedPaths()`, which returns an `io.quarkus.paths.PathCollection`, instead of the previously returned `PathsCollection`.
+
+==== `CapabilityContract` deprecated factory and constructor removed
+
+The `providesCapabilities(String, String)` static factory and the `CapabilityContract(String, Collection)` constructor have been removed from `io.quarkus.bootstrap.model.CapabilityContract`.
+Use `of(String extension, String providesStr, String requiresStr)` and the `CapabilityContract(String, Collection, Collection)` constructor instead, passing `null`/`List.of()` for the requires argument:
+
+[source,java]
+----
+// Before
+CapabilityContract.providesCapabilities(extension, provides);
+
+// After
+CapabilityContract.of(extension, provides, null);
+----
+
+==== `ArtifactKey.gac()` and `gact()` removed
+
+The `gac(String, String, String)` and `gact(String, String, String, String)` static factory methods have been removed from `io.quarkus.maven.dependency.ArtifactKey`.
+Use `of(String groupId, String artifactId, String classifier, String type)` instead:
+
+[source,java]
+----
+// Before
+ArtifactKey.gac(groupId, artifactId, classifier);
+ArtifactKey.gact(groupId, artifactId, classifier, type);
+
+// After
+ArtifactKey.of(groupId, artifactId, classifier, null);
+ArtifactKey.of(groupId, artifactId, classifier, type);
+----
+
+==== `BootstrapDebug` constants removed
+
+The `DEBUG_CLASSES_DIR`, `DEBUG_TRANSFORMED_CLASSES_DIR`, and `DEBUG_SOURCES_DIR` constants have been removed from `io.quarkus.bootstrap.BootstrapDebug`.
+Use the `debugClassesDir()`, `transformedClassesDir()`, and `debugSourcesDir()` methods instead.
+They are methods rather than constants so that the underlying system properties are re-read over the life of the JVM, which matters for tests.
+
+==== `CreateProject.quarkusMavenPluginVersion()` and `quarkusGradlePluginVersion()` removed
+
+The `quarkusMavenPluginVersion(String)` and `quarkusGradlePluginVersion(String)` methods have been removed from `io.quarkus.devtools.commands.CreateProject`.
+Use `quarkusPluginVersion(String)`, which sets the correct version based on the project's build tool.
+
+==== `QuarkusCodestartTestBuilder.standaloneExtensionCatalog(...)` removed
+
+The `standaloneExtensionCatalog(String quarkusBomGroupId, String quarkusBomVersion)` and `standaloneExtensionCatalog()` methods have been removed from `io.quarkus.devtools.testing.codestarts.QuarkusCodestartTestBuilder`.
+Use `withQuarkusBom(...)` and `setupStandaloneExtensionTest()` respectively.
+
+==== `ObserverInfo.getId()` removed
+
+The `getId()` method has been removed from `io.quarkus.arc.processor.ObserverInfo`.
+Use `getUserId()` instead.
+
 == Hibernate ORM
 
 [[hibernate-orm-default-db-version]]
