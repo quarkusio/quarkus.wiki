@@ -268,6 +268,23 @@ Use `withQuarkusBom(...)` and `setupStandaloneExtensionTest()` respectively.
 The `getId()` method has been removed from `io.quarkus.arc.processor.ObserverInfo`.
 Use `getUserId()` instead.
 
+== Devtools
+
+=== Deprecated code removed from `devtools`
+
+Two Maven plugin-tooling helper methods that had been deprecated for over 12 months were removed.
+These are extension-author and tooling-author level APIs; typical application developers are not affected.
+
+==== `QuarkusBootstrapMojo.repositorySystem()` and `remoteRepositoryManager()` removed
+
+The `repositorySystem()` and `remoteRepositoryManager()` methods have been removed from `io.quarkus.maven.QuarkusBootstrapMojo`.
+Use `repositorySystemSession()`, which is still available, to access the underlying Aether repository system session instead.
+
+==== `QuarkusBootstrapProvider.repositorySystem()` and `remoteRepositoryManager()` removed
+
+The `repositorySystem()` and `remoteRepositoryManager()` methods have been removed from `io.quarkus.maven.QuarkusBootstrapProvider`.
+There is no direct replacement; these were internal helpers exposing Aether internals that are no longer needed now that dependency resolution goes through the workspace-aware artifact resolver.
+
 == Hibernate ORM
 
 [[hibernate-orm-default-db-version]]
