@@ -48,13 +48,13 @@ Releases get announced here: https://groups.google.com/g/quarkus-dev.
 
 - Full Platform release (and official announcement) on September 30th 2026
 
-## 3.40 LTS (Proposal)
+## 3.40 LTS
 
 - Core CR1 on September 16th 2026
 - Core Final on September 23rd 2026
 - Full Platform release (and official announcement) on September 30th 2026
 
-## 3.39 (Proposal)
+## 3.39
 
 **Feature freeze for 3.40 LTS**
 
@@ -62,13 +62,13 @@ Releases get announced here: https://groups.google.com/g/quarkus-dev.
 - Core Final on August 19th 2026
 - Full Platform release (and official announcement) on August 26th 2026
 
-## 3.38 (Proposal)
+## 3.38
 
 - Core CR1 on July 15th 2026
 - Core Final on July 22th 2026
 - Full Platform release (and official announcement) on July 29th 2026
 
-## 3.37 (Proposal)
+## 3.37
 
 - Core CR1 on June 10th 2026
 - Core Final on June 17th 2026
