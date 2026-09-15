@@ -481,6 +481,16 @@ We have stopped using the simple client. All changes are based on: https://githu
   `"hibernate_flushes_total{entityManagerFactory=\"<default>\",env=\"test\",env2=\"test\",registry=\"prometheus\",} 1.0"`
   * It is no longer possible to create a metric generating Service Level Objectives and Percentiles at the same time.
 
+=== Micrometer registries and OpenTelemetry metrics
+
+OpenTelemetry metrics is now enabled by default when the `quarkus-opentelemetry` or `quarkus-micrometer-opentelemetry` are set as dependencies of the project. 
+
+If any other Micrometer registry is present, like the popular `quarkus-micrometer-registry-prometheus`, a warning will be thrown at build time stating: 
+
+```log
+[WARNING] [io.quarkus.micrometer.deployment.MicrometerProcessor] Redundant metrics collection detected: both Micrometer (registries: PrometheusMeterRegistry) and OpenTelemetry are active. Consider disabling one system (e.g., setting quarkus.otel.metrics.enabled=false).
+```
+The user might want metrics produced in both systems but usually this is not the case and we added this reminder. 
 
 == OpenTelemetry
 
