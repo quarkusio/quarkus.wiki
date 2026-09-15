@@ -12,6 +12,42 @@ Releases get announced here: https://groups.google.com/g/quarkus-dev.
 > - The Core release is released first. It contains all the artifacts from the [Core repository](https://github.com/quarkusio/quarkus). Extension maintainers usually depend on this release.
 > - The [Quarkus Platform](https://github.com/quarkusio/quarkus-platform) is released one week after so that Platform members have the time to contribute updates to the Platform. The Platform release is what is consumed by end users (via `io.quarkus.platform:quarkus-bom`) and we announce the new Quarkus release only then.
 
+## 4.3 LTS (Proposal)
+
+- Core CR1 on March 17th 2027
+- Core Final on March 24th 2027
+- Full Platform release (and official announcement) on March 31st 2027
+
+## 4.2 (Proposal)
+
+**Feature freeze for 4.3 LTS**
+
+- Core CR1 on February 10th 2027 - Feature freeze for 4.3 LTS
+- Core Final on February 17th 2027
+- Full Platform release (and official announcement) on February 24th 2027
+
+## 4.1 (Proposal)
+
+- Core CR1 on January 13th 2027
+- Core Final on January 20th 2027
+- Full Platform release (and official announcement) on January 27th 2027
+
+## As usual, no feature release at the end of December
+
+## 4.0 (Proposal)
+
+- Core CR1 on November 4th 2026 (1 week earlier than usual to get more testing time)
+- Core Final on November 18th 2026
+- Full Platform release (and official announcement) on November 25th 2026
+
+## 4.0 Beta2
+
+- Full Platform release (and official announcement) on October 28th 2026
+
+## 4.0 Beta1
+
+- Full Platform release (and official announcement) on September 30th 2026
+
 ## 3.40 LTS (Proposal)
 
 - Core CR1 on September 16th 2026
