@@ -728,3 +728,7 @@ If you explicitly register an OIDC client request filter by listing this depreca
 == Redis client
 
 The interface `RedisHostsProvider` used to have a method `Set<URI> getHosts()`. This method now returns `Collection<URI>`. This change is binary incompatible, but it is source compatible. You don't have to change your `RedisHostsProvider` implementations.
+
+== SmallRye Fault Tolerance
+
+SmallRye Fault Tolerance was updated to version 7.0, which removes several deprecated features. See the https://smallrye.io/blog/fault-tolerance-7-0-0/[release notes] to learn more.
