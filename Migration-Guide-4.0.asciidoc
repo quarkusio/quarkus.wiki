@@ -732,3 +732,9 @@ The interface `RedisHostsProvider` used to have a method `Set<URI> getHosts()`. 
 == SmallRye Fault Tolerance
 
 SmallRye Fault Tolerance was updated to version 7.0, which removes several deprecated features. See the https://smallrye.io/blog/fault-tolerance-7-0-0/[release notes] to learn more.
+
+Notably, SmallRye Fault Tolerance no longer recognizes the `@Blocking` and `@NonBlocking` annotations on guarded methods. Consequently, all guarded methods with one of these annotations are marked as invalid during Quarkus build, because these annotations may only be put on "entrypoints".
+
+If you're using the SmallRye Fault Tolerance *non-compatible* mode, which is the Quarkus default, all asynchronous methods are automatically treated as non-blocking, so you can just remove `@NonBlocking`. Instead of `@Blocking`, use MicroProfile Fault Tolerance's `@Asynchronous`.
+
+If you're using the SmallRye Fault Tolerance *compatible* mode, use SmallRye Fault Tolerance's `@AsynchronousNonBlocking` instead of `@NonBlocking`, and MicroProfile Fault Tolerance's `@Asynchronous` instead of `@Blocking`.
