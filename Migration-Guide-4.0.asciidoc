@@ -340,6 +340,16 @@ See <<hibernate-orm-default-db-version>> for details.
 
 See https://quarkus.io/guides/databases-dev-services[Dev Services for databases] for details.
 
+== HTTP
+
+=== Semicolon is no longer a query parameter delimiter
+
+The HTTP server no longer treats the semicolon (`;`) as a query parameter delimiter by default.
+Only the ampersand (`&`) separates query parameters. For example, the query string `a=1;b=2` now yields a single parameter `a` with the value `1;b=2`, rather than two parameters `a` and `b`.
+
+To restore the previous behavior, set `quarkus.http.use-semicolon-as-query-param-delimiter=true`.
+For the management interface, set `quarkus.management.use-semicolon-as-query-param-delimiter=true`.
+
 == Jakarta REST
 
 - Upgraded to Jakarta REST 4 APIs
