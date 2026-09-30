@@ -3,13 +3,14 @@
 ### Current version
 
 <!-- CURRENT_VERSION -->
-- [3.39](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.39)
+- [3.40](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.40)
 
 ---
 
 ### LTS versions
 
 <!-- LTS_VERSION -->
+- [3.40 LTS](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.40)
 - [3.33 LTS](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.33)
 - [3.27 LTS](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.27)
 - [3.20 LTS](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.20)
