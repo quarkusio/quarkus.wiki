@@ -249,6 +249,134 @@ quarkus.jackson.fail-on-trailing-tokens=false
 
 The full migration guide can be found https://github.com/FasterXML/jackson/blob/main/jackson3/MIGRATING_TO_JACKSON_3.md#changes-mapperfeature[here]
 
+== Persistence
+
+=== `H2DatabaseTestResource` deprecated
+
+`H2DatabaseTestResource` is now deprecated. Dev Services for H2 automatically starts an in-process database when `quarkus.datasource.db-kind=h2` is set and no JDBC URL is configured. In the case of H2, this does not require docker/podman.
+
+See https://quarkus.io/guides/databases-dev-services[Dev Services for databases] for details.
+
+=== Hibernate ORM
+
+[[hibernate-orm-default-db-version]]
+==== Application may fail to start due to higher default version for dialects
+
+Quarkus now defaults to assuming more recent versions of databases at build time, which could lead to startup errors such as the one bellow when using Hibernate ORM to connect to an older version of a database:
+
+```
+io.quarkus.runtime.configuration.ConfigurationException: Persistence unit '<default>' was configured to run with a database version of at least '16', but the actual version is '15.0.1'. Consider upgrading your database. The minimum version supported by the PostgreSQLDialect dialect is 13.0.0. Alternatively, rebuild your application with 'quarkus.datasource.db-version=15.0.1' (but this may disable some features and/or impact performance negatively). As a last resort, if you are certain your application will work correctly even though the database version is incorrect, disable the check with 'quarkus.hibernate-orm.database.version-check.enabled=false'.
+	at io.quarkus.hibernate.orm.runtime.service.QuarkusRuntimeInitDialectFactory.checkActualDbVersion(QuarkusRuntimeInitDialectFactory.java:112)
+	at io.quarkus.hibernate.orm.runtime.observers.QuarkusSessionFactoryObserverForDbVersionCheck.sessionFactoryCreated(QuarkusSessionFactoryObserverForDbVersionCheck.java:15)
+	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:33)
+	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:323)
+        [...]
+```
+
+To fix this, either upgrade your database, or follow the configuration instructions in the error message.
+
+The new default (minimum) database versions are documented https://quarkus.io/guides/hibernate-orm#hibernate-dialect-supported-databases[here], along with configuration instructions.
+To save you a click:
+
+* IBM Db2 12.1
+* MariaDB 11.4
+* Microsoft SQL Server 16 (2022)
+* MySQL 8.4
+* Oracle Database 23
+* PostgreSQL 16
+
+[NOTE]
+.Why?
+====
+When building a Quarkus application, a Hibernate dialect is determined at build time, along with the version of the database it targets, which allows generating Hibernate metadata early and reduces startup times, especially in native mode.
+
+Historically, the version of the database has always defaulted to the earliest supported version, which maximizes compatibility with older versions of databases, but with newer versions of databases leads to sub-par performance and potentially makes some features unavailable. This is true regardless of the actual DB version being used at runtime, because that part of Hibernate's behavior is set at build time.
+
+The best known example of this is the many warnings issued when managing the schema on an Oracle database, because Quarkus defaulted to Oracle 19, which does not support `IF EXISTS` statements in DDL -- while newer versions do.
+
+This change allows Quarkus to deliver the best performance and functionality by default, while preserving the ability to opt into a compatibility mode by setting the datasource's `db-version`.
+====
+
+==== Upgrade to Hibernate ORM 8.0
+
+The Quarkus extension for Hibernate ORM was upgraded from Hibernate ORM 7.4 to 8.0, which uses Jakarta Persistence 4.0.
+The following changes are most likely to affect existing applications.
+
+Refer to the https://docs.hibernate.org/orm/8.0/migration-guide/[Hibernate ORM 8.0 migration guide] for more information.
+
+==== API changes
+
+* https://docs.hibernate.org/orm/8.0/migration-guide/#session-replicate[`Session.replicate()` and `ReplicationMode` were removed]. Consider `StatelessSession.upsert()` where appropriate.
+* https://docs.hibernate.org/orm/8.0/migration-guide/#stateless[`StatelessSession.insert()` no longer returns an identifier, and `fetch()` now returns the fetched value] to comply with Jakarta Persistence's `EntityAgent` API.
+* https://docs.hibernate.org/orm/8.0/migration-guide/#query-api[Query APIs now distinguish selection queries from mutation statements]. Mutation queries should use `@NamedStatement` or `@NamedNativeStatement` instead of `@NamedQuery` or `@NamedNativeQuery`.
+* https://docs.hibernate.org/orm/8.0/migration-guide/#api-changes[Hibernate ORM 8 removed the deprecated `org.hibernate.jpa.QueryHints` class]. Replace Hibernate-specific constants such as `QueryHints.HINT_CACHEABLE` with `org.hibernate.jpa.HibernateHints.HINT_CACHEABLE`; use `org.hibernate.jpa.SpecHints` for Jakarta Persistence hints. To list supported hint names, use `AvailableHints.getDefinedHints()` instead of `QueryHints.getDefinedHints()`.
+* https://docs.hibernate.org/orm/8.0/migration-guide/#generic-generator[`@GenericGenerator` has changed]: existing declarations using `name` or `strategy` must be updated to the new form.
+* https://docs.hibernate.org/orm/8.0/migration-guide/#transform-removal[The deprecated `org.hibernate.transform` package was removed]. Migrate result transformations to `TupleTransformer`, constructor expressions, or `@ConstructorResult` as appropriate.
+
+Automatic `QueryHints` migration recipes are available in https://github.com/quarkusio/quarkus-updates/[quarkus-updates] and https://github.com/hibernate/hibernate-migration-recipes[hibernate-migration-recipes].
+
+==== Behavioral changes
+
+* https://docs.hibernate.org/orm/8.0/migration-guide/#java-time-direct-jdbc[Hibernate ORM now passes `java.time` values directly to JDBC by default] where supported. In particular, `quarkus.hibernate-orm.jdbc.timezone` will not adjust directly handled values, and `OffsetDateTime`, `OffsetTime`, or supported `ZonedDateTime` mappings may retain their offsets even when timezone storage is set to `normalize` or `normalize-utc`. Check existing temporal data and mappings before upgrading; `quarkus.hibernate-orm.unsupported-properties."hibernate.type.java_time_use_direct_jdbc"=false` or `quarkus.hibernate-orm."persistence-unit-name".unsupported-properties."hibernate.type.java_time_use_direct_jdbc"=false` restores the legacy conversion path if needed.
+* https://docs.hibernate.org/orm/8.0/migration-guide/#validation-ddl-influence[Hibernate ORM 8 changes how Jakarta Validation constraints are applied to generated DDL]. Quarkus retains its existing validation-mode behavior: constraints such as `@NotNull` and `@Size` affect generated DDL with `quarkus.hibernate-orm.validation.mode=ddl`, or with the default auto mode when a Bean Validation provider is present. They do not affect DDL with `callback` or `none`. No additional Hibernate ORM setting is needed to preserve that behavior.
+* https://docs.hibernate.org/orm/8.0/migration-guide/#graph-flushing-behavior[Graph-based flushing can change the order or shape of SQL statements]. Applications relying on a particular statement order should review their mappings and tests.
+* https://docs.hibernate.org/orm/8.0/migration-guide/#query-type-mismatch[Query result types are checked more strictly]; correct projections or the result class supplied to query creation if a query now fails.
+* https://docs.hibernate.org/orm/8.0/migration-guide/#session-get[The new Jakarta Persistence `EntityHandler.get()` semantics differ from the former Hibernate `Session.get()` behavior]: missing entities cause `EntityNotFoundException` rather than returning `null`.
+This is only relevant when upgrading directly from Quarkus 3.23 or older, as https://docs.hibernate.org/orm/7.0/migration-guide/#defer-to-jpa[`Session.get()` was removed in Quarkus 3.24 / Hibernate ORM 7.0].
+
+==== Session metrics logging
+
+The `quarkus.hibernate-orm.log-session-metrics` property has been removed. Remove it from your configuration.
+Hibernate ORM controls per-session metrics logging with the `org.hibernate.session.metrics` log category instead.
+To enable it, add the following to `application.properties`:
+
+[source,properties]
+----
+quarkus.log.category."org.hibernate.session.metrics".level=DEBUG
+quarkus.log.category."org.hibernate.session.metrics".min-level=DEBUG
+----
+
+Per-session metrics are not logged at the default log level. This log category is independent of `quarkus.hibernate-orm.statistics`, which controls statistics collection.
+The setting `quarkus.hibernate-orm.log-session-metrics` was already ignored in Quarkus 3.40 / Hibernate ORM 7.4.
+
+==== DDL changes
+
+* https://docs.hibernate.org/orm/8.0/migration-guide/#set-null-uniqueness[Unique constraints for sets with nullable elements may change]. Review generated schema changes before applying them to an existing database.
+
+=== Hibernate Reactive
+
+[[hibernate-reactive-default-db-version]]
+=== Application may fail to start due to higher default version for dialects
+
+See <<hibernate-orm-default-db-version>> for details.
+
+==== Upgrade to Hibernate Reactive 5.0
+
+The Quarkus extension for Hibernate Reactive was upgraded from 4.5.5.Final to 5.0.0.Beta1.
+Hibernate Reactive 5.0 uses Hibernate ORM 8.0, so the Hibernate ORM migration notes above also apply to reactive persistence units and Hibernate Reactive with Panache.
+See the https://github.com/hibernate/hibernate-reactive/blob/wip/5.0/migration-guide.adoc[Hibernate Reactive 5.0 migration guide] for more details.
+
+* https://github.com/hibernate/hibernate-reactive/blob/wip/5.0/migration-guide.adoc#flush-mode[Reactive query-level flush mode methods now accept `jakarta.persistence.QueryFlushMode`] instead of `org.hibernate.FlushMode` or `jakarta.persistence.FlushModeType`. For example, replace `query.setFlushMode(FlushMode.MANUAL)` with `query.setFlushMode(QueryFlushMode.NO_FLUSH)`. Session-level `setFlushMode(FlushMode)` is unchanged.
+* https://github.com/hibernate/hibernate-reactive/blob/wip/5.0/migration-guide.adoc#find-get-query-producer[Reactive `get()` now fails with `EntityNotFoundException` when no entity is found]. Use `find()` instead if your code expects a `null` result.
+* https://github.com/hibernate/hibernate-reactive/blob/wip/5.0/migration-guide.adoc#current-transaction[`Mutiny.Session.currentTransaction()` and `Stage.Session.currentTransaction()` now detect externally started transactions]. Code that assumes a non-null result means the transaction was started with `withTransaction()` should be reviewed.
+* https://github.com/hibernate/hibernate-reactive/blob/wip/5.0/migration-guide.adoc#package-renames[Hibernate Reactive's `.impl` packages were renamed to `.internal`]. Update direct imports of these implementation classes, if any; ordinary applications using the `Mutiny` or Panache APIs do not need to change their imports for this reason.
+
+=== Hibernate Search
+
+==== Upgrade to Hibernate Search 9.0
+
+The Quarkus extensions for Hibernate Search were upgraded from 8.4.0.Final to 9.0.0.Beta1.
+Existing indexes can still be read and written without reindexing, and outbox-polling tables do not need a schema update.
+Refer to the https://docs.hibernate.org/search/9.0/migration/html_single/[Hibernate Search 9.0 migration guide] for more information.
+
+* https://docs.hibernate.org/search/9.0/migration/html_single/#api[The deprecated `Search.toJpaQuery()` and `Search.toOrmQuery()` adapters were removed]. Use the Hibernate Search query DSL to execute search queries and retrieve results instead.
+* https://docs.hibernate.org/search/9.0/migration/html_single/#api[The deprecated automatic-indexing synchronization API was removed]. Replace `SearchSession.automaticIndexingSynchronizationStrategy(...)` with `SearchSession.indexingPlanSynchronizationStrategy(...)`, and implementations of `AutomaticIndexingSynchronizationStrategy` with `IndexingPlanSynchronizationStrategy`. For configuration, use `quarkus.hibernate-search-orm.indexing.plan.synchronization.strategy` (or `quarkus.hibernate-search-standalone.indexing.plan.synchronization.strategy` for the standalone mapper).
+* https://docs.hibernate.org/search/9.0/migration/html_single/#behavior[Exceptions from property getters and constructors are no longer wrapped in the same `SearchException`]. Review exception handling and tests that depend on the old wrapper or cause chain.
+
+=== Redis client
+
+The interface `RedisHostsProvider` used to have a method `Set<URI> getHosts()`. This method now returns `Collection<URI>`. This change is binary incompatible, but it is source compatible. You don't have to change your `RedisHostsProvider` implementations.
+
 == Observability
 
 === Micrometer
@@ -476,10 +604,21 @@ The following deprecated database attributes are no longer emitted by the Redis 
 `code.function.name` and `code.line.number` have graduated from incubating to stable in the OTel semantic conventions. The attribute keys are unchanged — no action needed on your side. This only affects internal imports
 within the Quarkus source.
 
-
 === Micrometer OpenTelemetry Bridge
 
 * The default time unit for metrics, like the `http.server.request.duration` and `http.client.request.duration`, has been changed from milliseconds to *seconds*. This was done per the https://opentelemetry.io/docs/specs/semconv/http/http-metrics/#metric-httpserverrequestduration[OpenTelemetry document].
+
+== Resilience
+
+=== SmallRye Fault Tolerance
+
+SmallRye Fault Tolerance was updated to version 7.0, which removes several deprecated features. See the https://smallrye.io/blog/fault-tolerance-7-0-0/[release notes] to learn more.
+
+Notably, SmallRye Fault Tolerance no longer recognizes the `@Blocking` and `@NonBlocking` annotations on guarded methods. Consequently, all guarded methods with one of these annotations are marked as invalid during Quarkus build, because these annotations may only be put on "entrypoints".
+
+If you're using the SmallRye Fault Tolerance *non-compatible* mode, which is the Quarkus default, all asynchronous methods are automatically treated as non-blocking, so you can just remove `@NonBlocking`. Instead of `@Blocking`, use MicroProfile Fault Tolerance's `@Asynchronous`.
+
+If you're using the SmallRye Fault Tolerance *compatible* mode, use SmallRye Fault Tolerance's `@AsynchronousNonBlocking` instead of `@NonBlocking`, and MicroProfile Fault Tolerance's `@Asynchronous` instead of `@Blocking`.
 
 == Security
 
@@ -517,146 +656,6 @@ Deprecated RESTEasy `io.quarkus.oidc.client.filter.OidcClientRequestFilter` clas
 If you already use an `io.quarkus.oidc.client.filter.OidcClientFilter` annotation, your application is not impacted.
 
 If you explicitly register an OIDC client request filter by listing this deprecated class with `@RegisterProvider(io.quarkus.oidc.client.filter.OidcClientRequestFilter)` then either switch to `@OidcClientFilter` or `@RegisterProvider(io.quarkus.oidc.client.resteasy.filter.OidcClientRequestFilter)`.
-
-== Resilience
-
-=== SmallRye Fault Tolerance
-
-SmallRye Fault Tolerance was updated to version 7.0, which removes several deprecated features. See the https://smallrye.io/blog/fault-tolerance-7-0-0/[release notes] to learn more.
-
-Notably, SmallRye Fault Tolerance no longer recognizes the `@Blocking` and `@NonBlocking` annotations on guarded methods. Consequently, all guarded methods with one of these annotations are marked as invalid during Quarkus build, because these annotations may only be put on "entrypoints".
-
-If you're using the SmallRye Fault Tolerance *non-compatible* mode, which is the Quarkus default, all asynchronous methods are automatically treated as non-blocking, so you can just remove `@NonBlocking`. Instead of `@Blocking`, use MicroProfile Fault Tolerance's `@Asynchronous`.
-
-If you're using the SmallRye Fault Tolerance *compatible* mode, use SmallRye Fault Tolerance's `@AsynchronousNonBlocking` instead of `@NonBlocking`, and MicroProfile Fault Tolerance's `@Asynchronous` instead of `@Blocking`.
-
-== Persistence
-
-=== `H2DatabaseTestResource` deprecated
-
-`H2DatabaseTestResource` is now deprecated. Dev Services for H2 automatically starts an in-process database when `quarkus.datasource.db-kind=h2` is set and no JDBC URL is configured. In the case of H2, this does not require docker/podman.
-
-See https://quarkus.io/guides/databases-dev-services[Dev Services for databases] for details.
-
-=== Hibernate ORM
-
-[[hibernate-orm-default-db-version]]
-==== Application may fail to start due to higher default version for dialects
-
-Quarkus now defaults to assuming more recent versions of databases at build time, which could lead to startup errors such as the one bellow when using Hibernate ORM to connect to an older version of a database:
-
-```
-io.quarkus.runtime.configuration.ConfigurationException: Persistence unit '<default>' was configured to run with a database version of at least '16', but the actual version is '15.0.1'. Consider upgrading your database. The minimum version supported by the PostgreSQLDialect dialect is 13.0.0. Alternatively, rebuild your application with 'quarkus.datasource.db-version=15.0.1' (but this may disable some features and/or impact performance negatively). As a last resort, if you are certain your application will work correctly even though the database version is incorrect, disable the check with 'quarkus.hibernate-orm.database.version-check.enabled=false'.
-	at io.quarkus.hibernate.orm.runtime.service.QuarkusRuntimeInitDialectFactory.checkActualDbVersion(QuarkusRuntimeInitDialectFactory.java:112)
-	at io.quarkus.hibernate.orm.runtime.observers.QuarkusSessionFactoryObserverForDbVersionCheck.sessionFactoryCreated(QuarkusSessionFactoryObserverForDbVersionCheck.java:15)
-	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:33)
-	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:323)
-        [...]
-```
-
-To fix this, either upgrade your database, or follow the configuration instructions in the error message.
-
-The new default (minimum) database versions are documented https://quarkus.io/guides/hibernate-orm#hibernate-dialect-supported-databases[here], along with configuration instructions.
-To save you a click:
-
-* IBM Db2 12.1
-* MariaDB 11.4
-* Microsoft SQL Server 16 (2022)
-* MySQL 8.4
-* Oracle Database 23
-* PostgreSQL 16
-
-[NOTE]
-.Why?
-====
-When building a Quarkus application, a Hibernate dialect is determined at build time, along with the version of the database it targets, which allows generating Hibernate metadata early and reduces startup times, especially in native mode.
-
-Historically, the version of the database has always defaulted to the earliest supported version, which maximizes compatibility with older versions of databases, but with newer versions of databases leads to sub-par performance and potentially makes some features unavailable. This is true regardless of the actual DB version being used at runtime, because that part of Hibernate's behavior is set at build time.
-
-The best known example of this is the many warnings issued when managing the schema on an Oracle database, because Quarkus defaulted to Oracle 19, which does not support `IF EXISTS` statements in DDL -- while newer versions do.
-
-This change allows Quarkus to deliver the best performance and functionality by default, while preserving the ability to opt into a compatibility mode by setting the datasource's `db-version`.
-====
-
-==== Upgrade to Hibernate ORM 8.0
-
-The Quarkus extension for Hibernate ORM was upgraded from Hibernate ORM 7.4 to 8.0, which uses Jakarta Persistence 4.0.
-The following changes are most likely to affect existing applications.
-
-Refer to the https://docs.hibernate.org/orm/8.0/migration-guide/[Hibernate ORM 8.0 migration guide] for more information.
-
-==== API changes
-
-* https://docs.hibernate.org/orm/8.0/migration-guide/#session-replicate[`Session.replicate()` and `ReplicationMode` were removed]. Consider `StatelessSession.upsert()` where appropriate.
-* https://docs.hibernate.org/orm/8.0/migration-guide/#stateless[`StatelessSession.insert()` no longer returns an identifier, and `fetch()` now returns the fetched value] to comply with Jakarta Persistence's `EntityAgent` API.
-* https://docs.hibernate.org/orm/8.0/migration-guide/#query-api[Query APIs now distinguish selection queries from mutation statements]. Mutation queries should use `@NamedStatement` or `@NamedNativeStatement` instead of `@NamedQuery` or `@NamedNativeQuery`.
-* https://docs.hibernate.org/orm/8.0/migration-guide/#api-changes[Hibernate ORM 8 removed the deprecated `org.hibernate.jpa.QueryHints` class]. Replace Hibernate-specific constants such as `QueryHints.HINT_CACHEABLE` with `org.hibernate.jpa.HibernateHints.HINT_CACHEABLE`; use `org.hibernate.jpa.SpecHints` for Jakarta Persistence hints. To list supported hint names, use `AvailableHints.getDefinedHints()` instead of `QueryHints.getDefinedHints()`.
-* https://docs.hibernate.org/orm/8.0/migration-guide/#generic-generator[`@GenericGenerator` has changed]: existing declarations using `name` or `strategy` must be updated to the new form.
-* https://docs.hibernate.org/orm/8.0/migration-guide/#transform-removal[The deprecated `org.hibernate.transform` package was removed]. Migrate result transformations to `TupleTransformer`, constructor expressions, or `@ConstructorResult` as appropriate.
-
-Automatic `QueryHints` migration recipes are available in https://github.com/quarkusio/quarkus-updates/[quarkus-updates] and https://github.com/hibernate/hibernate-migration-recipes[hibernate-migration-recipes].
-
-==== Behavioral changes
-
-* https://docs.hibernate.org/orm/8.0/migration-guide/#java-time-direct-jdbc[Hibernate ORM now passes `java.time` values directly to JDBC by default] where supported. In particular, `quarkus.hibernate-orm.jdbc.timezone` will not adjust directly handled values, and `OffsetDateTime`, `OffsetTime`, or supported `ZonedDateTime` mappings may retain their offsets even when timezone storage is set to `normalize` or `normalize-utc`. Check existing temporal data and mappings before upgrading; `quarkus.hibernate-orm.unsupported-properties."hibernate.type.java_time_use_direct_jdbc"=false` or `quarkus.hibernate-orm."persistence-unit-name".unsupported-properties."hibernate.type.java_time_use_direct_jdbc"=false` restores the legacy conversion path if needed.
-* https://docs.hibernate.org/orm/8.0/migration-guide/#validation-ddl-influence[Hibernate ORM 8 changes how Jakarta Validation constraints are applied to generated DDL]. Quarkus retains its existing validation-mode behavior: constraints such as `@NotNull` and `@Size` affect generated DDL with `quarkus.hibernate-orm.validation.mode=ddl`, or with the default auto mode when a Bean Validation provider is present. They do not affect DDL with `callback` or `none`. No additional Hibernate ORM setting is needed to preserve that behavior.
-* https://docs.hibernate.org/orm/8.0/migration-guide/#graph-flushing-behavior[Graph-based flushing can change the order or shape of SQL statements]. Applications relying on a particular statement order should review their mappings and tests.
-* https://docs.hibernate.org/orm/8.0/migration-guide/#query-type-mismatch[Query result types are checked more strictly]; correct projections or the result class supplied to query creation if a query now fails.
-* https://docs.hibernate.org/orm/8.0/migration-guide/#session-get[The new Jakarta Persistence `EntityHandler.get()` semantics differ from the former Hibernate `Session.get()` behavior]: missing entities cause `EntityNotFoundException` rather than returning `null`.
-This is only relevant when upgrading directly from Quarkus 3.23 or older, as https://docs.hibernate.org/orm/7.0/migration-guide/#defer-to-jpa[`Session.get()` was removed in Quarkus 3.24 / Hibernate ORM 7.0].
-
-==== Session metrics logging
-
-The `quarkus.hibernate-orm.log-session-metrics` property has been removed. Remove it from your configuration.
-Hibernate ORM controls per-session metrics logging with the `org.hibernate.session.metrics` log category instead.
-To enable it, add the following to `application.properties`:
-
-[source,properties]
-----
-quarkus.log.category."org.hibernate.session.metrics".level=DEBUG
-quarkus.log.category."org.hibernate.session.metrics".min-level=DEBUG
-----
-
-Per-session metrics are not logged at the default log level. This log category is independent of `quarkus.hibernate-orm.statistics`, which controls statistics collection.
-The setting `quarkus.hibernate-orm.log-session-metrics` was already ignored in Quarkus 3.40 / Hibernate ORM 7.4.
-
-==== DDL changes
-
-* https://docs.hibernate.org/orm/8.0/migration-guide/#set-null-uniqueness[Unique constraints for sets with nullable elements may change]. Review generated schema changes before applying them to an existing database.
-
-=== Hibernate Reactive
-
-[[hibernate-reactive-default-db-version]]
-=== Application may fail to start due to higher default version for dialects
-
-See <<hibernate-orm-default-db-version>> for details.
-
-==== Upgrade to Hibernate Reactive 5.0
-
-The Quarkus extension for Hibernate Reactive was upgraded from 4.5.5.Final to 5.0.0.Beta1.
-Hibernate Reactive 5.0 uses Hibernate ORM 8.0, so the Hibernate ORM migration notes above also apply to reactive persistence units and Hibernate Reactive with Panache.
-See the https://github.com/hibernate/hibernate-reactive/blob/wip/5.0/migration-guide.adoc[Hibernate Reactive 5.0 migration guide] for more details.
-
-* https://github.com/hibernate/hibernate-reactive/blob/wip/5.0/migration-guide.adoc#flush-mode[Reactive query-level flush mode methods now accept `jakarta.persistence.QueryFlushMode`] instead of `org.hibernate.FlushMode` or `jakarta.persistence.FlushModeType`. For example, replace `query.setFlushMode(FlushMode.MANUAL)` with `query.setFlushMode(QueryFlushMode.NO_FLUSH)`. Session-level `setFlushMode(FlushMode)` is unchanged.
-* https://github.com/hibernate/hibernate-reactive/blob/wip/5.0/migration-guide.adoc#find-get-query-producer[Reactive `get()` now fails with `EntityNotFoundException` when no entity is found]. Use `find()` instead if your code expects a `null` result.
-* https://github.com/hibernate/hibernate-reactive/blob/wip/5.0/migration-guide.adoc#current-transaction[`Mutiny.Session.currentTransaction()` and `Stage.Session.currentTransaction()` now detect externally started transactions]. Code that assumes a non-null result means the transaction was started with `withTransaction()` should be reviewed.
-* https://github.com/hibernate/hibernate-reactive/blob/wip/5.0/migration-guide.adoc#package-renames[Hibernate Reactive's `.impl` packages were renamed to `.internal`]. Update direct imports of these implementation classes, if any; ordinary applications using the `Mutiny` or Panache APIs do not need to change their imports for this reason.
-
-=== Hibernate Search
-
-==== Upgrade to Hibernate Search 9.0
-
-The Quarkus extensions for Hibernate Search were upgraded from 8.4.0.Final to 9.0.0.Beta1.
-Existing indexes can still be read and written without reindexing, and outbox-polling tables do not need a schema update.
-Refer to the https://docs.hibernate.org/search/9.0/migration/html_single/[Hibernate Search 9.0 migration guide] for more information.
-
-* https://docs.hibernate.org/search/9.0/migration/html_single/#api[The deprecated `Search.toJpaQuery()` and `Search.toOrmQuery()` adapters were removed]. Use the Hibernate Search query DSL to execute search queries and retrieve results instead.
-* https://docs.hibernate.org/search/9.0/migration/html_single/#api[The deprecated automatic-indexing synchronization API was removed]. Replace `SearchSession.automaticIndexingSynchronizationStrategy(...)` with `SearchSession.indexingPlanSynchronizationStrategy(...)`, and implementations of `AutomaticIndexingSynchronizationStrategy` with `IndexingPlanSynchronizationStrategy`. For configuration, use `quarkus.hibernate-search-orm.indexing.plan.synchronization.strategy` (or `quarkus.hibernate-search-standalone.indexing.plan.synchronization.strategy` for the standalone mapper).
-* https://docs.hibernate.org/search/9.0/migration/html_single/#behavior[Exceptions from property getters and constructors are no longer wrapped in the same `SearchException`]. Review exception handling and tests that depend on the old wrapper or cause chain.
-
-=== Redis client
-
-The interface `RedisHostsProvider` used to have a method `Set<URI> getHosts()`. This method now returns `Collection<URI>`. This change is binary incompatible, but it is source compatible. You don't have to change your `RedisHostsProvider` implementations.
 
 == Misc
 
