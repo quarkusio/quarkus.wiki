@@ -17,13 +17,6 @@
 
 ---
 
-### Next version in `3.x`
-
-<!-- NEXT_VERSION_3X -->
-- [3.41](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.41)
-
----
-
 ### Next version in `main`
 
 <!-- NEXT_VERSION -->
