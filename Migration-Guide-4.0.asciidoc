@@ -122,169 +122,6 @@ The following configuration properties (deprecated prior to Quarkus 3.33) have b
 
 If you are still using any of these deprecated configurations, update to their replacements. Remember to check any `ConfigSource` in use (`application.properties`, System, Environment, `pom.xml`, or others in use). These removed properties wil be flagged by Quarkus as being unused.
 
-== Core                                                                                  
-
-=== Deprecated code removed from `core`
-
-Several APIs that had been deprecated for over 12 months were removed.
-
-==== `CodeGenProvider` - `inputExtension()` removed
-
-The `inputExtension()` method (single extension) has been removed from `io.quarkus.deployment.CodeGenProvider`.
-The `inputExtensions()` method (array) was previously delegating to it; it now returns an empty array by default.
-
-Override `inputExtensions()` instead of `inputExtension()`:
-
-[source,java]
-----
-// Before
-@Override
-public String inputExtension() {
-    return "acme";
-}
-
-// After
-@Override
-public String[] inputExtensions() {
-    return new String[] { "acme" };
-}
-----
-
-==== `Capability.SMALLRYE_REACTIVE_MESSAGING` constant removed
-
-The `io.quarkus.deployment.Capability#SMALLRYE_REACTIVE_MESSAGING` constant has been removed.
-Use `Capability.MESSAGING` instead.
-
-==== `PackageTypeBuildItem`, `LegacyJarRequiredBuildItem`, and `UberJarRequiredBuildItem` removed
-
-The following build items in `io.quarkus.deployment.pkg.builditem` have been removed:
-
-* `PackageTypeBuildItem`
-* `LegacyJarRequiredBuildItem`
-* `UberJarRequiredBuildItem`
-
-These items were already ignored at runtime.
-To force a specific JAR type, implement a configuration customizer that sets `quarkus.package.jar.type` to `legacy-jar` or `uber-jar`, and add a build-step validation that asserts the expected type is configured.
-
-==== `LocaleProcessor.nativeImageUserLanguage()` and `nativeImageUserCountry()` made private
-
-The static methods `nativeImageUserLanguage(NativeConfig, LocalesBuildTimeConfig)` and `nativeImageUserCountry(NativeConfig, LocalesBuildTimeConfig)` on `io.quarkus.deployment.steps.LocaleProcessor` were deprecated and are now `private`.
-Obtain the default locale information through `LocalesBuildTimeConfig.defaultLocale()` directly.
-
-==== `ExecUtil` class removed
-
-The class `io.quarkus.deployment.util.ExecUtil` has been removed.
-Use the `smallrye-common-process` API instead for launching external processes.
-
-==== `MemorySize(BigInteger)` constructor removed
-
-The `MemorySize(BigInteger)` constructor has been removed from `io.quarkus.runtime.configuration.MemorySize`.
-Use one of the `MemorySize.of(*)` static factory methods instead.
-
-==== `MemorySizeConverter` removed
-
-`io.quarkus.runtime.configuration.MemorySizeConverter` has been removed entirely.
-Use `MemorySize.of(String)` directly instead.
-
-==== `TestWatchedFiles` method signatures changed
-
-`TestWatchedFiles.setWatchedFilePaths(Map<String, Boolean>)` and `TestWatchedFiles.setWatchedFilesListener(Consumer<Map<String, Boolean>>)` have been removed from `io.quarkus.dev.testing.TestWatchedFiles`.
-Use `setWatchedFilePaths(Map, List)` and `setWatchedFilesListener(BiConsumer)` instead.
-
-== Independent Projects
-
-=== Deprecated code removed from `independent-projects`
-
-Several APIs in the bootstrap, devtools, and ArC modules that had been deprecated for over 12 months were removed.
-These are extension-author and tooling-author level APIs; typical application developers are not affected.
-
-==== `QuarkusBootstrap.builder(Path)` removed
-
-The `builder(Path applicationRoot)` factory method has been removed from `io.quarkus.bootstrap.app.QuarkusBootstrap`.
-Use `builder()` and set the application root explicitly:
-
-[source,java]
-----
-// Before
-QuarkusBootstrap.builder(applicationRoot);
-
-// After
-QuarkusBootstrap.builder().setApplicationRoot(PathList.of(applicationRoot));
-----
-
-==== `AdditionalDependency.getArchivePath()` removed
-
-The `getArchivePath()` method has been removed from `io.quarkus.bootstrap.app.AdditionalDependency`.
-Use `getResolvedPaths()`, which returns an `io.quarkus.paths.PathCollection`, instead of the previously returned `PathsCollection`.
-
-==== `CapabilityContract` deprecated factory and constructor removed
-
-The `providesCapabilities(String, String)` static factory and the `CapabilityContract(String, Collection)` constructor have been removed from `io.quarkus.bootstrap.model.CapabilityContract`.
-Use `of(String extension, String providesStr, String requiresStr)` and the `CapabilityContract(String, Collection, Collection)` constructor instead, passing `null`/`List.of()` for the requires argument:
-
-[source,java]
-----
-// Before
-CapabilityContract.providesCapabilities(extension, provides);
-
-// After
-CapabilityContract.of(extension, provides, null);
-----
-
-==== `ArtifactKey.gac()` and `gact()` removed
-
-The `gac(String, String, String)` and `gact(String, String, String, String)` static factory methods have been removed from `io.quarkus.maven.dependency.ArtifactKey`.
-Use `of(String groupId, String artifactId, String classifier, String type)` instead:
-
-[source,java]
-----
-// Before
-ArtifactKey.gac(groupId, artifactId, classifier);
-ArtifactKey.gact(groupId, artifactId, classifier, type);
-
-// After
-ArtifactKey.of(groupId, artifactId, classifier, null);
-ArtifactKey.of(groupId, artifactId, classifier, type);
-----
-
-==== `BootstrapDebug` constants removed
-
-The `DEBUG_CLASSES_DIR`, `DEBUG_TRANSFORMED_CLASSES_DIR`, and `DEBUG_SOURCES_DIR` constants have been removed from `io.quarkus.bootstrap.BootstrapDebug`.
-Use the `debugClassesDir()`, `transformedClassesDir()`, and `debugSourcesDir()` methods instead.
-They are methods rather than constants so that the underlying system properties are re-read over the life of the JVM, which matters for tests.
-
-==== `CreateProject.quarkusMavenPluginVersion()` and `quarkusGradlePluginVersion()` removed
-
-The `quarkusMavenPluginVersion(String)` and `quarkusGradlePluginVersion(String)` methods have been removed from `io.quarkus.devtools.commands.CreateProject`.
-Use `quarkusPluginVersion(String)`, which sets the correct version based on the project's build tool.
-
-==== `QuarkusCodestartTestBuilder.standaloneExtensionCatalog(...)` removed
-
-The `standaloneExtensionCatalog(String quarkusBomGroupId, String quarkusBomVersion)` and `standaloneExtensionCatalog()` methods have been removed from `io.quarkus.devtools.testing.codestarts.QuarkusCodestartTestBuilder`.
-Use `withQuarkusBom(...)` and `setupStandaloneExtensionTest()` respectively.
-
-==== `ObserverInfo.getId()` removed
-
-The `getId()` method has been removed from `io.quarkus.arc.processor.ObserverInfo`.
-Use `getUserId()` instead.
-
-== Devtools
-
-=== Deprecated code removed from `devtools`
-
-Two Maven plugin-tooling helper methods that had been deprecated for over 12 months were removed.
-These are extension-author and tooling-author level APIs; typical application developers are not affected.
-
-==== `QuarkusBootstrapMojo.repositorySystem()` and `remoteRepositoryManager()` removed
-
-The `repositorySystem()` and `remoteRepositoryManager()` methods have been removed from `io.quarkus.maven.QuarkusBootstrapMojo`.
-Use `repositorySystemSession()`, which is still available, to access the underlying Aether repository system session instead.
-
-==== `QuarkusBootstrapProvider.repositorySystem()` and `remoteRepositoryManager()` removed
-
-The `repositorySystem()` and `remoteRepositoryManager()` methods have been removed from `io.quarkus.maven.QuarkusBootstrapProvider`.
-There is no direct replacement; these were internal helpers exposing Aether internals that are no longer needed now that dependency resolution goes through the workspace-aware artifact resolver.
-
 == Datasources
 
 === `H2DatabaseTestResource` deprecated
@@ -817,3 +654,168 @@ Refer to the https://docs.hibernate.org/search/9.0/migration/html_single/[Hibern
 * https://docs.hibernate.org/search/9.0/migration/html_single/#api[The deprecated `Search.toJpaQuery()` and `Search.toOrmQuery()` adapters were removed]. Use the Hibernate Search query DSL to execute search queries and retrieve results instead.
 * https://docs.hibernate.org/search/9.0/migration/html_single/#api[The deprecated automatic-indexing synchronization API was removed]. Replace `SearchSession.automaticIndexingSynchronizationStrategy(...)` with `SearchSession.indexingPlanSynchronizationStrategy(...)`, and implementations of `AutomaticIndexingSynchronizationStrategy` with `IndexingPlanSynchronizationStrategy`. For configuration, use `quarkus.hibernate-search-orm.indexing.plan.synchronization.strategy` (or `quarkus.hibernate-search-standalone.indexing.plan.synchronization.strategy` for the standalone mapper).
 * https://docs.hibernate.org/search/9.0/migration/html_single/#behavior[Exceptions from property getters and constructors are no longer wrapped in the same `SearchException`]. Review exception handling and tests that depend on the old wrapper or cause chain.
+
+== For extension and Quarkus developers
+
+=== Core                                                                                  
+
+==== Deprecated code removed from `core`
+
+Several APIs that had been deprecated for over 12 months were removed.
+
+===== `CodeGenProvider` - `inputExtension()` removed
+
+The `inputExtension()` method (single extension) has been removed from `io.quarkus.deployment.CodeGenProvider`.
+The `inputExtensions()` method (array) was previously delegating to it; it now returns an empty array by default.
+
+Override `inputExtensions()` instead of `inputExtension()`:
+
+[source,java]
+----
+// Before
+@Override
+public String inputExtension() {
+    return "acme";
+}
+
+// After
+@Override
+public String[] inputExtensions() {
+    return new String[] { "acme" };
+}
+----
+
+===== `Capability.SMALLRYE_REACTIVE_MESSAGING` constant removed
+
+The `io.quarkus.deployment.Capability#SMALLRYE_REACTIVE_MESSAGING` constant has been removed.
+Use `Capability.MESSAGING` instead.
+
+===== `PackageTypeBuildItem`, `LegacyJarRequiredBuildItem`, and `UberJarRequiredBuildItem` removed
+
+The following build items in `io.quarkus.deployment.pkg.builditem` have been removed:
+
+* `PackageTypeBuildItem`
+* `LegacyJarRequiredBuildItem`
+* `UberJarRequiredBuildItem`
+
+These items were already ignored at runtime.
+To force a specific JAR type, implement a configuration customizer that sets `quarkus.package.jar.type` to `legacy-jar` or `uber-jar`, and add a build-step validation that asserts the expected type is configured.
+
+===== `LocaleProcessor.nativeImageUserLanguage()` and `nativeImageUserCountry()` made private
+
+The static methods `nativeImageUserLanguage(NativeConfig, LocalesBuildTimeConfig)` and `nativeImageUserCountry(NativeConfig, LocalesBuildTimeConfig)` on `io.quarkus.deployment.steps.LocaleProcessor` were deprecated and are now `private`.
+Obtain the default locale information through `LocalesBuildTimeConfig.defaultLocale()` directly.
+
+===== `ExecUtil` class removed
+
+The class `io.quarkus.deployment.util.ExecUtil` has been removed.
+Use the `smallrye-common-process` API instead for launching external processes.
+
+===== `MemorySize(BigInteger)` constructor removed
+
+The `MemorySize(BigInteger)` constructor has been removed from `io.quarkus.runtime.configuration.MemorySize`.
+Use one of the `MemorySize.of(*)` static factory methods instead.
+
+===== `MemorySizeConverter` removed
+
+`io.quarkus.runtime.configuration.MemorySizeConverter` has been removed entirely.
+Use `MemorySize.of(String)` directly instead.
+
+===== `TestWatchedFiles` method signatures changed
+
+`TestWatchedFiles.setWatchedFilePaths(Map<String, Boolean>)` and `TestWatchedFiles.setWatchedFilesListener(Consumer<Map<String, Boolean>>)` have been removed from `io.quarkus.dev.testing.TestWatchedFiles`.
+Use `setWatchedFilePaths(Map, List)` and `setWatchedFilesListener(BiConsumer)` instead.
+
+=== Independent Projects
+
+==== Deprecated code removed from `independent-projects`
+
+Several APIs in the bootstrap, devtools, and ArC modules that had been deprecated for over 12 months were removed.
+These are extension-author and tooling-author level APIs; typical application developers are not affected.
+
+===== `QuarkusBootstrap.builder(Path)` removed
+
+The `builder(Path applicationRoot)` factory method has been removed from `io.quarkus.bootstrap.app.QuarkusBootstrap`.
+Use `builder()` and set the application root explicitly:
+
+[source,java]
+----
+// Before
+QuarkusBootstrap.builder(applicationRoot);
+
+// After
+QuarkusBootstrap.builder().setApplicationRoot(PathList.of(applicationRoot));
+----
+
+===== `AdditionalDependency.getArchivePath()` removed
+
+The `getArchivePath()` method has been removed from `io.quarkus.bootstrap.app.AdditionalDependency`.
+Use `getResolvedPaths()`, which returns an `io.quarkus.paths.PathCollection`, instead of the previously returned `PathsCollection`.
+
+===== `CapabilityContract` deprecated factory and constructor removed
+
+The `providesCapabilities(String, String)` static factory and the `CapabilityContract(String, Collection)` constructor have been removed from `io.quarkus.bootstrap.model.CapabilityContract`.
+Use `of(String extension, String providesStr, String requiresStr)` and the `CapabilityContract(String, Collection, Collection)` constructor instead, passing `null`/`List.of()` for the requires argument:
+
+[source,java]
+----
+// Before
+CapabilityContract.providesCapabilities(extension, provides);
+
+// After
+CapabilityContract.of(extension, provides, null);
+----
+
+===== `ArtifactKey.gac()` and `gact()` removed
+
+The `gac(String, String, String)` and `gact(String, String, String, String)` static factory methods have been removed from `io.quarkus.maven.dependency.ArtifactKey`.
+Use `of(String groupId, String artifactId, String classifier, String type)` instead:
+
+[source,java]
+----
+// Before
+ArtifactKey.gac(groupId, artifactId, classifier);
+ArtifactKey.gact(groupId, artifactId, classifier, type);
+
+// After
+ArtifactKey.of(groupId, artifactId, classifier, null);
+ArtifactKey.of(groupId, artifactId, classifier, type);
+----
+
+===== `BootstrapDebug` constants removed
+
+The `DEBUG_CLASSES_DIR`, `DEBUG_TRANSFORMED_CLASSES_DIR`, and `DEBUG_SOURCES_DIR` constants have been removed from `io.quarkus.bootstrap.BootstrapDebug`.
+Use the `debugClassesDir()`, `transformedClassesDir()`, and `debugSourcesDir()` methods instead.
+They are methods rather than constants so that the underlying system properties are re-read over the life of the JVM, which matters for tests.
+
+===== `CreateProject.quarkusMavenPluginVersion()` and `quarkusGradlePluginVersion()` removed
+
+The `quarkusMavenPluginVersion(String)` and `quarkusGradlePluginVersion(String)` methods have been removed from `io.quarkus.devtools.commands.CreateProject`.
+Use `quarkusPluginVersion(String)`, which sets the correct version based on the project's build tool.
+
+===== `QuarkusCodestartTestBuilder.standaloneExtensionCatalog(...)` removed
+
+The `standaloneExtensionCatalog(String quarkusBomGroupId, String quarkusBomVersion)` and `standaloneExtensionCatalog()` methods have been removed from `io.quarkus.devtools.testing.codestarts.QuarkusCodestartTestBuilder`.
+Use `withQuarkusBom(...)` and `setupStandaloneExtensionTest()` respectively.
+
+===== `ObserverInfo.getId()` removed
+
+The `getId()` method has been removed from `io.quarkus.arc.processor.ObserverInfo`.
+Use `getUserId()` instead.
+
+=== Devtools
+
+==== Deprecated code removed from `devtools`
+
+Two Maven plugin-tooling helper methods that had been deprecated for over 12 months were removed.
+These are extension-author and tooling-author level APIs; typical application developers are not affected.
+
+===== `QuarkusBootstrapMojo.repositorySystem()` and `remoteRepositoryManager()` removed
+
+The `repositorySystem()` and `remoteRepositoryManager()` methods have been removed from `io.quarkus.maven.QuarkusBootstrapMojo`.
+Use `repositorySystemSession()`, which is still available, to access the underlying Aether repository system session instead.
+
+===== `QuarkusBootstrapProvider.repositorySystem()` and `remoteRepositoryManager()` removed
+
+The `repositorySystem()` and `remoteRepositoryManager()` methods have been removed from `io.quarkus.maven.QuarkusBootstrapProvider`.
+There is no direct replacement; these were internal helpers exposing Aether internals that are no longer needed now that dependency resolution goes through the workspace-aware artifact resolver.
