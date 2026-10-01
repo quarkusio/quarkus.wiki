@@ -1,5 +1,4 @@
 :toc:
-:toclevel: 4
 
 [NOTE]
 ====
