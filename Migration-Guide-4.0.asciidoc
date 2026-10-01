@@ -19,7 +19,7 @@ Java 17 is not supported anymore.
 
 By default, the container images are now based on UBI 10.
 
-=== Config
+=== Config :gear: :white_check_mark:
 
 The following configuration properties (deprecated prior to Quarkus 3.33) have been removed:
 
