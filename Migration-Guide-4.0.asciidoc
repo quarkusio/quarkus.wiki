@@ -346,7 +346,7 @@ The setting `quarkus.hibernate-orm.log-session-metrics` was already ignored in Q
 === Hibernate Reactive
 
 [[hibernate-reactive-default-db-version]]
-=== Application may fail to start due to higher default version for dialects
+==== Application may fail to start due to higher default version for dialects
 
 See <<hibernate-orm-default-db-version>> for details.
 
