@@ -6,3 +6,14 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
+
+Quarkus 3.40 LTS is the direct continuation of 3.39 so we don't expect any changes requiring manual intervention in 3.40.
+
+If you are upgrading from the previous LTS (3.33 LTS), please have a look at the following migration guides:
+
+- https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.34[Migration guide for 3.34]
+- https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.35[Migration guide for 3.35]
+- https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.36[Migration guide for 3.36]
+- https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.37[Migration guide for 3.37]
+- https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.38[Migration guide for 3.38]
+- https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.39[Migration guide for 3.39]
