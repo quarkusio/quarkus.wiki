@@ -94,8 +94,8 @@ The following configuration properties (deprecated prior to Quarkus 3.33) have b
 | `quarkus.infinispan-client.devservices.tracing.exporter.otlp.endpoint` | 3.12.0.CR1 | Infinispan config files
 | `quarkus.mailer.ssl` | 3.12.0.CR1 | `quarkus.mailer.tls`
 | `quarkus.mailer.trust-all` | 3.12.0.CR1 | https://quarkus.io/guides/tls-registry-reference/[TLS Registry]
-| `quarkus.mailer.key-store` | 2.1.0.CR1 | `quarkus.mailer.trust-store.path`
-| `quarkus.mailer.key-store-password` | 2.1.0.CR1 | `quarkus.mailer.trust-store.password`
+| `quarkus.mailer.key-store` | 2.1.0.CR1 | https://quarkus.io/guides/tls-registry-reference/[TLS Registry]
+| `quarkus.mailer.key-store-password` | 2.1.0.CR1 | https://quarkus.io/guides/tls-registry-reference/[TLS Registry]
 | `quarkus.micrometer.binder.vertx.match-patterns` | 1.12.0.CR1 | `quarkus.micrometer.binder.http-server.match-patterns`
 | `quarkus.micrometer.binder.vertx.ignore-patterns` | 1.12.0.CR1 | `quarkus.micrometer.binder.http-server.ignore-patterns`
 | `quarkus.mongodb.tls-insecure` | 3.21 | https://quarkus.io/guides/tls-registry-reference/[TLS Registry]
@@ -111,11 +111,10 @@ The following configuration properties (deprecated prior to Quarkus 3.33) have b
 | `quarkus.smallrye-graphql-client.*.proxy-port` | 3.31.0 | `quarkus.smallrye-graphql-client.*.proxy-configuration-name`
 | `quarkus.smallrye-graphql-client.*.proxy-username` | 3.31.0 | `quarkus.smallrye-graphql-client.*.proxy-configuration-name`
 | `quarkus.smallrye-graphql-client.*.proxy-password` | 3.31.0 | `quarkus.smallrye-graphql-client.*.proxy-configuration-name`
-| `quarkus.smallrye-graphql.enable` | 3.26 | `quarkus.smallrye-graphql.enabled`
 | `quarkus.smallrye-health.enable` | 3.26 | `quarkus.smallrye-health.enabled`
 | `quarkus.smallrye-health.context-propagation` | 3.30 | Context is always propagated
 | `quarkus.swagger-ui.enable` | 3.26 | `quarkus.swagger-ui.enabled`
-| `quarkus.kubernetes.init-task.image` | 3.5 | `quarkus.kubernetes.init-task.wait-for-container.image`
+| `quarkus.kubernetes.init-task.image` | 3.5 | `quarkus.kubernetes.init-task-defaults.wait-for-container.image`
 | `quarkus.http.ssl.certificate.key-store-key-alias` | 3.9.0.CR1 | `quarkus.http.ssl.certificate.key-store-alias`
 | `quarkus.http.ssl.certificate.key-store-key-password` | 3.9.0.CR1 | `quarkus.http.ssl.certificate.key-store-alias-password`
 | `quarkus.http.ssl.certificate.key-store-key-password-key` | 3.9.0.CR1 | `quarkus.http.ssl.certificate.key-store-alias-password-key`
@@ -525,7 +524,7 @@ If you're using the SmallRye Fault Tolerance *non-compatible* mode, which is the
 
 If you're using the SmallRye Fault Tolerance *compatible* mode, use SmallRye Fault Tolerance's `@AsynchronousNonBlocking` instead of `@NonBlocking`, and MicroProfile Fault Tolerance's `@Asynchronous` instead of `@Blocking`.
 
-== Datasources
+== Persistence
 
 === `H2DatabaseTestResource` deprecated
 
