@@ -249,11 +249,13 @@ quarkus.jackson.fail-on-trailing-tokens=false
 
 The full migration guide can be found https://github.com/FasterXML/jackson/blob/main/jackson3/MIGRATING_TO_JACKSON_3.md#changes-mapperfeature[here]
 
-== Micrometer
+== Observability
+
+=== Micrometer
 
 * Make sure we register http.server.requests always with the same tags. Micrometer will now send a warning if we register the same metric more than once with different Tag names.
 
-=== Use Prometheus client v1.x on Micrometer
+==== Use Prometheus client v1.x on Micrometer
 
 We have stopped using the simple client. All changes are based on: https://github.com/micrometer-metrics/micrometer/wiki/1.13-Migration-Guide. Namely:
 
@@ -270,7 +272,7 @@ We have stopped using the simple client. All changes are based on: https://githu
   `"hibernate_flushes_total{entityManagerFactory=\"<default>\",env=\"test\",env2=\"test\",registry=\"prometheus\",} 1.0"`
   * It is no longer possible to create a metric generating Service Level Objectives and Percentiles at the same time.
 
-=== Micrometer registries and OpenTelemetry metrics
+==== Micrometer registries and OpenTelemetry metrics
 
 OpenTelemetry metrics is now enabled by default when the `quarkus-opentelemetry` or `quarkus-micrometer-opentelemetry` are set as dependencies of the project. 
 
@@ -281,9 +283,9 @@ If any other Micrometer registry is present, like the popular `quarkus-micromete
 ```
 The user might want metrics produced in both systems but usually this is not the case and we added this reminder. 
 
-== OpenTelemetry
+=== OpenTelemetry
 
-=== OpenTelemetry Metrics and Logs are now stable and enabled by default
+==== OpenTelemetry Metrics and Logs are now stable and enabled by default
 
 This also makes `quarkus-micrometer-opentelemetry` stable. This includes the Micrometer to OpenTelemetry metrics bridge.
 
@@ -293,9 +295,9 @@ Please mind that using the `quarkus-micrometer-registry-prometheus` along with `
 quarkus.otel.metrics.enabled=false
 ```
 
-=== The default OpenTelemetry OTLP protocol changed to `http/protobuf`
+==== The default OpenTelemetry OTLP protocol changed to `http/protobuf`
 
-==== What changed
+===== What changed
 
 Starting with Quarkus 4.x, the default OTLP exporter protocol has changed from `grpc` to `http/protobuf`, and the default endpoint port from `4317` to `4318`. This aligns Quarkus with the
 https://github.com/open-telemetry/opentelemetry-specification/blob/v1.28.0/specification/protocol/exporter.md#specify-protocol[OpenTelemetry specification] and its
@@ -316,20 +318,20 @@ https://github.com/open-telemetry/opentelemetry-java-instrumentation/pull/9993[J
 
 WARNING: **Protocol and port must match.**
 
-==== Who is affected
+===== Who is affected
 
 * Applications that rely on the **default** OTLP exporter configuration (i.e., no explicit `quarkus.otel.exporter.otlp.protocol` or `quarkus.otel.exporter.otlp.endpoint` set)
 * Applications sending telemetry to a collector that only listens on the gRPC port (4317)
 
 If you already set `quarkus.otel.exporter.otlp.protocol` and `quarkus.otel.exporter.otlp.endpoint` explicitly, **no action is required**.
 
-==== How to migrate
+===== How to migrate
 
-===== Option 1: Accept the new default (recommended)
+====== Option 1: Accept the new default (recommended)
 
 If your OTLP collector supports `http/protobuf` on port 4318 (most modern collectors do), no configuration change is needed. Just verify your collector is listening on port 4318.
 
-===== Option 2: Keep using gRPC
+====== Option 2: Keep using gRPC
 
 If you need to continue using gRPC, explicitly set the protocol and endpoint:
 
@@ -352,7 +354,7 @@ quarkus.otel.exporter.otlp.logs.protocol=grpc
 quarkus.otel.exporter.otlp.logs.endpoint=http://localhost:4317
 ----
 
-==== Misconfiguration example
+===== Misconfiguration example
 
 After upgrading, if you see warnings like this in your application logs, your exporter protocol and collector port might be mismatched:
 
@@ -366,17 +368,17 @@ This means your collector is likely still listening only on port `4317` (gRPC). 
 * Configure your collector to also accept `http/protobuf` on port `4318`, or
 * Explicitly set the Quarkus exporter back to gRPC
 
-=== Sampling 
+==== Sampling 
 
 * The `quarkus.opentelemetry.tracer.sampler` default value was changed from `parentbased_always_on` to `parentbased_traceidratio`.
 * The `quarkus.opentelemetry.tracer.sampler.ratio` default value was changed from `1.0d` (100%) to `0.1d` (10%).
 ** Do note that for dev mode, the default value remains at `1.0d` (100%)
 
-=== OpenTelemetry Semantic Convention Updates
+==== OpenTelemetry Semantic Convention Updates
 
 This release updates the Quarkus OpenTelemetry extension to align with the latest OpenTelemetry semantic conventions. Some deprecated code has been removed and if you have dashboards, alerts, or queries that filter on the attributes listed below, you must update them.
 
-==== gRPC / RPC Attribute Changes
+===== gRPC / RPC Attribute Changes
 
 [cols="1,1,1", options="header"]
 |===
@@ -430,7 +432,7 @@ After
 { span.rpc.system.name = "grpc" && span.rpc.response.status_code != "0" }
 ----
 
-==== Database Attribute Removals
+===== Database Attribute Removals
 
 The following deprecated database attributes are no longer emitted by the Redis and SQL client instrumentations:
 
@@ -445,7 +447,7 @@ The following deprecated database attributes are no longer emitted by the Redis 
 | No direct replacement — attribute was deprecated by OTel semconv
 |===
 
-==== End User Attribute Changes
+===== End User Attribute Changes
 
 [cols="1,1,1", options="header"]
 |===
@@ -456,7 +458,7 @@ The following deprecated database attributes are no longer emitted by the Redis 
 | Renamed and type changed from a single string to a list of strings
 |===
 
-==== Resource Attribute Changes
+===== Resource Attribute Changes
 
 [cols="1,1,1", options="header"]
 |===
@@ -469,19 +471,21 @@ The following deprecated database attributes are no longer emitted by the Redis 
 
 `service.namespace` has graduated from incubating to stable — the attribute key is unchanged, no action needed.
 
-==== Code Attribute Stabilization
+===== Code Attribute Stabilization
 
 `code.function.name` and `code.line.number` have graduated from incubating to stable in the OTel semantic conventions. The attribute keys are unchanged — no action needed on your side. This only affects internal imports
 within the Quarkus source.
 
 
-== Micrometer OpenTelemetry Bridge
+=== Micrometer OpenTelemetry Bridge
 
 * The default time unit for metrics, like the `http.server.request.duration` and `http.client.request.duration`, has been changed from milliseconds to *seconds*. This was done per the https://opentelemetry.io/docs/specs/semconv/http/http-metrics/#metric-httpserverrequestduration[OpenTelemetry document].
 
-== OIDC Client
+== Security
 
-=== Deprecated `io.quarkus.oidc.client.OidcClientConfig` class removed
+=== OIDC Client
+
+==== Deprecated `io.quarkus.oidc.client.OidcClientConfig` class removed
 
 Deprecated legacy `io.quarkus.oidc.client.OidcClientConfig` configuration class has been removed from the `quarkus-oidc-client` extension.
 
@@ -506,7 +510,7 @@ OidcClientConfig oidcClientConfig = OidcClientConfig.builder()
         .build();
 ```
 
-=== Deprecated RESTEasy `io.quarkus.oidc.client.filter.OidcClientRequestFilter` class removed
+==== Deprecated RESTEasy `io.quarkus.oidc.client.filter.OidcClientRequestFilter` class removed
 
 Deprecated RESTEasy `io.quarkus.oidc.client.filter.OidcClientRequestFilter` class was removed from the `quarkus-resteasy-client-oidc-filter`.
 
@@ -514,7 +518,9 @@ If you already use an `io.quarkus.oidc.client.filter.OidcClientFilter` annotatio
 
 If you explicitly register an OIDC client request filter by listing this deprecated class with `@RegisterProvider(io.quarkus.oidc.client.filter.OidcClientRequestFilter)` then either switch to `@OidcClientFilter` or `@RegisterProvider(io.quarkus.oidc.client.resteasy.filter.OidcClientRequestFilter)`.
 
-== SmallRye Fault Tolerance
+== Resilience
+
+=== SmallRye Fault Tolerance
 
 SmallRye Fault Tolerance was updated to version 7.0, which removes several deprecated features. See the https://smallrye.io/blog/fault-tolerance-7-0-0/[release notes] to learn more.
 
