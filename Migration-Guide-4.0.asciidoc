@@ -498,8 +498,8 @@ This means your collector is likely still listening only on port `4317` (gRPC). 
 
 ==== Sampling 
 
-* The `quarkus.opentelemetry.tracer.sampler` default value was changed from `parentbased_always_on` to `parentbased_traceidratio`.
-* The `quarkus.opentelemetry.tracer.sampler.ratio` default value was changed from `1.0d` (100%) to `0.1d` (10%).
+* The `quarkus.otel.traces.sampler` default value was changed from `parentbased_always_on` to `parentbased_traceidratio`.
+* The `quarkus.otel.traces.sampler.arg` default value was changed from `1.0d` (100%) to `0.1d` (10%).
 ** Do note that for dev mode, the default value remains at `1.0d` (100%)
 
 ==== OpenTelemetry Semantic Convention Updates
