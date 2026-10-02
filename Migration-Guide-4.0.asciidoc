@@ -830,6 +830,6 @@ Use `repositorySystemSession()`, which is still available, to access the underly
 The `repositorySystem()` and `remoteRepositoryManager()` methods have been removed from `io.quarkus.maven.QuarkusBootstrapProvider`.
 There is no direct replacement; these were internal helpers exposing Aether internals that are no longer needed now that dependency resolution goes through the workspace-aware artifact resolver.
 
-=== WebSockets Next
+== WebSockets Next
 
 `BasicWebSocketConnector` no longer appends a trailing slash to the base URI path and now sends the base URI exactly as you provide it. A base URI whose path is `/endpoint` was previously sent as `/endpoint/` but is now sent as `/endpoint`, while a base URI without any path is still sent as /. If your server only matches paths that end with a slash, append the trailing slash to the base URI that you pass to the connector.
