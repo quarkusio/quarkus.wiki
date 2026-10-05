@@ -273,10 +273,9 @@ io.quarkus.runtime.configuration.ConfigurationException: Persistence unit '<defa
         [...]
 ```
 
-To fix this, either upgrade your database, or follow the configuration instructions in the error message.
+To fix this, either upgrade your database, or configure Quarkus to target an older database version -- follow the instructions in the error message, or see [the dedicated section in the documentation](https://quarkus.io/guides/hibernate-orm/#hibernate-dialect-supported-databases).
 
-The new default (minimum) database versions are documented https://quarkus.io/guides/hibernate-orm#hibernate-dialect-supported-databases[here], along with configuration instructions.
-To save you a click:
+The new default (minimum) database versions are (see also the documentation link above):
 
 * IBM Db2 12.1
 * MariaDB 11.4
