@@ -123,15 +123,67 @@ The following configuration properties (deprecated prior to Quarkus 3.33) have b
 
 If you are still using any of these deprecated configurations, update to their replacements. Remember to check any `ConfigSource` in use (`application.properties`, System, Environment, `pom.xml`, or others in use). These removed properties wil be flagged by Quarkus as being unused.
 
-=== Dependencies
+=== Dropped relocations
 
-The following dependencies have been relocated:
+The following relocations have been dropped.
 
-[cols="2,2", options="header"]
+Note that the `quarkus-junit5` -> `quarkus-junit` relocation has been kept for now but will be dropped in a future `4.x`.
+
+==== Publicly consumed modules:
+
 |===
-| Old artifact | New artifact
+|Old artifact |New artifact
 
-| `quarkus-webjars-locator` | `quarkus-web-dependency-locator`
+|quarkus-hibernate-panache-next
+|quarkus-data-hibernate
+
+|quarkus-hibernate-search-orm-coordination-outbox-polling
+|quarkus-hibernate-search-orm-outbox-polling
+
+|quarkus-junit5
+|quarkus-junit
+
+|quarkus-junit5-component
+|quarkus-junit-component
+
+|quarkus-junit5-mockito
+|quarkus-junit-mockito
+
+|quarkus-webjars-locator
+|quarkus-web-dependency-locator
+|===
+
+==== Extension developer modules
+
+|===
+|Old artifact |New artifact
+
+|io.quarkus.junit5:junit5-virtual-threads
+|io.quarkus.junit:junit-virtual-threads
+
+|quarkus-hibernate-panache-next-deployment
+|quarkus-data-hibernate-deployment
+
+|quarkus-hibernate-search-orm-coordination-outbox-polling-deployment
+|quarkus-hibernate-search-orm-outbox-polling-deployment
+
+|quarkus-junit5-config
+|quarkus-junit-config
+
+|quarkus-junit5-internal
+|quarkus-junit-internal
+
+|quarkus-junit5-mockito-config
+|quarkus-junit-mockito-config
+
+|quarkus-vertx-http-dev-ui-spi
+|quarkus-devui-deployment-spi
+
+|quarkus-vertx-http-dev-ui-tests
+|quarkus-devui-test-spi
+
+|quarkus-webjars-locator-deployment
+|quarkus-web-dependency-locator-deployment
 |===
 
 === Logging
