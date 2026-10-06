@@ -566,9 +566,18 @@ This means your collector is likely still listening only on port `4317` (gRPC). 
 
 ==== Sampling 
 
+Traces sampling in production and test code has changes from 100% to just 10%, according to current best practices.
+
 * The `quarkus.otel.traces.sampler` default value was changed from `parentbased_always_on` to `parentbased_traceidratio`.
-* The `quarkus.otel.traces.sampler.arg` default value was changed from `1.0d` (100%) to `0.1d` (10%).
+* The `quarkus.otel.traces.sampler.arg` default value was changed from `1.0d` (100%) to `0.1d` (10%). Please mind that `quarkus.otel.traces.sampler.arg` works in tandem with `quarkus.otel.traces.sampler` is set to `parentbased_traceidratio`
 ** Do note that for dev mode, the default value remains at `1.0d` (100%)
+
+To change back tracing sampling to 100%, this *build time* configuration can be added:
+`quarkus.otel.traces.sampler=parentbased_always_on`
+This will replace the sampler being used to set sampling allways on but conditioned by the parent. If the parent span was sampled out, the current will also not be sampled. 
+
+When using the `parentbased_traceidratio` sampler, you can change the sampling ratio with the following *runtime* configuration, back to 100%:
+`quarkus.otel.traces.sampler.arg=1.0d`.
 
 ==== OpenTelemetry Semantic Convention Updates
 
