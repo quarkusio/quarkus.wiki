@@ -123,6 +123,17 @@ The following configuration properties (deprecated prior to Quarkus 3.33) have b
 
 If you are still using any of these deprecated configurations, update to their replacements. Remember to check any `ConfigSource` in use (`application.properties`, System, Environment, `pom.xml`, or others in use). These removed properties wil be flagged by Quarkus as being unused.
 
+=== Dependencies
+
+The following dependencies have been relocated:
+
+[cols="2,2", options="header"]
+|===
+| Old artifact | New artifact
+
+| `quarkus-webjars-locator` | `quarkus-web-dependency-locator`
+|===
+
 === Logging
 
 When using structured access logs with the JSON Logging core extension, the logs are now properly formatted in ECS format when the log format is defined to ECS.
