@@ -192,6 +192,19 @@ When using structured access logs with the JSON Logging core extension, the logs
 
 See https://github.com/quarkusio/quarkus/pull/57139 for more details.
 
+=== ArC
+
+ArC, the CDI container in Quarkus, now supports CDI 5.0. The following annotations are now available: `@Reserve`, `@Eager`, and `@AutoClose`.
+
+The `@Reserve` annotation is a 100% replacement of ArC's `@DefaultBean`. The following elements are now deprecated for removal:
+
+* the `@DefaultBean` annotation itself
+** replace with `@Reserve` and unless you don't have a `@Priority` already, add `@Priority(0)`
+* the `InjectableBean.isDefaultBean()` method
+** replace with `Bean.isReserve()`
+
+The `@Eager` annotation is a simplified replacement of ArC's `@Startup`. Note that `@Startup` is not deprecated, because it supports many more cases than `@Eager`.
+
 == HTTP and REST
 
 === Semicolon is no longer a query parameter delimiter
