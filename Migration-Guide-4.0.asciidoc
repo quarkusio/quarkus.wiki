@@ -199,7 +199,7 @@ ArC, the CDI container in Quarkus, now supports CDI 5.0. The following annotatio
 The `@Reserve` annotation is a 100% replacement of ArC's `@DefaultBean`. The following elements are now deprecated for removal:
 
 * the `@DefaultBean` annotation itself
-** replace with `@Reserve` and unless you don't have a `@Priority` already, add `@Priority(0)`
+** replace with `@Reserve` and unless you have a `@Priority` already, add `@Priority(0)`
 * the `InjectableBean.isDefaultBean()` method
 ** replace with `Bean.isReserve()`
 
