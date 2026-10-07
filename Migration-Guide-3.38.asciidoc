@@ -78,3 +78,30 @@ If your application runs behind a reverse proxy that propagates the external req
 * configure the allowed hosts explicitly with `quarkus.http.host-validation.allowed-hosts` or
 * disable the automatic validation with `quarkus.http.host-validation.require-localhost=false` or
 * configure the reverse proxy not to propagate the external request's `Host` header to Quarkus.
+
+## Quarkus REST - Multipart file uploads
+
+To prevent path traversal attacks, the file name of a multipart file part is now sanitized before it is exposed through `FileUpload#fileName()` (and `FileUpload#getFileName()`) in Quarkus REST server endpoints (https://github.com/quarkusio/quarkus/pull/55025).
+
+The sanitization:
+
+- removes null bytes,
+- keeps only the part after the last `/` or `\` separator,
+- returns `null` if the result is empty, `.` or `..`.
+
+| Client-provided `filename` | `fileName()` before | `fileName()` now |
+|---|---|---|
+| `report.pdf` | `report.pdf` | `report.pdf` |
+| `dir/file.txt` | `dir/file.txt` | `file.txt` |
+| `../etc/passwd.pdf` | `../etc/passwd.pdf` | `passwd.pdf` |
+| `C:\Users\me\file.txt` | `C:\Users\me\file.txt` | `file.txt` |
+| `shell.jsp\0.txt` | `shell.jsp\0.txt` | `shell.jsp.txt` |
+| `.`, `..`, `foo/..`, `subdir/`, `""` | the raw value | `null` |
+
+This has the following consequences:
+
+- `fileName()` may now return `null` even though the part is bound to a `FileUpload`. Code that assumes a non-null file name must handle this case.
+- Validation that rejected file names containing path components or null bytes (for example by returning a `400`) no longer sees them: the request is now accepted with the sanitized name.
+- Relative paths sent as part of the file name (for example, by directory uploads) are no longer available. If you need the directory structure, send it in a separate form field.
+
+There is **no** configuration property to restore the previous behavior.
