@@ -194,12 +194,12 @@ See https://github.com/quarkusio/quarkus/pull/57139 for more details.
 
 === ArC
 
-ArC, the CDI container in Quarkus, now supports CDI 5.0. The following annotations are now available: `@Reserve`, `@Eager`, and `@AutoClose`.
+ArC, the CDI container in Quarkus, now supports CDI 5.0. The following annotations are now available: `@jakarta.enterprise.inject.Reserve`, `@jakarta.enterprise.context.Eager`, and `@jakarta.enterprise.context.AutoClose`.
 
-The `@Reserve` annotation is a 100% replacement of ArC's `@DefaultBean`. The following elements are now deprecated for removal:
+The `@jakarta.enterprise.inject.Reserve` annotation is a 100% replacement of ArC's `@io.quarkus.arc.DefaultBean`. The following elements are now deprecated for removal:
 
 * the `@DefaultBean` annotation itself
-** replace with `@Reserve` and unless you have a `@Priority` already, add `@Priority(0)`
+** replace with `@Reserve` and unless you have a `@jakarta.annotation.Priority` already, add `@jakarta.annotation.Priority(0)`
 * the `InjectableBean.isDefaultBean()` method
 ** replace with `Bean.isReserve()`
 
