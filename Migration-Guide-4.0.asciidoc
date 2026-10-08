@@ -223,6 +223,31 @@ For the management interface, set `quarkus.management.use-semicolon-as-query-par
 - `SseEventSink.close()` now throws `IOException`
 - It is no longer allowed to return Quarkus REST Client `Response` or `RestResponse` responses as return values from Quarkus REST endpoints (server). This is a security precaution because most client HTTP responses need some filtering before exposing them as server responses.
 
+=== gRPC
+
+The separate gRPC server has been removed. gRPC services now run on the main HTTP server (Vert.x). The dedicated gRPC port (default 9000) no longer exists and `quarkus.grpc.server.use-separate-server` has been removed.
+
+gRPC clients that relied on the default port 9000 must target the HTTP server port instead:
+
+[source,properties]
+----
+quarkus.grpc.clients.hello.port=${quarkus.http.port}
+----
+
+For TLS, use `${quarkus.http.ssl-port}`.
+
+Server TLS is now configured through `quarkus.http.ssl.*` instead of `quarkus.grpc.server.ssl.*`. Certificate files must be filesystem paths, not classpath resources. They are no longer embedded in native executables, which allows runtime rotation without rebuilding.
+
+[cols="1,1", options="header"]
+|===
+| Removed property | Replacement
+
+| `quarkus.grpc.server.port` | `quarkus.http.port`
+| `quarkus.grpc.server.use-separate-server` | Removed, always embedded
+| `quarkus.grpc.server.ssl.certificate` | `quarkus.http.ssl.certificate.files`
+| `quarkus.grpc.server.ssl.key` | `quarkus.http.ssl.certificate.key-files`
+|===
+
 == Serialization
 
 === Jackson
