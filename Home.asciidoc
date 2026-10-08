@@ -23,10 +23,9 @@ Here https://github.com/quarkusio/quarkus/wiki/Releasing-LTS[is some guidance] o
 LTS maintenance releases have https://github.com/quarkusio/quarkus/wiki/LTS-Release-Process[their own process] and their own schedules:
 
 - https://github.com/quarkusio/quarkus/wiki/LTS-Release-Process[General LTS release process]
+- https://github.com/quarkusio/quarkus/wiki/3.40-LTS-Release-Planning[3.40]
 - https://github.com/quarkusio/quarkus/wiki/3.33-LTS-Release-Planning[3.33]
 - https://github.com/quarkusio/quarkus/wiki/3.27-LTS-Release-Planning[3.27]
-- https://github.com/quarkusio/quarkus/wiki/3.20-LTS-Release-Planning[3.20]
-- https://github.com/quarkusio/quarkus/wiki/3.15-LTS-Release-Planning[3.15]
 
 ## Extension maintainers
 
