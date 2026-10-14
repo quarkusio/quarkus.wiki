@@ -17,19 +17,14 @@ Release planning information (dates, rules, etc) is collected https://github.com
 
 ## LTS Releases
 
-LTS releases are a bit specific:
-
-- We release new micros every other month
-- In case a critical bug is found, or we need to include CVE fixes earlier, we release an emergency release (4 digits)
-
-Here https://github.com/quarkusio/quarkus/wiki/Releasing-LTS[is some guidance] on how to release an LTS (including guidelines for preparing the LTS branch prior to the release).
-
 LTS maintenance releases have https://github.com/quarkusio/quarkus/wiki/LTS-Release-Process[their own process] and their own schedules:
 
 - https://github.com/quarkusio/quarkus/wiki/LTS-Release-Process[General LTS release process]
 - https://github.com/quarkusio/quarkus/wiki/3.40-LTS-Release-Planning[3.40]
 - https://github.com/quarkusio/quarkus/wiki/3.33-LTS-Release-Planning[3.33]
 - https://github.com/quarkusio/quarkus/wiki/3.27-LTS-Release-Planning[3.27]
+
+Here https://github.com/quarkusio/quarkus/wiki/Releasing-LTS[is some guidance] on how to release an LTS (including guidelines for preparing the LTS branch prior to the release).
 
 ## Extension maintainers
 
