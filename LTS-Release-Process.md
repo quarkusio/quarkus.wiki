@@ -1,7 +1,9 @@
-> [!WARNING]
-> We are experimenting with a new regular release cadence for our next LTS releases.
->
-> This process might be subject to change.
+We moved to a regular release cadence for LTS releases:
+
+- New feature versions are released every 6 months
+- They are maintained for 12 months
+- New micro releases fixing bugs and CVEs are released every other month
+- In case we need a critical bug or CVE fixed earlier, we issue an emergency release (4 digits) with a very limited selection of fixes
 
 > [!NOTE]
 > **Definitions**
