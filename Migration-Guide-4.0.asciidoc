@@ -780,6 +780,14 @@ If you already use an `io.quarkus.oidc.client.filter.OidcClientFilter` annotatio
 
 If you explicitly register an OIDC client request filter by listing this deprecated class with `@RegisterProvider(io.quarkus.oidc.client.filter.OidcClientRequestFilter)` then either switch to `@OidcClientFilter` or `@RegisterProvider(io.quarkus.oidc.client.resteasy.filter.OidcClientRequestFilter)`.
 
+=== Elytron Security
+
+==== Default realm when multiple realms are enabled
+
+When more than one Elytron security realm is enabled, for example, the embedded realm together with the JDBC realm, the realm named `Quarkus` is now the default realm. To select another default realm, set the `quarkus.security.elytron.default-realm-name` configuration property. If no enabled realm has the configured default realm name, the application fails to start.
+
+Additionally, each enabled realm must have a unique name, otherwise, the build fails.
+
 == Misc
 
 === Scala
