@@ -34,7 +34,7 @@ Releases get announced here: https://groups.google.com/g/quarkus-dev.
 
 ## As usual, no feature release at the end of December
 
-## 4.0 (Proposal)
+## 4.0
 
 - Core CR1 on November 4th 2026 (1 week earlier than usual to get more testing time)
 - Core Final on November 18th 2026
