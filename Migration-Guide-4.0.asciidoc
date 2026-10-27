@@ -403,7 +403,7 @@ The best known example of this is the many warnings issued when managing the sch
 This change allows Quarkus to deliver the best performance and functionality by default, while preserving the ability to opt into a compatibility mode by setting the datasource's `db-version`.
 ====
 
-==== `quarkus.hibernate-orm.sql-load-script` is deprecated**
+==== `quarkus.hibernate-orm.sql-load-script` is deprecated
 
 The configuration property `quarkus.hibernate-orm.sql-load-script` is replaced by two properties that separate initializing the schema from loading data:
 
