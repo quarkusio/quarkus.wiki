@@ -786,7 +786,7 @@ Use accessor methods such as `config.tenantId()` to read configuration values.
 
 Deprecated legacy `io.quarkus.oidc.client.OidcClientConfig` configuration class has been removed from the `quarkus-oidc-client` extension.
 
-When creating OIDC clients programmatically, use the `io.quarkus.oidc.client.runtime.OidcClientConfig` builder, as described in the [Use OidcClients](https://quarkus.io/guides/security-openid-connect-client-reference#use-oidc-clients) section of the OpenID Connect Client Reference guide.
+When creating OIDC clients programmatically, use the `io.quarkus.oidc.client.runtime.OidcClientConfig` builder, as described in the https://quarkus.io/guides/security-openid-connect-client-reference#use-oidc-clients[Use OidcClients] section of the OpenID Connect Client Reference guide.
 
 **Before:**
 ```java
