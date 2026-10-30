@@ -364,6 +364,16 @@ The full migration guide can be found https://github.com/FasterXML/jackson/blob/
 
 See https://quarkus.io/guides/databases-dev-services[Dev Services for databases] for details.
 
+=== Quarkus Data Hibernate
+
+==== Package and accessor renames
+
+Some packages and generated classes have been renamed to better align with the `record` wording and remove `*Blocking` suffixes.
+
+* Replace imports from affected packages: `io.quarkus.data.hibernate.stateless` is now `io.quarkus.data.hibernate.record`. 
+* Replace references to default repository accessors (e.g. `MyEntity_.managedBlocking()`) and repository switchers (e.g. `myRepo.managedReactive()`): `managedBlocking()` => `managed()`, `statelessBlocking()` => `record()`, `statelessReactive()` => `recordReactive()`. `managedReactive()` is unchanged.
+* Replace references to generated default repository types (if any; this should be rare) to use their new name: recompile sources with the annotation processor enabled, then fix compilation errors by updating direct references to these generated types.
+
 === Hibernate ORM
 
 [[hibernate-orm-default-db-version]]
