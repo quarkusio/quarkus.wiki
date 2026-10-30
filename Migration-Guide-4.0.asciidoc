@@ -776,7 +776,7 @@ If you're using the SmallRye Fault Tolerance *compatible* mode, use SmallRye Fau
 
 ==== `io.quarkus.oidc.OidcTenantConfig` can no longer be created directly
 
-The deprecated `io.quarkus.oidc.OidcTenantConfig` constructors and most of its getters and setters have been removed.
+The deprecated `io.quarkus.oidc.OidcTenantConfig` constructors, its getters and setters have been removed.
 Use `OidcTenantConfig.builder()` to create a tenant configuration and `OidcTenantConfig.builder(config)` to create a modified copy of an existing one.
 Use accessor methods such as `config.tenantId()` to read configuration values.
 
