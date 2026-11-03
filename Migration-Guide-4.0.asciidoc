@@ -354,7 +354,7 @@ quarkus.jackson.fail-on-trailing-tokens=false
 
 ==== Full list of changes
 
-The full migration guide can be found https://github.com/FasterXML/jackson/blob/main/jackson3/MIGRATING_TO_JACKSON_3.md#changes-mapperfeature[here]
+Keep in mind that Jackson 3 has made a lot of breaking changes over Jackson 2, and users are advised to read the full migration guide https://github.com/FasterXML/jackson/blob/main/jackson3/MIGRATING_TO_JACKSON_3.md#changes-mapperfeature[here]
 
 == Persistence
 
