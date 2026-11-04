@@ -771,6 +771,16 @@ The following deprecated database attributes are no longer emitted by the Redis 
 `code.function.name` and `code.line.number` have graduated from incubating to stable in the OTel semantic conventions. The attribute keys are unchanged — no action needed on your side. This only affects internal imports
 within the Quarkus source.
 
+==== Behaviour of `quarkus.otel.traces.enabled=false`
+
+Previously, when `quarkus.otel.traces.enabled=false`, work would still be done in the tracer, spans with valid ids would be created but later dropped and never exported. This would allow performing tracing propagation and showing MDC tracing data in the logs. 
+
+Not anymore. A disabled tracer shouldn't do any work.
+
+If the previous behavior is still required, it can be achieved by setting `quarkus.otel.traces.exporter=none`. 
+
+This way telemetry will still be generated and contexts will still be propagated but nothing will be exported.
+
 === Micrometer OpenTelemetry Bridge
 
 * The default time unit for metrics, like the `http.server.request.duration` and `http.client.request.duration`, has been changed from milliseconds to *seconds*. This was done per the https://opentelemetry.io/docs/specs/semconv/http/http-metrics/#metric-httpserverrequestduration[OpenTelemetry document].
