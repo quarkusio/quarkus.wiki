@@ -36,9 +36,13 @@ Releases get announced here: https://groups.google.com/g/quarkus-dev.
 
 ## 4.0
 
-- Core CR1 on November 4th 2026 (1 week earlier than usual to get more testing time)
+- Core CR1 on November 11th 2026
 - Core Final on November 18th 2026
 - Full Platform release (and official announcement) on November 25th 2026
+
+## 4.0 Beta3
+
+- Full Platform release (and official announcement) on November 4th 2026
 
 ## 4.0 Beta2
 
