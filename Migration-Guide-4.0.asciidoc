@@ -21,8 +21,10 @@ By default, the container images are now based on UBI 10.
 
 === Config :gear: :white_check_mark:
 
-The following configuration properties (deprecated prior to Quarkus 3.33) have been removed:
+* The `quarkus.vertx.use-async-dns` configuration property has become a build-time configuration property. That means that, moving forward, a rebuild is required for any changes to take effect.
 
+* The following configuration properties (deprecated prior to Quarkus 3.33) have been removed:
++
 [cols="3,1,2", options="header"]
 |===
 | Removed Configuration Property | Deprecated Since | Replacement
@@ -120,7 +122,7 @@ The following configuration properties (deprecated prior to Quarkus 3.33) have b
 | `quarkus.http.ssl.certificate.key-store-key-password-key` | 3.9.0.CR1 | `quarkus.http.ssl.certificate.key-store-alias-password-key`
 | `quarkus.vertx.worker-pool-size` | 3.4.0.CR1 | `quarkus.vertx.event-loops-pool-size` or Vert.x defaults
 |===
-
++
 If you are still using any of these deprecated configurations, update to their replacements. Remember to check any `ConfigSource` in use (`application.properties`, System, Environment, `pom.xml`, or others in use). These removed properties wil be flagged by Quarkus as being unused.
 
 === Dropped relocations
