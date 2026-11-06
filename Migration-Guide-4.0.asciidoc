@@ -483,12 +483,20 @@ Automatic `QueryHints` migration recipes are available in https://github.com/qua
 ===== Behavioral changes
 
 * https://docs.hibernate.org/orm/8.0/migration-guide/#query-type-mismatch[Query result types are checked more strictly]; correct projections or the result class supplied to query creation if a query now fails.
-* https://docs.hibernate.org/orm/8.0/migration-guide/#java-time-direct-jdbc[Hibernate ORM now passes `java.time` values directly to JDBC by default] where supported. In particular, `quarkus.hibernate-orm.jdbc.timezone` will not adjust directly handled values, and `OffsetDateTime`, `OffsetTime`, or supported `ZonedDateTime` mappings may retain their offsets even when timezone storage is set to `normalize` or `normalize-utc`. Check existing temporal data and mappings before upgrading; `quarkus.hibernate-orm.unsupported-properties."hibernate.type.java_time_use_direct_jdbc"=false` or `quarkus.hibernate-orm."persistence-unit-name".unsupported-properties."hibernate.type.java_time_use_direct_jdbc"=false` restores the legacy conversion path if needed.
 * https://docs.hibernate.org/orm/8.0/migration-guide/#session-get[The new Jakarta Persistence `EntityHandler.get()` semantics differ from the former Hibernate `Session.get()` behavior]: missing entities cause `EntityNotFoundException` rather than returning `null`.
 This is only relevant when upgrading directly from Quarkus 3.23 or older, as https://docs.hibernate.org/orm/7.0/migration-guide/#defer-to-jpa[`Session.get()` was removed in Quarkus 3.24 / Hibernate ORM 7.0].
 * https://docs.hibernate.org/orm/8.0/migration-guide/#filtered-to-one-associations[`@ManyToOne`/`@OneToOne` associations are now nulled out when `@SQLRestriction` or filters declared with `@FilterDef(applyToLoadByKey = true)` hide the target], instead of the previous behavior that inconsistently ignored restrictions/filters or triggered `EntityFilterException`/`EntityNotFoundException`.
 * https://docs.hibernate.org/orm/8.0/migration-guide/#graph-flushing-behavior[Graph-based flushing can change the order or shape of SQL statements]. Applications relying on a particular statement order should review their mappings and tests. If the new flushing implementation causes problems, the legacy strategy remains temporarily available by setting `quarkus.hibernate-orm.unsupported-properties."hibernate.flush.queue.type"=legacy`.
 * https://docs.hibernate.org/orm/8.0/migration-guide/#validation-ddl-influence[Hibernate ORM 8 changes how Jakarta Validation constraints are applied to generated DDL]. Quarkus retains its existing validation-mode behavior: constraints such as `@NotNull` and `@Size` affect generated DDL with `quarkus.hibernate-orm.validation.mode=ddl`, or with the default auto mode when a Bean Validation provider is present. They do not affect DDL with `callback` or `none`. No additional Hibernate ORM setting is needed to preserve that behavior.
+
+[NOTE]
+====
+While https://docs.hibernate.org/orm/8.0/migration-guide/#java-time-direct-jdbc[vanilla Hibernate ORM 8.0 now passes `java.time` values directly to JDBC by default], this behavior is overriden starting with Quarkus 4.0.0.CR1 in order to preserve backwards compatibility while some bugs/missing features are being worked on in Hibernate ORM.
+
+Quarkus will default to that new behavior at a later date, when there is a clear path to allow migration of applications with pre-existing data, in particular those relying on `quarkus.hibernate-orm.jdbc.timezone` and `quarkus.hibernate-orm.mapping.timezone.default-storage`.
+
+You can opt into the new behavior if you want by using `quarkus.hibernate-orm[."persistence-unit-name"].mapping.java-time.use-direct-jdbc=true`, but make sure to read about the limitations and migration steps in Hibernate ORM's own guide.
+====
 
 ===== DDL changes
 
