@@ -860,6 +860,54 @@ When more than one Elytron security realm is enabled, for example, the embedded 
 
 Additionally, each enabled realm must have a unique name, otherwise, the build fails.
 
+== Spring Boot Properties
+
+The `quarkus-spring-boot-properties` extension now binds `@ConfigurationProperties` classes with SmallRye Config mappings, the same mechanism used by `@ConfigMapping`. Everything supported by `@ConfigMapping` is now supported by `@ConfigurationProperties`, including nested classes, `Optional`, `List`, and `Map` fields with the regular configuration syntax, with some breaking changes to align Quarkus and Spring behaviors.
+
+=== Interfaces are no longer supported
+
+Spring Boot does not bind `@ConfigurationProperties` to interfaces, and Quarkus no longer does either. The build fails if you annotate an interface with `@ConfigurationProperties`. Convert the interface to a class, or annotate it with `@io.smallrye.config.ConfigMapping` instead.
+
+=== Naming strategy
+
+The `quarkus.spring-boot-properties.configuration-properties-naming-strategy` configuration property has been removed. Property names are kebab-case by default, so a `maxAttempts` field is read from `greeting.max-attempts`. To use another strategy, annotate the class with `@io.smallrye.config.ConfigMapping`:
+
+[source,java]
+----
+// Before, with quarkus.spring-boot-properties.configuration-properties-naming-strategy=verbatim
+@ConfigurationProperties("greeting")
+public class GreetingProperties {
+    public int maxAttempts;
+}
+
+// After
+@ConfigurationProperties("greeting")
+@ConfigMapping(namingStrategy = NamingStrategy.VERBATIM)
+public class GreetingProperties {
+    public int maxAttempts;
+}
+----
+
+A nested class declared inside the annotated class inherits its naming strategy and may declare its own `@ConfigMapping(namingStrategy = ...)`. A property class that is not enclosed by the annotated class is mapped in kebab-case, unless it declares a naming strategy itself.
+
+Field names can be overridden with the Spring Boot `@org.springframework.boot.context.properties.bind.Name` annotation, or with the SmallRye Config `@WithName` and `@WithDefault` annotations. The MicroProfile `@ConfigProperty` annotation is ignored (it was used previously to set the name and default).
+
+=== Unknown properties
+
+`ignoreUnknownFields` changes meaning. Before, `ignoreUnknownFields = false` failed the build for a field that had no public setter and was not a public non-final field. It now has its Spring Boot meaning: a configuration property under the class prefix that does not map to any field fails the application startup.
+
+=== Fields and values
+
+* Fields are written directly and setters are no longer called. Logic in a setter does not run, and private fields without a setter, which were previously skipped with a warning, are now populated. `final` fields are still skipped, now without a warning.
+* Primitive fields without an initializer are now required. Previously, a missing property left an `int` or `boolean` field at its JVM default. Add an initializer to keep a default, or use a wrapper or `Optional` type.
+* A class bound from configuration needs a no-arg constructor. A class returned from a `@Bean` method is used as the template of the mapping, so its constructor may take arguments, and its field values become the defaults.
+* A nested class type is bound as a group of properties. A registered MicroProfile `Converter` for that type is no longer used, and inline values such as `servers.one=host: localhost, port: 8080` are no longer parsed. Use nested property names instead, `servers.one.host=localhost` and `servers.one.port=8080`. A nested type without a no-arg constructor is treated as a single value and requires a `Converter`.
+* Lists of objects, previously only configurable in YAML, are now also supported with indexed properties, such as `nodes[0].name=main`.
+
+=== Instances
+
+One instance is created per class and prefix and shared between injection points, instead of a new instance per injection point. Bean Validation constraints on the class are still validated at startup.
+
 == Misc
 
 === Scala
