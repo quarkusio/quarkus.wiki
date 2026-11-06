@@ -920,9 +920,9 @@ If you're interested in using Quarkus with Scala, there is a https://github.com/
 
 `BasicWebSocketConnector` no longer appends a trailing slash to the base URI path and now sends the base URI exactly as you provide it. A base URI whose path is `/endpoint` was previously sent as `/endpoint/` but is now sent as `/endpoint`, while a base URI without any path is still sent as `/`. If your server only matches paths that end with a slash, append the trailing slash to the base URI that you pass to the connector.
 
-=== Avro
+== Avro
 
-==== Avro deserialization now validates classes
+=== Avro deserialization now validates classes
 
 Quarkus now uses Apache Avro 1.12.2.
 Starting with this version, Avro checks every class against a global security validator before deserializing it.
@@ -987,7 +987,7 @@ ClassSecurityValidator.setGlobal(ClassSecurityValidator.composite(
 
 See the https://quarkus.io/version/main/guides/kafka-schema-registry-avro#avro-deserialization-and-class-security[Avro deserialization and class security] section of the Kafka Schema Registry and Avro guide for details.
 
-==== `quarkus-messaging-pulsar` now depends on `quarkus-avro`
+=== `quarkus-messaging-pulsar` now depends on `quarkus-avro`
 
 The `quarkus-messaging-pulsar` extension now pulls in `quarkus-avro` transitively.
 This way, the Avro class security validator is configured for Pulsar applications.
@@ -1063,6 +1063,23 @@ Use `MemorySize.of(String)` directly instead.
 
 `TestWatchedFiles.setWatchedFilePaths(Map<String, Boolean>)` and `TestWatchedFiles.setWatchedFilesListener(Consumer<Map<String, Boolean>>)` have been removed from `io.quarkus.dev.testing.TestWatchedFiles`.
 Use `setWatchedFilePaths(Map, List)` and `setWatchedFilesListener(BiConsumer)` instead.
+
+==== New `AvroTrustedClassBuildItem` for classes deserialized through Avro
+
+Since Avro 1.12.2, Avro rejects untrusted classes during deserialization.
+If your extension generates or handles classes that are deserialized through Avro, mark them as trusted.
+Add a dependency on `io.quarkus:quarkus-avro-spi` to your deployment module and produce an `io.quarkus.avro.spi.AvroTrustedClassBuildItem` for those classes.
+
+[source,java]
+----
+@BuildStep
+AvroTrustedClassBuildItem trustMyClasses() {
+    return new AvroTrustedClassBuildItem(List.of("org.acme.MyGeneratedClass"));
+}
+----
+
+The build item has no effect if the `quarkus-avro` extension is not present, so your extension does not need to depend on `quarkus-avro`.
+
 
 === Independent Projects
 
@@ -1158,18 +1175,3 @@ Use `repositorySystemSession()`, which is still available, to access the underly
 The `repositorySystem()` and `remoteRepositoryManager()` methods have been removed from `io.quarkus.maven.QuarkusBootstrapProvider`.
 There is no direct replacement; these were internal helpers exposing Aether internals that are no longer needed now that dependency resolution goes through the workspace-aware artifact resolver.
 
-==== New `AvroTrustedClassBuildItem` for classes deserialized through Avro
-
-Since Avro 1.12.2, Avro rejects untrusted classes during deserialization.
-If your extension generates or handles classes that are deserialized through Avro, mark them as trusted.
-Add a dependency on `io.quarkus:quarkus-avro-spi` to your deployment module and produce an `io.quarkus.avro.spi.AvroTrustedClassBuildItem` for those classes.
-
-[source,java]
-----
-@BuildStep
-AvroTrustedClassBuildItem trustMyClasses() {
-    return new AvroTrustedClassBuildItem(List.of("org.acme.MyGeneratedClass"));
-}
-----
-
-The build item has no effect if the `quarkus-avro` extension is not present, so your extension does not need to depend on `quarkus-avro`.
