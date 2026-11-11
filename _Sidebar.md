@@ -20,6 +20,6 @@
 ### Next version in `main`
 
 <!-- NEXT_VERSION -->
-- [4.0](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-4.0)
+- [4.1](https://github.com/quarkusio/quarkus/wiki/Migration-Guide-4.1)
 
 ---
