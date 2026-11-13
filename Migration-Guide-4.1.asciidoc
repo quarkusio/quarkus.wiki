@@ -6,3 +6,12 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
+
+
+== Security
+
+=== OIDC
+
+==== OIDC tenant ids that overlap with an underscore
+
+Quarkus OIDC now rejects a tenant id that starts with the id of an enabled web application or hybrid tenant followed by an underscore, for example `github_east` next to a `github` web application tenant. Rename one of the tenants, for example by replacing the underscore with a hyphen.
