@@ -860,6 +860,10 @@ When more than one Elytron security realm is enabled, for example, the embedded 
 
 Additionally, each enabled realm must have a unique name, otherwise, the build fails.
 
+=== Keycloak Admin Client
+
+The Keycloak Admin Client extensions and `quarkus-test-keycloak-server` now use `keycloak-admin-client-jackson3`, the Jackson 3 variant of the Keycloak Admin Client. The Quarkus BOM manages this artifact instead of `keycloak-admin-client`. The Jackson 3 variant does not contain the `org.keycloak.util.JsonSerialization` class. Use `org.keycloak.json.KeycloakJsonMapperFactory.mapper()` instead.
+
 == Spring Boot Properties
 
 The `quarkus-spring-boot-properties` extension now binds `@ConfigurationProperties` classes with SmallRye Config mappings, the same mechanism used by `@ConfigMapping`. Everything supported by `@ConfigMapping` is now supported by `@ConfigurationProperties`, including nested classes, `Optional`, `List`, and `Map` fields with the regular configuration syntax, with some breaking changes to align Quarkus and Spring behaviors.
