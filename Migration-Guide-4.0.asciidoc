@@ -500,17 +500,10 @@ The `Session.get()` comparison only applies when upgrading directly from Quarkus
 
 If graph-based flushing causes problems, the legacy strategy remains temporarily available through `quarkus.hibernate-orm.unsupported-properties."hibernate.flush.queue.type"=legacy`.
 
-> [!NOTE]
-> [Direct JDBC handling of `java.time` values is disabled by default](https://docs.hibernate.org/orm/8.0/javadocs/org/hibernate/cfg/MappingSettings.html#JAVA_TIME_USE_DIRECT_JDBC) in Hibernate ORM 8.0.0.CR1 as well as Quarkus 4.0.0.CR1. The enabled default from ORM 8.0.0.Beta4 was reverted, preserving compatibility with existing applications and data.
->
-> Opt in with `quarkus.hibernate-orm.mapping.java-time.use-direct-jdbc=true` (or `quarkus.hibernate-orm."persistence-unit-name".mapping.java-time.use-direct-jdbc=true` for a named persistence unit). This remains experimental: review the upstream limitations, especially for `quarkus.hibernate-orm.jdbc.timezone` and `quarkus.hibernate-orm.mapping.timezone.default-storage`.
-
 ##### DDL changes
 
 * [Unique constraints for sets with nullable elements may change](https://docs.hibernate.org/orm/8.0/migration-guide/#set-null-uniqueness).
 * [Column length uses the smallest explicit maximum among applicable validation constraints](https://docs.hibernate.org/orm/8.0/migration-guide/#validation-column-length).
-
-[Hibernate ORM 8 changes how Jakarta Validation constraints influence DDL](https://docs.hibernate.org/orm/8.0/migration-guide/#validation-ddl-influence), but Quarkus retains its validation-mode behavior: constraints affect DDL with `quarkus.hibernate-orm.validation.mode=ddl`, or with the default auto mode when a Bean Validation provider is present. They do not affect DDL with `callback` or `none`; no additional Hibernate setting is needed.
 
 ### Hibernate Reactive
 
@@ -538,8 +531,6 @@ The following reactive-specific changes are most likely to affect existing appli
 * [Failed operations mark transactions for rollback even if the failure is recovered, subject to Jakarta Persistence exception exemptions](https://docs.hibernate.org/reactive/5.1/migration-guide/#rollback-only).
 * [`PessimisticLockScope.EXTENDED` also locks owned collection and join-table rows](https://docs.hibernate.org/reactive/5.1/migration-guide/#extended-lock-scope).
 * [Associations referencing unique keys fetch uninitialized proxies before writing the foreign key](https://docs.hibernate.org/reactive/5.1/migration-guide/#unique-key-proxies).
-* [Jakarta Persistence provider and connection settings are recognized and take precedence over legacy `javax.persistence.*` settings](https://docs.hibernate.org/reactive/5.1/migration-guide/#jakarta-settings).
-* [Mutation queries apply the query's flush mode instead of always flushing pending changes](https://docs.hibernate.org/reactive/5.1/migration-guide/#mutation-query-flush).
 * [Cacheable queries now read cached results instead of always querying the database](https://docs.hibernate.org/reactive/5.1/migration-guide/#query-cache).
 
 === Hibernate Search
