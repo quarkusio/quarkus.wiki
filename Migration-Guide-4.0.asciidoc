@@ -379,6 +379,7 @@ Some packages and generated classes have been renamed to better align with the `
 ### Hibernate ORM
 
 <a id="hibernate-orm-default-db-version"></a>
+
 #### Application may fail to start due to higher default version for dialects
 
 Quarkus now defaults to assuming more recent versions of databases at build time, which could lead to startup errors such as the one bellow when using Hibernate ORM to connect to an older version of a database:
@@ -463,7 +464,7 @@ The setting `quarkus.hibernate-orm.log-session-metrics` was already ignored in Q
 
 #### Upgrade to Hibernate ORM 8.0
 
-The Quarkus extension for Hibernate ORM was upgraded from Hibernate ORM 7.4 to 8.0 (8.0.0.CR1), which uses Jakarta Persistence 4.0.
+The Quarkus extension for Hibernate ORM was upgraded from Hibernate ORM 7.4 to 8.0, which uses Jakarta Persistence 4.0.
 
 The following changes are most likely to affect existing applications. Refer to the [Hibernate ORM 8.0 migration guide](https://docs.hibernate.org/orm/8.0/migration-guide/) for more information.
 
@@ -478,7 +479,6 @@ The following changes are most likely to affect existing applications. Refer to 
 * [Query and transaction timeout APIs now use `jakarta.persistence.Timeout`](https://docs.hibernate.org/orm/8.0/migration-guide/#timeout).
 * [`Session.lock(Object, LockOptions)` was removed; use `Session.lock(Object, LockMode, LockOption...)`](https://docs.hibernate.org/orm/8.0/javadocs/org/hibernate/Session.html#lock(java.lang.Object,org.hibernate.LockMode,jakarta.persistence.LockOption...)).
 * [`Session.refresh(Object, LockOptions)` was removed; use `Session.refresh(Object, RefreshOption...)`](https://docs.hibernate.org/orm/8.0/javadocs/org/hibernate/Session.html#refresh(java.lang.Object,jakarta.persistence.RefreshOption...)).
-* [Custom `PersistenceProvider` implementations must implement `getClientClassTransformer(PersistenceUnitInfo, Map)`](https://docs.hibernate.org/orm/8.0/migration-guide/#client-enhancement).
 
 Automatic `QueryHints` migration recipes are available in [quarkus-updates](https://github.com/quarkusio/quarkus-updates/) and [hibernate-migration-recipes](https://github.com/hibernate/hibernate-migration-recipes).
 
@@ -521,7 +521,7 @@ See [Hibernate ORM database version guidance](#hibernate-orm-default-db-version)
 
 #### Upgrade to Hibernate Reactive 5.1
 
-The Quarkus extension for Hibernate Reactive was upgraded from Hibernate Reactive 4.5 to 5.1 (5.1.0.CR2).
+The Quarkus extension for Hibernate Reactive was upgraded from Hibernate Reactive 4.5 to 5.1.
 Hibernate Reactive 5.1 uses Hibernate ORM 8.0, so the ORM migration notes above also apply to reactive persistence units and Hibernate Reactive with Panache.
 
 The following reactive-specific changes are most likely to affect existing applications. Refer to the [Hibernate Reactive 5.1 migration guide](https://docs.hibernate.org/reactive/5.1/migration-guide/) for more information.
