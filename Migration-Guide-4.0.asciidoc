@@ -480,30 +480,30 @@ The following changes are most likely to affect existing applications. Refer to 
 * https://docs.hibernate.org/orm/8.0/javadocs/org/hibernate/Session.html#lock(java.lang.Object,org.hibernate.LockMode,jakarta.persistence.LockOption...)[`Session.lock(Object, LockOptions)` was removed; use `Session.lock(Object, LockMode, LockOption...)`].
 * https://docs.hibernate.org/orm/8.0/javadocs/org/hibernate/Session.html#refresh(java.lang.Object,jakarta.persistence.RefreshOption...)[`Session.refresh(Object, LockOptions)` was removed; use `Session.refresh(Object, RefreshOption...)`].
 
-Automatic `QueryHints` migration recipes are available in [quarkus-updates](https://github.com/quarkusio/quarkus-updates/) and [hibernate-migration-recipes](https://github.com/hibernate/hibernate-migration-recipes).
+Automatic `QueryHints` migration recipes are available in https://github.com/quarkusio/quarkus-updates/[quarkus-updates] and https://github.com/hibernate/hibernate-migration-recipes[hibernate-migration-recipes].
 
 ##### Behavioral changes
 
-* [Query result types are checked more strictly](https://docs.hibernate.org/orm/8.0/migration-guide/#query-type-mismatch).
-* [`EntityHandler.get()` throws `EntityNotFoundException` for missing entities instead of returning `null` as the former `Session.get()` did](https://docs.hibernate.org/orm/8.0/migration-guide/#session-get).
-* [To-one associations are nulled out when `@SQLRestriction` or filters with `applyToLoadByKey = true` hide the target](https://docs.hibernate.org/orm/8.0/migration-guide/#filtered-to-one-associations).
-* [Graph-based flushing can change the order or shape of SQL statements](https://docs.hibernate.org/orm/8.0/migration-guide/#graph-flushing-behavior).
-* [Jakarta Validation lifecycle events have changed; insert-time validation groups use `pre-insert` instead of `pre-persist`](https://docs.hibernate.org/orm/8.0/migration-guide/#validation-lifecycle).
-* [XML parsing disables DTD processing and external entities by default](https://docs.hibernate.org/orm/8.0/migration-guide/#xml-dtd-external-entities).
-* [Skip-locked requests are rejected when follow-on entity locking is required](https://docs.hibernate.org/orm/8.0/migration-guide/#follow-on-skip-locked).
-* [Missing rows during non-skipping follow-on locking cause an optimistic-lock failure](https://docs.hibernate.org/orm/8.0/migration-guide/#follow-on-locking-missing-rows).
-* [Refreshing a pessimistically locked entity may retain a locking read](https://docs.hibernate.org/orm/8.0/migration-guide/#pessimistic-refresh-visibility).
-* [SQL Server geography values use the corrected axis order; previously written values may need migration](https://docs.hibernate.org/orm/8.0/migration-guide/#sqlserver-geography-axis-order).
-* [Enhancer-generated fields are now synthetic](https://docs.hibernate.org/orm/8.0/migration-guide/#enhancement-synthetic-fields).
+* https://docs.hibernate.org/orm/8.0/migration-guide/#query-type-mismatch[Query result types are checked more strictly].
+* https://docs.hibernate.org/orm/8.0/migration-guide/#session-get[`EntityHandler.get()` throws `EntityNotFoundException` for missing entities instead of returning `null` as the former `Session.get()` did].
+* https://docs.hibernate.org/orm/8.0/migration-guide/#filtered-to-one-associations[To-one associations are nulled out when `@SQLRestriction` or filters with `applyToLoadByKey = true` hide the target].
+* https://docs.hibernate.org/orm/8.0/migration-guide/#graph-flushing-behavior[Graph-based flushing can change the order or shape of SQL statements].
+* https://docs.hibernate.org/orm/8.0/migration-guide/#validation-lifecycle[Jakarta Validation lifecycle events have changed; insert-time validation groups use `pre-insert` instead of `pre-persist`].
+* https://docs.hibernate.org/orm/8.0/migration-guide/#xml-dtd-external-entities[XML parsing disables DTD processing and external entities by default].
+* https://docs.hibernate.org/orm/8.0/migration-guide/#follow-on-skip-locked[Skip-locked requests are rejected when follow-on entity locking is required].
+* https://docs.hibernate.org/orm/8.0/migration-guide/#follow-on-locking-missing-rows[Missing rows during non-skipping follow-on locking cause an optimistic-lock failure].
+* https://docs.hibernate.org/orm/8.0/migration-guide/#pessimistic-refresh-visibility[Refreshing a pessimistically locked entity may retain a locking read].
+* https://docs.hibernate.org/orm/8.0/migration-guide/#sqlserver-geography-axis-order[SQL Server geography values use the corrected axis order; previously written values may need migration].
+* https://docs.hibernate.org/orm/8.0/migration-guide/#enhancement-synthetic-fields[Enhancer-generated fields are now synthetic].
 
-The `Session.get()` comparison only applies when upgrading directly from Quarkus 3.23 or older: [`Session.get()` was removed in Quarkus 3.24 / Hibernate ORM 7.0](https://docs.hibernate.org/orm/7.0/migration-guide/#defer-to-jpa).
+The `Session.get()` comparison only applies when upgrading directly from Quarkus 3.23 or older: https://docs.hibernate.org/orm/7.0/migration-guide/#defer-to-jpa[`Session.get()` was removed in Quarkus 3.24 / Hibernate ORM 7.0].
 
 If graph-based flushing causes problems, the legacy strategy remains temporarily available through `quarkus.hibernate-orm.unsupported-properties."hibernate.flush.queue.type"=legacy`.
 
 ##### DDL changes
 
-* [Unique constraints for sets with nullable elements may change](https://docs.hibernate.org/orm/8.0/migration-guide/#set-null-uniqueness).
-* [Column length uses the smallest explicit maximum among applicable validation constraints](https://docs.hibernate.org/orm/8.0/migration-guide/#validation-column-length).
+* https://docs.hibernate.org/orm/8.0/migration-guide/#set-null-uniqueness[Unique constraints for sets with nullable elements may change].
+* https://docs.hibernate.org/orm/8.0/migration-guide/#validation-column-length[Column length uses the smallest explicit maximum among applicable validation constraints].
 
 ### Hibernate Reactive
 
