@@ -402,15 +402,17 @@ The new default (minimum) database versions are (see also the documentation link
 * Oracle Database 23
 * PostgreSQL 16
 
-> [!NOTE]
-> **Why?**
-> When building a Quarkus application, a Hibernate dialect is determined at build time, along with the version of the database it targets, which allows generating Hibernate metadata early and reduces startup times, especially in native mode.
->
-> Historically, the version of the database has always defaulted to the earliest supported version, which maximizes compatibility with older versions of databases, but with newer versions of databases leads to sub-par performance and potentially makes some features unavailable. This is true regardless of the actual DB version being used at runtime, because that part of Hibernate's behavior is set at build time.
->
-> The best known example of this is the many warnings issued when managing the schema on an Oracle database, because Quarkus defaulted to Oracle 19, which does not support `IF EXISTS` statements in DDL -- while newer versions do.
->
-> This change allows Quarkus to deliver the best performance and functionality by default, while preserving the ability to opt into a compatibility mode by setting the datasource's `db-version`.
+[NOTE]
+.**Why?**
+====
+When building a Quarkus application, a Hibernate dialect is determined at build time, along with the version of the database it targets, which allows generating Hibernate metadata early and reduces startup times, especially in native mode.
+
+Historically, the version of the database has always defaulted to the earliest supported version, which maximizes compatibility with older versions of databases, but with newer versions of databases leads to sub-par performance and potentially makes some features unavailable. This is true regardless of the actual DB version being used at runtime, because that part of Hibernate's behavior is set at build time.
+
+The best known example of this is the many warnings issued when managing the schema on an Oracle database, because Quarkus defaulted to Oracle 19, which does not support `IF EXISTS` statements in DDL -- while newer versions do.
+
+This change allows Quarkus to deliver the best performance and functionality by default, while preserving the ability to opt into a compatibility mode by setting the datasource's `db-version`.
+====
 
 #### `quarkus.hibernate-orm.sql-load-script` is deprecated
 
