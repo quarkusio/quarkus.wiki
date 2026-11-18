@@ -207,6 +207,40 @@ The `@jakarta.enterprise.inject.Reserve` annotation is a 100% replacement of ArC
 
 The `@Eager` annotation is a simplified replacement of ArC's `@Startup`. Note that `@Startup` is not deprecated, because it supports many more cases than `@Eager`.
 
+=== Native Image Sources Compilation (native-image.args)
+
+To properly preserve spaces and special control characters in native image arguments, Quarkus now quotes and escapes the arguments written to the `native-image.args` file (which is generated when using `quarkus.native.sources-only` is set to `true`).
+
+Because of this formatting change, you can no longer use standard shell expansion (`$(cat native-image.args)`) to pass these arguments to the `native-image` executable. You must use GraalVM's argument file syntax (`@filename`) instead.
+
+If you have custom scripts, CI/CD pipelines, or Docker commands that manually trigger the native compilation from the generated sources, you need to update them.
+
+Before:
+
+[source,bash]
+----
+$native-image $(cat native-image.args)
+----
+
+(For container builds)
+[source,bash]
+----
+docker run ... -c "native-image $(cat native-image.args) -J-Xmx4g"
+----
+
+After:
+
+[source,bash]
+----
+$ native-image @native-image.args
+----
+
+(For container builds)
+[source,bash]
+----
+docker run ... -c "native-image @native-image.args -J-Xmx4g"
+----
+
 == HTTP and REST
 
 === Semicolon is no longer a query parameter delimiter
