@@ -378,7 +378,8 @@ Some packages and generated classes have been renamed to better align with the `
 
 ### Hibernate ORM
 
-#### [[hibernate-orm-default-db-version]] Application may fail to start due to higher default version for dialects
+[[hibernate-orm-default-db-version]]
+==== Application may fail to start due to higher default version for dialects
 
 Quarkus now defaults to assuming more recent versions of databases at build time, which could lead to startup errors such as the one bellow when using Hibernate ORM to connect to an older version of a database:
 
@@ -506,7 +507,8 @@ If graph-based flushing causes problems, the legacy strategy remains temporarily
 
 ### Hibernate Reactive
 
-#### [[hibernate-reactive-default-db-version]] Application may fail to start due to higher default version for dialects
+[[hibernate-reactive-default-db-version]]
+==== Application may fail to start due to higher default version for dialects
 
 See <<hibernate-orm-default-db-version,Hibernate ORM database version guidance>> for details.
 
