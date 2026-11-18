@@ -420,8 +420,7 @@ The configuration property `quarkus.hibernate-orm.sql-load-script` is replaced b
 - `quarkus.hibernate-orm.data-management.init-script` (`data.sql` by default, if present in the classpath) loads data, and is executed regardless of how the schema is managed (including with Flyway or Liquibase) whenever `quarkus.hibernate-orm.data-management.strategy` is `create` -- by default in dev and test
 modes only.
 
-> [!NOTE]
-> The special value `no-file` can still be used for either property, to prevent the default `schema.sql`/`data.sql` from being picked up.
+NOTE: The special value `no-file` can still be used for either property, to prevent the default `schema.sql`/`data.sql` from being picked up.
 
 The property `quarkus.hibernate-orm.sql-load-script` is deprecated.
 It keeps its historical behavior, and still defaults to `import.sql` in dev and test mode, if that file exists.
