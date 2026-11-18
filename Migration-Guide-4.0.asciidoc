@@ -393,7 +393,7 @@ io.quarkus.runtime.configuration.ConfigurationException: Persistence unit '<defa
         [...]
 ```
 
-To fix this, either upgrade your database, or configure Quarkus to target an older database version -- follow the instructions in the error message, or see [the dedicated section in the documentation](https://quarkus.io/guides/hibernate-orm/#hibernate-dialect-supported-databases).
+To fix this, either upgrade your database, or configure Quarkus to target an older database version -- follow the instructions in the error message, or see https://quarkus.io/guides/hibernate-orm/#hibernate-dialect-supported-databases[the dedicated section in the documentation].
 
 The new default (minimum) database versions are (see also the documentation link above):
 
@@ -427,7 +427,7 @@ modes only.
 
 The property `quarkus.hibernate-orm.sql-load-script` is deprecated.
 It keeps its historical behavior, and still defaults to `import.sql` in dev and test mode, if that file exists.
-It and cannot be combined with the new properties: setting both new and deprecated property, or having both `import.sql` and `schema.sql` or `data.sql` in the classpath, is considered ambiguous and will fail the build.
+It cannot be combined with the new properties: setting both new and deprecated property, or having both `import.sql` and `schema.sql` or `data.sql` in the classpath, is considered ambiguous and will fail the build.
 
 For more details, see https://quarkus.io/version/main/guides/hibernate-orm/#sql-init-scripts.
 
@@ -466,7 +466,7 @@ The setting `quarkus.hibernate-orm.log-session-metrics` was already ignored in Q
 
 The Quarkus extension for Hibernate ORM was upgraded from Hibernate ORM 7.4 to 8.0, which uses Jakarta Persistence 4.0.
 
-The following changes are most likely to affect existing applications. Refer to the https://docs.hibernate.org/orm/8.0/migration-guide/) for more information[Hibernate ORM 8.0 migration guide].
+The following changes are most likely to affect existing applications. Refer to the https://docs.hibernate.org/orm/8.0/migration-guide/[Hibernate ORM 8.0 migration guide] for more information.
 
 ##### API changes
 
