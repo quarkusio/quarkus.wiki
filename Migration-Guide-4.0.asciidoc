@@ -466,7 +466,7 @@ The setting `quarkus.hibernate-orm.log-session-metrics` was already ignored in Q
 
 The Quarkus extension for Hibernate ORM was upgraded from Hibernate ORM 7.4 to 8.0, which uses Jakarta Persistence 4.0.
 
-The following changes are most likely to affect existing applications. Refer to the [Hibernate ORM 8.0 migration guide](https://docs.hibernate.org/orm/8.0/migration-guide/) for more information.
+The following changes are most likely to affect existing applications. Refer to the https://docs.hibernate.org/orm/8.0/migration-guide/) for more information[Hibernate ORM 8.0 migration guide].
 
 ##### API changes
 
@@ -517,21 +517,21 @@ See [Hibernate ORM database version guidance](#hibernate-orm-default-db-version)
 The Quarkus extension for Hibernate Reactive was upgraded from Hibernate Reactive 4.5 to 5.1.
 Hibernate Reactive 5.1 uses Hibernate ORM 8.0, so the ORM migration notes above also apply to reactive persistence units and Hibernate Reactive with Panache.
 
-The following reactive-specific changes are most likely to affect existing applications. Refer to the [Hibernate Reactive 5.1 migration guide](https://docs.hibernate.org/reactive/5.1/migration-guide/) for more information.
+The following reactive-specific changes are most likely to affect existing applications. Refer to the https://docs.hibernate.org/reactive/5.1/migration-guide/[Hibernate Reactive 5.1 migration guide] for more information.
 
 ##### API changes
 
-* [Query-level flush mode methods now accept `jakarta.persistence.QueryFlushMode`; session-level `setFlushMode(FlushMode)` is unchanged](https://docs.hibernate.org/reactive/5.1/migration-guide/#flush-mode).
-* [`Session.createQuery(TypedQueryReference)` now returns `SelectionQuery` instead of `Query`](https://docs.hibernate.org/reactive/5.1/migration-guide/#create-query-typed).
+* https://docs.hibernate.org/reactive/5.1/migration-guide/#flush-mode[Query-level flush mode methods now accept `jakarta.persistence.QueryFlushMode`; session-level `setFlushMode(FlushMode)` is unchanged].
+* https://docs.hibernate.org/reactive/5.1/migration-guide/#create-query-typed[`Session.createQuery(TypedQueryReference)` now returns `SelectionQuery` instead of `Query`].
 
 ##### Behavioral changes
 
-* [Reactive `get()` throws `EntityNotFoundException` for missing entities; use `find()` to obtain `null`](https://docs.hibernate.org/reactive/5.1/migration-guide/#find-get-query-producer).
-* [`Mutiny.Session.currentTransaction()` and `Stage.Session.currentTransaction()` detect externally started transactions](https://docs.hibernate.org/reactive/5.1/migration-guide/#current-transaction).
-* [Failed operations mark transactions for rollback even if the failure is recovered, subject to Jakarta Persistence exception exemptions](https://docs.hibernate.org/reactive/5.1/migration-guide/#rollback-only).
-* [`PessimisticLockScope.EXTENDED` also locks owned collection and join-table rows](https://docs.hibernate.org/reactive/5.1/migration-guide/#extended-lock-scope).
-* [Associations referencing unique keys fetch uninitialized proxies before writing the foreign key](https://docs.hibernate.org/reactive/5.1/migration-guide/#unique-key-proxies).
-* [Cacheable queries now read cached results instead of always querying the database](https://docs.hibernate.org/reactive/5.1/migration-guide/#query-cache).
+* https://docs.hibernate.org/reactive/5.1/migration-guide/#find-get-query-producer[Reactive `get()` throws `EntityNotFoundException` for missing entities; use `find()` to obtain `null`].
+* https://docs.hibernate.org/reactive/5.1/migration-guide/#current-transaction[`Mutiny.Session.currentTransaction()` and `Stage.Session.currentTransaction()` detect externally started transactions].
+* https://docs.hibernate.org/reactive/5.1/migration-guide/#rollback-only[Failed operations mark transactions for rollback even if the failure is recovered, subject to Jakarta Persistence exception exemptions].
+* https://docs.hibernate.org/reactive/5.1/migration-guide/#extended-lock-scope[`PessimisticLockScope.EXTENDED` also locks owned collection and join-table rows].
+* https://docs.hibernate.org/reactive/5.1/migration-guide/#unique-key-proxies[Associations referencing unique keys fetch uninitialized proxies before writing the foreign key].
+* https://docs.hibernate.org/reactive/5.1/migration-guide/#query-cache[Cacheable queries now read cached results instead of always querying the database].
 
 === Hibernate Search
 
