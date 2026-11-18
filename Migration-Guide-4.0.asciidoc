@@ -470,15 +470,15 @@ The following changes are most likely to affect existing applications. Refer to 
 
 ##### API changes
 
-* [`Session.replicate()` and `ReplicationMode` were removed](https://docs.hibernate.org/orm/8.0/migration-guide/#session-replicate).
-* [`StatelessSession.insert()` no longer returns an identifier, and `fetch()` now returns the fetched value](https://docs.hibernate.org/orm/8.0/migration-guide/#stateless).
-* [Query APIs distinguish selections from mutations; named mutations use `@NamedStatement` or `@NamedNativeStatement`](https://docs.hibernate.org/orm/8.0/migration-guide/#query-api).
-* [The deprecated `org.hibernate.jpa.QueryHints` class was removed; use `HibernateHints`, `SpecHints`, or `AvailableHints` as appropriate](https://docs.hibernate.org/orm/8.0/migration-guide/#api-changes).
-* [`@GenericGenerator` declarations using `name` or `strategy` must be updated](https://docs.hibernate.org/orm/8.0/migration-guide/#generic-generator).
-* [The deprecated `org.hibernate.transform` package was removed](https://docs.hibernate.org/orm/8.0/migration-guide/#transform-removal).
-* [Query and transaction timeout APIs now use `jakarta.persistence.Timeout`](https://docs.hibernate.org/orm/8.0/migration-guide/#timeout).
-* [`Session.lock(Object, LockOptions)` was removed; use `Session.lock(Object, LockMode, LockOption...)`](https://docs.hibernate.org/orm/8.0/javadocs/org/hibernate/Session.html#lock(java.lang.Object,org.hibernate.LockMode,jakarta.persistence.LockOption...)).
-* [`Session.refresh(Object, LockOptions)` was removed; use `Session.refresh(Object, RefreshOption...)`](https://docs.hibernate.org/orm/8.0/javadocs/org/hibernate/Session.html#refresh(java.lang.Object,jakarta.persistence.RefreshOption...)).
+* https://docs.hibernate.org/orm/8.0/migration-guide/#session-replicate[`Session.replicate()` and `ReplicationMode` were removed].
+* https://docs.hibernate.org/orm/8.0/migration-guide/#stateless[`StatelessSession.insert()` no longer returns an identifier, and `fetch()` now returns the fetched value].
+* https://docs.hibernate.org/orm/8.0/migration-guide/#query-api[Query APIs distinguish selections from mutations; named mutations use `@NamedStatement` or `@NamedNativeStatement`].
+* https://docs.hibernate.org/orm/8.0/migration-guide/#api-changes[The deprecated `org.hibernate.jpa.QueryHints` class was removed; use `HibernateHints`, `SpecHints`, or `AvailableHints` as appropriate].
+* https://docs.hibernate.org/orm/8.0/migration-guide/#generic-generator[`@GenericGenerator` declarations using `name` or `strategy` must be updated].
+* https://docs.hibernate.org/orm/8.0/migration-guide/#transform-removal[The deprecated `org.hibernate.transform` package was removed].
+* https://docs.hibernate.org/orm/8.0/migration-guide/#timeout[Query and transaction timeout APIs now use `jakarta.persistence.Timeout`].
+* https://docs.hibernate.org/orm/8.0/javadocs/org/hibernate/Session.html#lock(java.lang.Object,org.hibernate.LockMode,jakarta.persistence.LockOption...)[`Session.lock(Object, LockOptions)` was removed; use `Session.lock(Object, LockMode, LockOption...)`].
+* https://docs.hibernate.org/orm/8.0/javadocs/org/hibernate/Session.html#refresh(java.lang.Object,jakarta.persistence.RefreshOption...)[`Session.refresh(Object, LockOptions)` was removed; use `Session.refresh(Object, RefreshOption...)`].
 
 Automatic `QueryHints` migration recipes are available in [quarkus-updates](https://github.com/quarkusio/quarkus-updates/) and [hibernate-migration-recipes](https://github.com/hibernate/hibernate-migration-recipes).
 
