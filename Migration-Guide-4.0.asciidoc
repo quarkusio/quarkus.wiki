@@ -507,7 +507,8 @@ If graph-based flushing causes problems, the legacy strategy remains temporarily
 
 ### Hibernate Reactive
 
-<a id="hibernate-reactive-default-db-version"></a>
+<a id="hibernate-reactive-default-db-version"/>
+
 #### Application may fail to start due to higher default version for dialects
 
 See <<hibernate-orm-default-db-version,Hibernate ORM database version guidance>> for details.
