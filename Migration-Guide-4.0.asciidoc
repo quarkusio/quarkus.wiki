@@ -484,7 +484,8 @@ take those out of the picture.
 
 #### Session metrics logging
 
-The `quarkus.hibernate-orm.log-session-metrics` property has been removed. Remove it from your configuration.
+The `quarkus.hibernate-orm.log-session-metrics` property is deprecated and has no effect. Remove it from your configuration.
+
 Hibernate ORM controls per-session metrics logging with the `org.hibernate.session.metrics` log category instead.
 To enable it, add the following to `application.properties`:
 
@@ -494,7 +495,8 @@ quarkus.log.category."org.hibernate.session.metrics".min-level=DEBUG
 ```
 
 Per-session metrics are not logged at the default log level. This log category is independent of `quarkus.hibernate-orm.statistics`, which controls statistics collection.
-The setting `quarkus.hibernate-orm.log-session-metrics` was already ignored in Quarkus 3.40 / Hibernate ORM 7.4.
+
+The deprecated property was already ignored in Quarkus 3.40 / Hibernate ORM 7.4.
 
 #### Upgrade to Hibernate ORM 8.0
 
