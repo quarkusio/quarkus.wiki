@@ -190,6 +190,36 @@ Note that the `quarkus-junit5` -> `quarkus-junit` relocation has been kept for n
 
 === Logging
 
+==== Named log handlers now use their custom `format` when JSON logging is enabled
+
+Previously, when the `quarkus-logging-json` extension was present, named log handlers (`quarkus.log.handler.console.<name>`, `quarkus.log.handler.file.<name>`, `quarkus.log.handler.syslog.<name>` and `quarkus.log.handler.socket.<name>`) that did not set `json.enabled` always used
+the global JSON formatter.
+Any `format` configured on these handlers was silently ignored.
+
+Starting with Quarkus 4.0, a named handler that configures a custom `format` uses that format instead of inheriting the JSON formatter.
+Named handlers that do not set a `format` keep inheriting the JSON configuration of their handler type, as before.
+
+If you configured a `format` on a named handler but relied on it producing JSON, your logs will now use the plain text pattern instead.
+For example, with the following configuration, the access log file now contains `%d{yyyy-MM-dd HH:mm:ss}`-formatted lines instead of JSON:
+
+[source,properties]
+----
+quarkus.log.handler.file.access-log.enabled=true
+quarkus.log.handler.file.access-log.path=target/appAccess.log
+quarkus.log.handler.file.access-log.format=%d{yyyy-MM-dd HH:mm:ss}
+----
+
+To keep the JSON output, either remove the `format` property from the named handler, or enable JSON explicitly on it:
+
+[source,properties]
+----
+quarkus.log.handler.file.access-log.json.enabled=true
+----
+
+See https://github.com/quarkusio/quarkus/pull/58162[#58162] and the https://quarkus.io/guides/logging#json-named-handlers[logging guide] for more details.
+
+==== ECS format
+
 When using structured access logs with the JSON Logging core extension, the logs are now properly formatted in ECS format when the log format is defined to ECS.
 
 See https://github.com/quarkusio/quarkus/pull/57139 for more details.
