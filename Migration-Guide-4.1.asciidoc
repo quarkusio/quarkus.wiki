@@ -68,7 +68,7 @@ To accept such JWT tokens signed with HMAC codes now, you must require that JWT 
 
 === Stricter SmallRye JWT HMAC key size enforcement
 
-If you use `quarkus-smallrye-jwt-build` to create HMAC-signed JWT tokens or `quarkus-smallrye-jwt` to verify such tokens, make sure the HMAC signing and/or verification keys match the algorithm key length that is now enforced by Nimbus JOSE JWT.
+If you use `quarkus-smallrye-jwt-build` to create HMAC-signed JWT tokens or `quarkus-smallrye-jwt` to verify such tokens, make sure that the size of HMAC signing and/or verification keys matches the algorithm key length that is now enforced by Nimbus JOSE JWT.
 
 Specifically, `HS256` algorithm now requires a minimum key size of `256/8` - 32 bytes, `HS384` - 48 bytes, `HS512` - 64 bytes. 
 
