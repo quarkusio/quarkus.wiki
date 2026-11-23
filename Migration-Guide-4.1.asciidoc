@@ -12,14 +12,9 @@ Items marked below with :gear: :white_check_mark: are automatically handled by h
 
 === OIDC
 
-==== OIDC tenant ids that overlap with an underscore
+==== New custom JWT claim validator interface
 
-Quarkus OIDC now rejects a tenant id that starts with the id of an enabled web application or hybrid tenant followed by an underscore to avoid OIDC tenant selection confusion for the authenticated OIDC sessions. 
-For example, overlapping `github_east` and `github` web application OIDC tenant ids are no longer supported - rename one of the tenants by replacing the underscore with a hyphen, etc.
-
-==== Custom JWT claim validators
-
-Applications that were registering `org.jose4j.jwt.consumer.Validator` implementations to do a custom JWT claim validation must migrate to  `io.smallrye.jwt.auth.ClaimsValidator`. 
+Applications that were registering `org.jose4j.jwt.consumer.Validator` implementations to do a custom JWT claim validation have to migrate to `io.smallrye.jwt.auth.ClaimsValidator`. 
 
 `io.smallrye.jwt.auth.ClaimsValidator` deliberately follows the Jose4j `Validator` design to make the migration easier: a validator returns null if the claims are valid or an error description otherwise, and it receives `io.smallrye.jwt.common.JwtClaims`, so only the imports and the claim accessors need to change. 
 
@@ -55,3 +50,19 @@ public class NonceValidator implements ClaimsValidator {
     }
 }
 ```
+
+==== OIDC tenant ids that overlap with an underscore are rejected
+
+Quarkus OIDC now rejects a tenant id that starts with the id of an enabled web application or hybrid tenant followed by an underscore to avoid OIDC tenant selection confusion for the authenticated OIDC sessions.
+For example, overlapping `github_east` and `github` web application OIDC tenant ids are no longer supported - rename one of the tenants by replacing the underscore with a hyphen, etc.
+
+==== Token introspection must be enabled to accept OIDC tokens signed with HMAC
+
+OAuth2 and OIDC providers rarely issue JWT tokens signed with Hash-based Message Authentication Codes (HMACs) codes (`HS256`, `HS384` or `HS512`). To verify such tokens Quarkus must have access to the provider's secret key which is impossible.
+
+Previously, such tokens, if they did get verified, were only accepted due to Quarkus OIDC falling back to the remote token introspection after the local JWT signature verification key match failed, possibly after a costly JWT refresh attempt; and that also depended on the given OAuth2 or OIDC provider having a token introspection endpoint enabled. 
+
+In another words, such JWT tokens are effectively opaque tokens for Quarkus, they can only be accepted after forwarding them to the remote token verification endpoint and getting the confirmation these tokens are still active.
+
+To accept such JWT tokens signed with HMAC codes now, you must require that JWT tokens are sent to the remote introspection endpoint:  `quarkus.oidc.token.require-jwt-introspection-only=true`. 
+
