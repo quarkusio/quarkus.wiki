@@ -19,7 +19,7 @@ For example, overlapping `github_east` and `github` web application OIDC tenant 
 
 ==== Custom JWT claim validators
 
-Applications that were registering `org.jose4j.jwt.consumer.Validator` implementations to do a custom JWT claim validation nust migrate to  `io.smallrye.jwt.auth.ClaimsValidator`. 
+Applications that were registering `org.jose4j.jwt.consumer.Validator` implementations to do a custom JWT claim validation must migrate to  `io.smallrye.jwt.auth.ClaimsValidator`. 
 
 `io.smallrye.jwt.auth.ClaimsValidator` deliberately follows the jose4j `Validator` design to make the migration easier: a validator returns null if the claims are valid or an error description otherwise, and it receives `io.smallrye.jwt.common.JwtClaims`, so only the imports and the claim accessors need to change. 
 
