@@ -27,6 +27,10 @@ For example, let's assume you have this Jose4j `Validator` implementation:
 
 ```java
 // jose4j
+import org.jose4j.jwt.MalformedClaimException;
+import org.jose4j.jwt.consumer.JwtContext;
+import org.jose4j.jwt.consumer.Validator;
+
 public class NonceValidator implements Validator {
     @Override
     public String validate(JwtContext jwtContext) throws MalformedClaimException {
@@ -39,9 +43,13 @@ public class NonceValidator implements Validator {
 To migrate to `io.smallrye.jwt.auth.ClaimsValidator`, you need to update it as follows:
 
 ```java
+import io.smallrye.jwt.auth.ClaimsValidator;
+import io.smallrye.jwt.auth.ClaimsValidator.VerificationContext;
+
 public class NonceValidator implements ClaimsValidator {
     @Override
     public String validate(VerificationContext context) {
+        // getStringClaim throws the unchecked io.smallrye.jwt.common.MalformedClaimException
         String nonce = context.claims().getStringClaim("nonce");
         return expectedNonce.equals(nonce) ? null : "Invalid nonce";
     }
