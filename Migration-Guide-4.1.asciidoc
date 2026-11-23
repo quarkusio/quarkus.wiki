@@ -14,4 +14,36 @@ Items marked below with :gear: :white_check_mark: are automatically handled by h
 
 ==== OIDC tenant ids that overlap with an underscore
 
-Quarkus OIDC now rejects a tenant id that starts with the id of an enabled web application or hybrid tenant followed by an underscore, for example `github_east` next to a `github` web application tenant. Rename one of the tenants, for example by replacing the underscore with a hyphen.
+Quarkus OIDC now rejects a tenant id that starts with the id of an enabled web application or hybrid tenant followed by an underscore to avoid OIDC tenant selection confusion for the authenticated OIDC sessions. 
+For example, overlapping `github_east` and `github` web application OIDC tenant ids are no longer supported - rename one of the tenants by replacing the underscore with a hyphen, etc.
+
+==== Custom JWT claim validators
+
+Applications that were registering `org.jose4j.jwt.consumer.Validator` implementations to do a custom JWT claim validation nust migrate to  `io.smallrye.jwt.auth.ClaimsValidator`. 
+
+`io.smallrye.jwt.auth.ClaimsValidator` deliberately follows the jose4j `Validator` design to make the migration easier: a validator returns null if the claims are valid or an error description otherwise, and it receives `io.smallrye.jwt.common.JwtClaims`, so only the imports and the claim accessors need to change. 
+
+For example, let's assume you have this Jose4j `Validator` implementation:
+
+```java
+// jose4j
+public class NonceValidator implements Validator {
+    @Override
+    public String validate(JwtContext jwtContext) throws MalformedClaimException {
+        String nonce = jwtContext.getJwtClaims().getStringClaimValue("nonce");
+        return expectedNonce.equals(nonce) ? null : "Invalid nonce";
+    }
+}
+```
+
+To migrate to `io.smallrye.jwt.auth.ClaimsValidator`, you need to update it as follows:
+
+```java
+public class NonceValidator implements ClaimsValidator {
+    @Override
+    public String validate(VerificationContext context) {
+        String nonce = context.claims().getStringClaim("nonce");
+        return expectedNonce.equals(nonce) ? null : "Invalid nonce";
+    }
+}
+```
