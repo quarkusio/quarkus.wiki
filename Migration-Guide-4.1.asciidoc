@@ -7,12 +7,9 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
 
+== OIDC
 
-== Security
-
-=== OIDC
-
-==== New custom JWT claim validator interface
+=== New custom JWT claim validator interface
 
 Applications that were registering `org.jose4j.jwt.consumer.Validator` implementations to do a custom JWT claim validation have to migrate to `io.smallrye.jwt.auth.ClaimsValidator`. 
 
@@ -51,12 +48,12 @@ public class NonceValidator implements ClaimsValidator {
 }
 ```
 
-==== OIDC tenant ids that overlap with an underscore are rejected
+=== OIDC tenant ids that overlap with an underscore are rejected
 
 Quarkus OIDC now rejects a tenant id that starts with the id of an enabled web application or hybrid tenant followed by an underscore to avoid OIDC tenant selection confusion for the authenticated OIDC sessions.
 For example, overlapping `github_east` and `github` web application OIDC tenant ids are no longer supported - rename one of the tenants by replacing the underscore with a hyphen, etc.
 
-==== Token introspection must be enabled to accept OIDC tokens signed with HMAC
+=== Token introspection must be enabled to accept OIDC tokens signed with HMAC
 
 OAuth2 and OIDC providers rarely issue JWT tokens signed with Hash-based Message Authentication Codes (HMACs) codes (`HS256`, `HS384` or `HS512`). To verify such tokens Quarkus must have access to the provider's secret key which is impossible.
 
@@ -66,7 +63,7 @@ In another words, such JWT tokens are effectively opaque tokens for Quarkus, the
 
 To accept such JWT tokens signed with HMAC codes now, you must require that JWT tokens are sent to the remote introspection endpoint:  `quarkus.oidc.token.require-jwt-introspection-only=true`. 
 
-=== Stricter SmallRye JWT HMAC key size enforcement
+== Stricter SmallRye JWT HMAC key size enforcement
 
 If you use `quarkus-smallrye-jwt-build` to create HMAC-signed JWT tokens or `quarkus-smallrye-jwt` to verify such tokens, make sure that the size of HMAC signing and/or verification keys matches the algorithm key length that is now enforced by Nimbus JOSE JWT.
 
