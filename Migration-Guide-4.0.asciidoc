@@ -988,6 +988,28 @@ Field names can be overridden with the Spring Boot `@org.springframework.boot.co
 
 One instance is created per class and prefix and shared between injection points, instead of a new instance per injection point. Bean Validation constraints on the class are still validated at startup.
 
+== Spring Test
+
+The `quarkus-test-spring` artifact, providing `@SpringBootTest` support, has been renamed to `quarkus-spring-test` to align with the naming of the other Spring compatibility artifacts.
+
+A relocation is in place so builds using `quarkus-test-spring` keep working for now, but you should update the artifactId in your build file:
+
+[source,xml]
+----
+<dependency>
+    <groupId>io.quarkus</groupId>
+    <artifactId>quarkus-spring-test</artifactId>
+    <scope>test</scope>
+</dependency>
+----
+
+or, with Gradle:
+
+[source,gradle]
+----
+testImplementation("io.quarkus:quarkus-spring-test")
+----
+
 == Misc
 
 === Scala
