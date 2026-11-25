@@ -1,5 +1,5 @@
  * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-4.1[main] - will be 4.1
- * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-4.0[4.0] - soon to be released
+ * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-4.0[4.0] - released on November 25th 2026
  * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.40[3.40] **LTS** - released on September 30th 2026
  * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.39[3.39] - released on August 26th 2026
  * https://github.com/quarkusio/quarkus/wiki/Migration-Guide-3.38[3.38] - released on July 29th 2026
