@@ -31,7 +31,7 @@ By default, the container images are now based on UBI 10.
 
 | `quarkus.debug.dump-build-metrics` | 3.31 | `quarkus.builder.metrics.enabled`
 | `quarkus.snapstart.enable` | 3.26 | `quarkus.snapstart.enabled`
-| `quarkus.native.enable-vm-inspection` | 3.0.0.Alpha3 | `quarkus.native.monitoring.`
+| `quarkus.native.enable-vm-inspection` | 3.0.0.Alpha3 | `quarkus.native.monitoring`
 | `quarkus.native.resources.excludes` | 3.29 | Use of `reachability-metadata.json` for Mandrel/GraalVM
 | `quarkus.log.console.enable` | 3.26 | `quarkus.log.console.enabled`
 | `quarkus.log.file.enable` | 3.26 | `quarkus.log.file.enabled`
@@ -40,13 +40,21 @@ By default, the container images are now based on UBI 10.
 | `quarkus.log.console.async` | 3.24 | `quarkus.log.console.async.enabled`
 | `quarkus.log.file.async` | 3.24 | `quarkus.log.file.async.enabled`
 | `quarkus.log.syslog.async` | 3.24 | `quarkus.log.syslog.async.enabled`
+| `quarkus.log.socket.async` | 3.24 | `quarkus.log.socket.async.enabled`
+| `quarkus.log.console.async.enable` | 3.26 | `quarkus.log.console.async.enabled`
+| `quarkus.log.file.async.enable` | 3.26 | `quarkus.log.file.async.enabled`
+| `quarkus.log.syslog.async.enable` | 3.26 | `quarkus.log.syslog.async.enabled`
+| `quarkus.log.socket.async.enable` | 3.26 | `quarkus.log.socket.async.enabled`
+| `quarkus.log.handler.<type>.*.enable` | 3.26 | `quarkus.log.handler.<type>.*.enabled`
+| `quarkus.log.handler.<type>.*.async` | 3.24 | `quarkus.log.handler.<type>.*.async.enabled`
+| `quarkus.log.handler.<type>.*.async.enable` | 3.26 | `quarkus.log.handler.<type>.*.async.enabled`
 | `quarkus.log.console.json` | 3.19 | `quarkus.log.console.json.enabled`
-| `quarkus.package.create-appcds` | 3.32 | `quarkus.package.jar.aot.enabled`
-| `quarkus.package.appcds-builder-image` | 3.32 | `quarkus.package.jar.aot.builder-image`
-| `quarkus.package.appcds-use-container` | 3.32 | `quarkus.package.jar.aot.use-container`
+| `quarkus.package.create-appcds` | 3.9 | `quarkus.package.jar.aot.enabled`
+| `quarkus.package.appcds-builder-image` | 3.9 | None
+| `quarkus.package.appcds-use-container` | 3.9 | None
 | `quarkus.package.jar.appcds.enabled` | 3.32 | `quarkus.package.jar.aot.enabled`
-| `quarkus.package.jar.appcds.builder-image` | 3.32 | `quarkus.package.jar.aot.builder-image`
-| `quarkus.package.jar.appcds.use-container` | 3.32 | `quarkus.package.jar.aot.use-container`
+| `quarkus.package.jar.appcds.builder-image` | 3.32 | None
+| `quarkus.package.jar.appcds.use-container` | 3.32 | None
 | `quarkus.package.jar.appcds.use-aot` | 3.32 | `quarkus.package.jar.aot.enabled`
 | `quarkus.hibernate-orm.database.generation` | 3.22 | `quarkus.hibernate-orm.schema-management.strategy`
 | `quarkus.hibernate-orm.database.generation.create-schemas` | 3.22 | `quarkus.hibernate-orm.schema-management.create-schemas`
@@ -102,28 +110,44 @@ By default, the container images are now based on UBI 10.
 | `quarkus.micrometer.binder.vertx.ignore-patterns` | 1.12.0.CR1 | `quarkus.micrometer.binder.http-server.ignore-patterns`
 | `quarkus.mongodb.tls-insecure` | 3.21 | https://quarkus.io/guides/tls-registry-reference/[TLS Registry]
 | `quarkus.mongodb.native.dns.use-vertx-dns-resolver` | 2.12.0.CR1 | The resolver is always used
-| `quarkus.transaction-manager.unsafe-multiple-last-resources` | 3.11.0.CR1 | None. Not recoomended for use.
+| `quarkus.transaction-manager.unsafe-multiple-last-resources` | 3.11.0.CR1 | None. Not recommended for use.
 | `quarkus.cache.redis.ttl` | 3.3.0 | `quarkus.cache.redis.expire-after-write`
-| `quarkus.redis.*.proxy.host` | 3.30.0.CR1 | `quarkus.redis.*.proxy-configuration-name`
-| `quarkus.redis.*.proxy.port` | 3.30.0.CR1 | `quarkus.redis.*.proxy-configuration-name`
-| `quarkus.redis.*.proxy.username` | 3.30.0.CR1 | `quarkus.redis.*.proxy-configuration-name`
-| `quarkus.redis.*.proxy.password` | 3.30.0.CR1 | `quarkus.redis.*.proxy-configuration-name`
-| `quarkus.redis.*.net.non-proxy-hosts` | 3.30.0.CR1 | `quarkus.redis.*.proxy-configuration-name`
+| `quarkus.redis.tcp.proxy-options.host` | 3.30.0.CR1 | `quarkus.redis.tcp.proxy-configuration-name`
+| `quarkus.redis.tcp.proxy-options.port` | 3.30.0.CR1 | `quarkus.redis.tcp.proxy-configuration-name`
+| `quarkus.redis.tcp.proxy-options.username` | 3.30.0.CR1 | `quarkus.redis.tcp.proxy-configuration-name`
+| `quarkus.redis.tcp.proxy-options.password` | 3.30.0.CR1 | `quarkus.redis.tcp.proxy-configuration-name`
+| `quarkus.redis.tcp.proxy-options.type` | 3.30.0.CR1 | `quarkus.redis.tcp.proxy-configuration-name`
+| `quarkus.redis.tcp.non-proxy-hosts` | 3.30.0.CR1 | `quarkus.redis.tcp.proxy-configuration-name`
+| `quarkus.redis.hash-slot-cache-ttl` | 3.30 | `quarkus.redis.topology-cache-ttl`
 | `quarkus.smallrye-graphql-client.*.proxy-host` | 3.31.0 | `quarkus.smallrye-graphql-client.*.proxy-configuration-name`
 | `quarkus.smallrye-graphql-client.*.proxy-port` | 3.31.0 | `quarkus.smallrye-graphql-client.*.proxy-configuration-name`
 | `quarkus.smallrye-graphql-client.*.proxy-username` | 3.31.0 | `quarkus.smallrye-graphql-client.*.proxy-configuration-name`
 | `quarkus.smallrye-graphql-client.*.proxy-password` | 3.31.0 | `quarkus.smallrye-graphql-client.*.proxy-configuration-name`
-| `quarkus.smallrye-health.enable` | 3.26 | `quarkus.smallrye-health.enabled`
+| `quarkus.smallrye-health.ui.enable` | 3.26 | `quarkus.smallrye-health.ui.enabled`
 | `quarkus.smallrye-health.context-propagation` | 3.30 | Context is always propagated
 | `quarkus.swagger-ui.enable` | 3.26 | `quarkus.swagger-ui.enabled`
-| `quarkus.kubernetes.init-task.image` | 3.5 | `quarkus.kubernetes.init-task-defaults.wait-for-container.image`
+| `quarkus.smallrye-openapi.enable` | 3.26 | `quarkus.smallrye-openapi.enabled`
+| `quarkus.kubernetes.init-task-defaults.image` | 3.5 | `quarkus.kubernetes.init-task-defaults.wait-for-container.image`
+| `quarkus.kubernetes.init-tasks.*.image` | 3.5 | `quarkus.kubernetes.init-tasks.*.wait-for-container.image`
 | `quarkus.http.ssl.certificate.key-store-key-alias` | 3.9.0.CR1 | `quarkus.http.ssl.certificate.key-store-alias`
 | `quarkus.http.ssl.certificate.key-store-key-password` | 3.9.0.CR1 | `quarkus.http.ssl.certificate.key-store-alias-password`
 | `quarkus.http.ssl.certificate.key-store-key-password-key` | 3.9.0.CR1 | `quarkus.http.ssl.certificate.key-store-alias-password-key`
+| `quarkus.management.ssl.certificate.key-store-key-alias` | 3.9.0.CR1 | `quarkus.management.ssl.certificate.key-store-alias`
+| `quarkus.management.ssl.certificate.key-store-key-password` | 3.9.0.CR1 | `quarkus.management.ssl.certificate.key-store-alias-password`
+| `quarkus.management.ssl.certificate.key-store-key-password-key` | 3.9.0.CR1 | `quarkus.management.ssl.certificate.key-store-alias-password-key`
 | `quarkus.vertx.worker-pool-size` | 3.4.0.CR1 | `quarkus.vertx.event-loops-pool-size` or Vert.x defaults
 |===
 +
-If you are still using any of these deprecated configurations, update to their replacements. Remember to check any `ConfigSource` in use (`application.properties`, System, Environment, `pom.xml`, or others in use). These removed properties wil be flagged by Quarkus as being unused.
+In the `quarkus.log.handler` rows, `<type>` is `console`, `file`, `syslog` or `socket`. The `init-task-defaults` and `init-tasks` rows also apply to the `quarkus.openshift` and `quarkus.knative` prefixes.
++
+If you are still using any of these deprecated configurations, update to their replacements. Remember to check any `ConfigSource` in use (`application.properties`, System, Environment, `pom.xml`, or others in use). These removed properties will be flagged by Quarkus as being unused.
+
+* The compatibility layer that still accepted the `quarkus.package.*` properties renamed in Quarkus 3.9 has been removed:
+** `quarkus.package.type` is no longer recognized. For a JAR type, set `quarkus.package.jar.type` to the same value. For `native`, set `quarkus.native.enabled=true`; for `native-sources`, also set `quarkus.native.sources-only=true`.
+** `quarkus.package.compress-jar`, `filter-optional-dependencies`, `add-runner-suffix`, `user-configured-ignored-entries`, `user-providers-directory`, `included-optional-dependencies`, `include-dependency-list`, `decompiler.enabled`, `decompiler.jar-directory`, `manifest.attributes.*`, `manifest.sections.*` and `manifest.add-implementation-entries` moved under `quarkus.package.jar`, for example `quarkus.package.jar.compress` and `quarkus.package.jar.manifest.attributes.*`.
+** `quarkus.package.decompiler.version` has no replacement.
++
+`quarkus update` has migrated these properties since Quarkus 3.10.
 
 === Dropped relocations
 
@@ -313,6 +337,8 @@ Server TLS is now configured through `quarkus.http.ssl.*` instead of `quarkus.gr
 | `quarkus.grpc.server.ssl.certificate` | `quarkus.http.ssl.certificate.files`
 | `quarkus.grpc.server.ssl.key` | `quarkus.http.ssl.certificate.key-files`
 |===
+
+The other properties of the separate gRPC server were removed as well: `quarkus.grpc.server.host`, `test-port`, `plain-text`, `alpn`, `instances`, `handshake-timeout`, `max-inbound-metadata-size`, the remaining `ssl.*` properties, and the `transport-security.*`, `in-process.*`, `netty.*` and `xds.*` groups.
 
 == Serialization
 
