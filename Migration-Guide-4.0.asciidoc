@@ -448,7 +448,7 @@ Some packages and generated classes have been renamed to better align with the `
 Quarkus now defaults to assuming more recent versions of databases at build time, which could lead to startup errors such as the one bellow when using Hibernate ORM to connect to an older version of a database:
 
 ```
-io.quarkus.runtime.configuration.ConfigurationException: Persistence unit '<default>' was configured to run with a database version of at least '16', but the actual version is '15.0.1'. Consider upgrading your database. The minimum version supported by the PostgreSQLDialect dialect is 13.0.0. Alternatively, rebuild your application with 'quarkus.datasource.db-version=15.0.1' (but this may disable some features and/or impact performance negatively). As a last resort, if you are certain your application will work correctly even though the database version is incorrect, disable the check with 'quarkus.hibernate-orm.database.version-check.enabled=false'.
+io.quarkus.runtime.configuration.ConfigurationException: Persistence unit '<default>' was configured to run with a database version of at least '16', but the actual version is '15.0.1'. Consider upgrading your database. The minimum version supported by the PostgreSQLDialect dialect is 15.0.0. Alternatively, rebuild your application with 'quarkus.datasource.db-version=15.0.1' (but this may disable some features and/or impact performance negatively). As a last resort, if you are certain your application will work correctly even though the database version is incorrect, disable the check with 'quarkus.hibernate-orm.database.version-check.enabled=false'
 	at io.quarkus.hibernate.orm.runtime.service.QuarkusRuntimeInitDialectFactory.checkActualDbVersion(QuarkusRuntimeInitDialectFactory.java:112)
 	at io.quarkus.hibernate.orm.runtime.observers.QuarkusSessionFactoryObserverForDbVersionCheck.sessionFactoryCreated(QuarkusSessionFactoryObserverForDbVersionCheck.java:15)
 	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:33)
@@ -466,6 +466,8 @@ The new default (minimum) database versions are (see also the documentation link
 * MySQL 8.4
 * Oracle Database 23
 * PostgreSQL 16
+
+If you override the database version, check the https://docs.hibernate.org/orm/8.0/dialect/dialect.html[Hibernate ORM dialect minimums]. CR2 raises the minimum from 14 to 15 for PostgreSQL, Postgres Plus and Spanner PostgreSQL, and from 2.6.1 to 2.7.4 for HSQLDB.
 
 [NOTE]
 .**Why?**
@@ -548,6 +550,8 @@ The following changes are most likely to affect existing applications. Refer to 
 
 ##### Behavioral changes
 
+* https://docs.hibernate.org/orm/8.0/migration-guide/#xml-validation[Correct schema violations in `orm.xml` or `hbm.xml` that Hibernate 8.0 CR1 accepted. Quarkus now reports them at build time].
+* https://docs.hibernate.org/orm/8.0/migration-guide/#column-on-composite-attribute[If bootstrap rejects `@Column` on a non-aggregate embedded attribute, use `@AttributeOverride` on the embedding property to name the affected columns].
 * https://docs.hibernate.org/orm/8.0/migration-guide/#query-type-mismatch[Query result types are checked more strictly].
 * https://docs.hibernate.org/orm/8.0/migration-guide/#session-get[`EntityHandler.get()` throws `EntityNotFoundException` for missing entities instead of returning `null` as the former `Session.get()` did].
 * https://docs.hibernate.org/orm/8.0/migration-guide/#filtered-to-one-associations[To-one associations are nulled out when `@SQLRestriction` or filters with `applyToLoadByKey = true` hide the target].
@@ -568,6 +572,9 @@ If graph-based flushing causes problems, the legacy strategy remains temporarily
 
 * https://docs.hibernate.org/orm/8.0/migration-guide/#set-null-uniqueness[Unique constraints for sets with nullable elements may change].
 * https://docs.hibernate.org/orm/8.0/migration-guide/#validation-column-length[Column length uses the smallest explicit maximum among applicable validation constraints].
+* https://docs.hibernate.org/orm/8.0/migration-guide/#audited-inverse-collection-index[With Hibernate core auditing, a `mappedBy` one-to-many whose index Hibernate writes needs its order or map-key columns in the element audit table. Add those columns and backfill the latest audit rows before resuming writes].
+* https://docs.hibernate.org/orm/8.0/migration-guide/#sqlserver-time-precision[On SQL Server, an explicit fractional-second precision now generates `time(n)`. Check existing values before narrowing a column previously generated as `time`].
+ 
 
 ### Hibernate Reactive
 
@@ -591,6 +598,7 @@ The following reactive-specific changes are most likely to affect existing appli
 ##### Behavioral changes
 
 * https://docs.hibernate.org/reactive/5.1/migration-guide/#find-get-query-producer[Reactive `get()` throws `EntityNotFoundException` for missing entities; use `find()` to obtain `null`].
+* https://docs.hibernate.org/reactive/5.1/migration-guide/#jdbc-time-zone-times[If `quarkus.hibernate-orm.jdbc.timezone` differs from the JVM default, convert SQL `TIME` values written by earlier Reactive versions from the old JVM zone to the configured zone. Reactive CR3 uses that setting when reading and writing times].
 * https://docs.hibernate.org/reactive/5.1/migration-guide/#current-transaction[`Mutiny.Session.currentTransaction()` and `Stage.Session.currentTransaction()` detect externally started transactions].
 * https://docs.hibernate.org/reactive/5.1/migration-guide/#rollback-only[Failed operations mark transactions for rollback even if the failure is recovered, subject to Jakarta Persistence exception exemptions].
 * https://docs.hibernate.org/reactive/5.1/migration-guide/#extended-lock-scope[`PessimisticLockScope.EXTENDED` also locks owned collection and join-table rows].
