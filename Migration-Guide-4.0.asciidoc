@@ -149,6 +149,25 @@ If you are still using any of these deprecated configurations, update to their r
 +
 `quarkus update` has migrated these properties since Quarkus 3.10.
 
+==== Escaped commas in configuration values that use property expressions
+
+Quarkus 4 upgrades to SmallRye Config 4. When a configuration value contains a `${...}` expression, expression expansion now interprets backslashes throughout the value, not just next to the expression. Values without property expressions are unaffected by this change.
+
+If the value is also parsed as a comma-separated list, escape each literal comma for both steps: expression expansion and list splitting. In `application.properties`, this means using four backslashes instead of two before a literal comma.
+
+[source,properties]
+----
+# Quarkus 3
+quarkus.native.additional-build-args=-H:BuildOutputJSONFile=${build.output},--initialize-at-run-time=com.example.First\\,com.example.Second
+
+# Quarkus 4
+quarkus.native.additional-build-args=-H:BuildOutputJSONFile=${build.output},--initialize-at-run-time=com.example.First\\\\,com.example.Second
+----
+
+Without this change, `com.example.Second` is passed to `native-image` as a separate argument and may be rejected as an unrecognized option. Specifically for `--initialize-at-run-time`, another option is to repeat the flag once per class. That works on both Quarkus 3 and 4 without escaped commas.
+
+See https://quarkus.io/guides/config-reference#escaping[Configuration Reference: Escaping] and https://github.com/smallrye/smallrye-config/pull/1568[SmallRye Config #1568].
+
 === Dropped relocations
 
 The following relocations have been dropped.
