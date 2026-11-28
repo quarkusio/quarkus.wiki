@@ -18,19 +18,15 @@ Releases get announced here: https://groups.google.com/g/quarkus-dev.
 - Core Final on March 24th 2027
 - Full Platform release (and official announcement) on March 31st 2027
 
-## 4.2 (Proposal)
-
-**Feature freeze for 4.3 LTS**
-
-- Core CR1 on February 10th 2027 - Feature freeze for 4.3 LTS
-- Core Final on February 17th 2027
-- Full Platform release (and official announcement) on February 24th 2027
-
 ## 4.1 (Proposal)
+
+**Feature freeze for 4.2 LTS**
 
 - Core CR1 on January 13th 2027
 - Core Final on January 20th 2027
 - Full Platform release (and official announcement) on January 27th 2027
+- First maintenance release on February 10th
+- Second maintenance release on March 10th
 
 ## As usual, no feature release at the end of December
 
@@ -39,6 +35,8 @@ Releases get announced here: https://groups.google.com/g/quarkus-dev.
 - Core CR1 on November 11th 2026
 - Core Final on November 18th 2026
 - Full Platform release (and official announcement) on November 25th 2026
+- First maintenance release on December 9th 2026
+- Second maintenance release on January 6th 2027
 
 ## 4.0 Beta3
 
