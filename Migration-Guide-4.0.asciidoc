@@ -19,6 +19,11 @@ Java 17 is not supported anymore.
 
 By default, the container images are now based on UBI 10.
 
+=== Gradle 9.6 as the minimum version
+
+The Quarkus Gradle plugins now require Gradle 9.6 or later.
+Gradle 8 is not supported anymore: the application, extension, and extension deployment plugins fail the build with an explicit error when used with an older version.
+
 === Config :gear: :white_check_mark:
 
 * The `quarkus.vertx.use-async-dns` configuration property has become a build-time configuration property. That means that, moving forward, a rebuild is required for any changes to take effect.
@@ -280,6 +285,57 @@ The `@jakarta.enterprise.inject.Reserve` annotation is a 100% replacement of ArC
 
 The `@Eager` annotation is a simplified replacement of ArC's `@Startup`. Note that `@Startup` is not deprecated, because it supports many more cases than `@Eager`.
 
+=== Vert.x
+
+==== Upgrade to Vert.x 5
+
+Quarkus 4 moves from Vert.x 4 to Vert.x 5 and from Netty 4.1 to Netty 4.2.
+
+Quarkus hides most of these changes, but you are affected if you use the Vert.x APIs or clients directly, either as plain Vert.x code or through the SmallRye Mutiny Vert.x bindings:
+
+* Callback-based methods have been removed: `Future` is the only asynchronous abstraction.
+* The reactive SQL client APIs have been reworked.
+
+Refer to the https://vertx.io/docs/guides/vertx-5-migration-guide/[Vert.x 5 migration guide] for more information.
+
+==== Native transport configuration
+
+The `quarkus.vertx.prefer-native-transport` configuration property has been removed.
+Use the build-time property `quarkus.vertx.native-transport` instead, which accepts `disabled` (the default), `if-available`, and `required`:
+
+[source,properties]
+----
+# Quarkus 3
+quarkus.vertx.prefer-native-transport=true
+
+# Quarkus 4
+quarkus.vertx.native-transport=if-available
+----
+
+The transport can be selected with `quarkus.vertx.native-transport-type` (`auto`, `epoll`, `kqueue`, or `io-uring`).
+
+`io_uring` is not incubating anymore: replace the `io.netty.incubator:netty-incubator-transport-native-io_uring` dependency with `io.netty:netty-transport-native-io_uring`.
+
+See the https://quarkus.io/guides/native-transport-reference[Native Transport reference guide] for more details.
+
+==== Clustered event bus support removed
+
+Quarkus does not support clustered Vert.x instances, and the remaining code that allowed configuring non-local event bus consumers has been removed.
+The `local` member of `@ConsumeEvent` does not exist anymore: remove it from your annotations.
+Consumers are always local.
+
+==== DNS resolver cache settings are durations
+
+The following configuration properties are now durations instead of plain numbers:
+
+* `quarkus.vertx.resolver.cache-max-time-to-live`
+* `quarkus.vertx.resolver.cache-min-time-to-live`
+* `quarkus.vertx.resolver.cache-negative-time-to-live`
+* `quarkus.vertx.resolver.host-refresh-period`
+
+A value without a unit is interpreted as seconds.
+This does not change the meaning of the three cache properties, but `host-refresh-period` was previously expressed in milliseconds: add an explicit unit, for instance `500ms`.
+
 === Native Image Sources Compilation (native-image.args)
 
 To properly preserve spaces and special control characters in native image arguments, Quarkus now quotes and escapes the arguments written to the `native-image.args` file (which is generated when using `quarkus.native.sources-only` is set to `true`).
@@ -324,6 +380,31 @@ Only the ampersand (`&`) separates query parameters. For example, the query stri
 To restore the previous behavior, set `quarkus.http.use-semicolon-as-query-param-delimiter=true`.
 For the management interface, set `quarkus.management.use-semicolon-as-query-param-delimiter=true`.
 
+=== Brotli compression requires an explicit dependency
+
+Brotli4j (the Brotli Java API and its JNI native libraries) is no longer a dependency of `quarkus-vertx-http`.
+Brotli (`br`) is now opt-in: add the dependency to use it.
+Its version is managed by the Quarkus BOM:
+
+[source,xml]
+----
+<dependency>
+    <groupId>com.aayushatharva.brotli4j</groupId>
+    <artifactId>brotli4j</artifactId>
+</dependency>
+----
+
+With Maven, this dependency also pulls in the native library for the build machine.
+Gradle does not do that, so with Gradle you also need to add the matching `com.aayushatharva.brotli4j:native-<os>-<arch>` artifact (for example `native-linux-x86_64`).
+Container-based native builds started from macOS or Windows need the Linux artifact for the same reason.
+
+Without this dependency:
+
+- If `quarkus.http.compressors` contains `br`, the build fails with an error that tells you what to add.
+- If `quarkus.http.enable-decompression` is `true`, the server no longer decodes request bodies sent with `Content-Encoding: br`.
+
+Applications that do not use Brotli have nothing to do.
+
 === Jakarta REST
 
 - Upgraded to Jakarta REST 4 APIs
@@ -331,6 +412,7 @@ For the management interface, set `quarkus.management.use-semicolon-as-query-par
 - Upgraded to RESTEasy 7
 - `SseEventSink.close()` now throws `IOException`
 - It is no longer allowed to return Quarkus REST Client `Response` or `RestResponse` responses as return values from Quarkus REST endpoints (server). This is a security precaution because most client HTTP responses need some filtering before exposing them as server responses.
+- `@Consumes` and `@Produces` are now also validated for sub-resources. Requests reaching a sub-resource method through a sub-resource locator with a `Content-Type` header that does not match `@Consumes`, or an `Accept` header that does not match `@Produces`, were previously accepted. They are now rejected with `415 Unsupported Media Type` or `406 Not Acceptable`.
 
 === gRPC
 
@@ -993,6 +1075,38 @@ Additionally, each enabled realm must have a unique name, otherwise, the build f
 
 The Keycloak Admin Client extensions and `quarkus-test-keycloak-server` now use `keycloak-admin-client-jackson3`, the Jackson 3 variant of the Keycloak Admin Client. The Quarkus BOM manages this artifact instead of `keycloak-admin-client`. The Jackson 3 variant does not contain the `org.keycloak.util.JsonSerialization` class. Use `org.keycloak.json.KeycloakJsonMapperFactory.mapper()` instead.
 
+== Kubernetes
+
+=== Kubernetes Client 8.0
+
+The Kubernetes Client was upgraded to version 8.0 and Dekorate to version 5.0, both based on Jackson 3.
+
+As Jackson 3 mappers are immutable, `KubernetesClientObjectMapperCustomizer` has been removed and replaced by `KubernetesClientJsonMapperBuilderCustomizer`, which customizes a `JsonMapper.Builder` instead of an already-built `ObjectMapper`:
+
+[source,java]
+----
+// Before
+public class Customizer implements KubernetesClientObjectMapperCustomizer {
+    @Override
+    public void customize(ObjectMapper objectMapper) {
+        objectMapper.setLocale(Locale.ROOT);
+    }
+}
+
+// After
+public class Customizer implements KubernetesClientJsonMapperBuilderCustomizer {
+    @Override
+    public void customize(JsonMapper.Builder builder) {
+        builder.defaultLocale(Locale.ROOT);
+    }
+}
+----
+
+The Kubernetes model classes now carry Jackson 3 annotations: deserializing them with a Jackson 2 mapper fails with an `InvalidDefinitionException`.
+
+SnakeYAML is no longer a transitive dependency of the Kubernetes Client.
+If your code relies on it, declare the dependency explicitly.
+
 == Spring Boot Properties
 
 The `quarkus-spring-boot-properties` extension now binds `@ConfigurationProperties` classes with SmallRye Config mappings, the same mechanism used by `@ConfigMapping`. Everything supported by `@ConfigMapping` is now supported by `@ConfigurationProperties`, including nested classes, `Optional`, `List`, and `Map` fields with the regular configuration syntax, with some breaking changes to align Quarkus and Spring behaviors.
@@ -1219,6 +1333,18 @@ Use `MemorySize.of(String)` directly instead.
 `TestWatchedFiles.setWatchedFilePaths(Map<String, Boolean>)` and `TestWatchedFiles.setWatchedFilesListener(Consumer<Map<String, Boolean>>)` have been removed from `io.quarkus.dev.testing.TestWatchedFiles`.
 Use `setWatchedFilePaths(Map, List)` and `setWatchedFilesListener(BiConsumer)` instead.
 
+===== Deprecated code removed from deployment build items
+
+The following long-deprecated APIs of the `io.quarkus.deployment.builditem` package have been removed:
+
+* `DockerStatusBuildItem.isDockerAvailable()`: use `isContainerRuntimeAvailable()`.
+* `GeneratedClassBuildItem.getName()`: use `binaryName()` or `internalName()`.
+* `JPMSExportBuildItem`: the constructor taking `io.quarkus.deployment.pkg.steps.GraalVM.Version`. Use the one taking `io.quarkus.runtime.graal.GraalVM.Version`.
+* `UnsupportedOSBuildItem`: the `ARCH` field, the `Os` and `Arch` enums, and the constructors based on them. Use the constructors taking `io.smallrye.common.os.OS` and `io.smallrye.common.cpu.CPU`.
+* `BytecodeTransformerBuildItem.isEager()` and `Builder.setEager(...)`: they had no effect.
+* `TransformedClassesBuildItem`: the `eager` field and its accessors.
+* `SetClassPathSystemPropBuildItem`: it was not consumed anymore.
+
 ==== New `AvroTrustedClassBuildItem` for classes deserialized through Avro
 
 Since Avro 1.12.2, Avro rejects untrusted classes during deserialization.
@@ -1234,6 +1360,11 @@ AvroTrustedClassBuildItem trustMyClasses() {
 ----
 
 The build item has no effect if the `quarkus-avro` extension is not present, so your extension does not need to depend on `quarkus-avro`.
+
+==== `OpenTelemetrySdkBuildItem` moved to the core deployment module
+
+`io.quarkus.arc.deployment.OpenTelemetrySdkBuildItem` is deprecated for removal.
+Use `io.quarkus.deployment.builditem.OpenTelemetrySdkBuildItem` instead.
 
 
 === Independent Projects
@@ -1330,3 +1461,35 @@ Use `repositorySystemSession()`, which is still available, to access the underly
 The `repositorySystem()` and `remoteRepositoryManager()` methods have been removed from `io.quarkus.maven.QuarkusBootstrapProvider`.
 There is no direct replacement; these were internal helpers exposing Aether internals that are no longer needed now that dependency resolution goes through the workspace-aware artifact resolver.
 
+=== Dev UI
+
+The Dev UI extension has been split into three extensions: `quarkus-devjsonrpc` (a transport-agnostic JSON-RPC engine), `quarkus-devmcp` (the Dev MCP server), and `quarkus-devui` (the browser UI).
+
+Extensions that only use page build items (`CardPageBuildItem`, `MenuPageBuildItem`...) are not affected: these stay in `io.quarkus.devui.spi.page`.
+
+Extensions using `JsonRPCProvidersBuildItem` need to update one import:
+
+[source,java]
+----
+// Before
+import io.quarkus.devui.spi.JsonRPCProvidersBuildItem;
+
+// After
+import io.quarkus.devjsonrpc.spi.JsonRPCProvidersBuildItem;
+----
+
+Extensions using the Dev MCP annotations need a similar update:
+
+[source,java]
+----
+// Before
+import io.quarkus.devui.spi.buildtime.DevMcpBuildTimeTool;
+import io.quarkus.devui.spi.buildtime.DevMcpParam;
+
+// After
+import io.quarkus.devmcp.spi.DevMcpBuildTimeTool;
+import io.quarkus.devmcp.spi.DevMcpParam;
+----
+
+The `AbstractDevUIBuildItem` base class has been renamed to `AbstractDevBuildItem` and moved to `io.quarkus.devjsonrpc.spi`.
+Extensions extending it directly need to be updated.
