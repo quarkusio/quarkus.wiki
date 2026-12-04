@@ -69,3 +69,6 @@ If you use `quarkus-smallrye-jwt-build` to create HMAC-signed JWT tokens or `qua
 
 Specifically, `HS256` algorithm now requires a minimum key size of `256/8` - 32 bytes, `HS384` - 48 bytes, `HS512` - 64 bytes. 
 
+== OpenTelemetry
+
+The OTLP exporter does not need the `quarkus-grpc` extension and it was removed from its dependencies. Add that extension separately if your application also provides or consumes gRPC services.
