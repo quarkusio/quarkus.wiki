@@ -72,3 +72,19 @@ Specifically, `HS256` algorithm now requires a minimum key size of `256/8` - 32 
 == OpenTelemetry
 
 The OTLP exporter does not need the `quarkus-grpc` extension and it was removed from its dependencies. Add that extension separately if your application also provides or consumes gRPC services.
+
+== Messaging
+
+=== Health: channel filters also apply to failures of `@Incoming` methods
+
+A failure of an `@Incoming` method is reported in the messaging health checks as `application-<bean class>#<method>`.
+Until now, `quarkus.messaging.health."<channel>".enabled=false` (and the `liveness`/`readiness`/`startup` variants) had no effect on it.
+
+When that key is not configured, the entry now follows the configuration of the channels the method consumes,
+and it is no longer reported if the check is disabled for all of them.
+To keep reporting it while the channel is disabled, enable it explicitly:
+
+[source,properties]
+----
+quarkus.messaging.health."application-org.acme.MyConsumer#consume".enabled=true
+----
