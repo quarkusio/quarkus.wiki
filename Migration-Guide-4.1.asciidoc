@@ -127,7 +127,7 @@ To enable those metrics again, please set this *build-time* configuration:
 quarkus.otel.instrument.jvm-jfr-metrics=true
 ```
 
-We also remember that Quarkus recommends https://quarkus.io/guides/telemetry-micrometer/[Micrometer] for automated metrics.
+Remember that Quarkus recommends https://quarkus.io/guides/telemetry-micrometer/[Micrometer] for automated metrics.
 
 === OTLP exporter 
 
