@@ -103,6 +103,34 @@ Specifically, `HS256` algorithm now requires a minimum key size of `256/8` - 32 
 
 == OpenTelemetry
 
+=== OpenTelemetry JFR based JVM metrics
+
+OpenTelemetry (OTel) JFR based JVM metrics are now opt-in. 
+
+They were enabled by default since 4.0 because the OTel Metrics part of the extension is now stable and on by default, however we observed a reasonable performance penalty on startup and decided to make JFR based JVM metrics opt-in.
+
+The affected metrics are:
+
+* `jvm.cpu.limit`
+* `jvm.cpu.longlock`
+* `jvm.cpu.context_switch`
+* `jvm.network.io`
+* `jvm.network.time`
+* `jvm.system.cpu.utilization`
+* `jvm.memory.allocation`
+
+None is part of the Microprofile Telemetry specification and more details can be found https://quarkus.io/version/main/guides/opentelemetry-metrics/#produced-metrics\[here].
+
+To enable those metrics again, please set this configuration:
+
+```application.properties
+quarkus.otel.instrument.jvm-jfr-metrics=true
+```
+
+We also remember that Quarkus recommends https://quarkus.io/guides/telemetry-micrometer/[Micrometer] for automated metrics.
+
+=== OTLP exporter 
+
 The OTLP exporter does not need the `quarkus-grpc` extension and it was removed from its dependencies. Add that extension separately if your application also provides or consumes gRPC services.
 
 == Messaging
