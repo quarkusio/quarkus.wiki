@@ -121,7 +121,7 @@ The affected metrics are:
 
 None is part of the Microprofile Telemetry specification and more details can be found https://quarkus.io/version/main/guides/opentelemetry-metrics/#produced-metrics\[here].
 
-To enable those metrics again, please set this configuration:
+To enable those metrics again, please set this *build-time* configuration:
 
 ```application.properties
 quarkus.otel.instrument.jvm-jfr-metrics=true
