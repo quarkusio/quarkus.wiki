@@ -39,6 +39,27 @@ The following Maven plugin goals and parameters have been removed:
 | `skipOriginalJarRename` parameter of the `build` goal | 1.11 | None. Remove it from your configuration.
 |===
 
+== ArC
+
+=== Removed deprecated `ArcInvocationContext.findIterceptorBinding(s)`
+
+The `findIterceptorBinding(...)` and `findIterceptorBindings(...)` methods of `ArcInvocationContext`, deprecated since 3.11, have been removed, both the instance and the static variants.
+Use `InvocationContext.getInterceptorBinding(Class)` and `InvocationContext.getInterceptorBindings(Class)` instead.
+Note that `getInterceptorBindings(Class)` returns a `Set`, while `findIterceptorBindings(...)` returned a `List`.
+
+== Quarkus REST
+
+=== Removed deprecated `MultipartFormDataOutput.getFormData()`
+
+The `MultipartFormDataOutput.getFormData()` method, deprecated since 3.13, has been removed.
+Use `getAllFormData()` instead, which returns all the parts registered with the same name, and not only the last one.
+
+== Redis Cache
+
+=== Removed deprecated `RedisCache.getDefaultValueType()`
+
+The `RedisCache.getDefaultValueType()` method, deprecated since 3.16, has been removed. There is no replacement.
+
 == OIDC
 
 === New custom JWT claim validator interface
@@ -148,6 +169,29 @@ To keep reporting it while the channel is disabled, enable it explicitly:
 ----
 quarkus.messaging.health."application-org.acme.MyConsumer#consume".enabled=true
 ----
+
+== Datasources
+
+=== Agroal metrics require Micrometer to be enabled
+
+When `quarkus.datasource.jdbc.metrics.enabled` is not set, Agroal collects metrics if `quarkus.datasource.metrics.enabled` is `true` and a metrics extension is present.
+A metrics extension is now only considered present if it is enabled, so with `quarkus.micrometer.enabled=false` Agroal metrics are no longer collected.
+Set `quarkus.datasource.jdbc.metrics.enabled=true` to keep collecting them.
+
+=== Removed deprecated datasource lookup methods
+
+The following methods, deprecated since 3.17, have been removed:
+
+[cols="1,1", options="header"]
+|===
+| Removed | Replacement
+
+| `DataSources.getActiveDataSourceNames()` | `AgroalDataSourceUtil.activeDataSourceNames()`
+| `DataSources.getDataSource(String)` | `AgroalDataSourceUtil.dataSourceInstance(String)`, or `AgroalDataSourceUtil.dataSourceIfActive(String)`. Call `ClientProxy.unwrap(...)` on the result if you need the unwrapped datasource.
+| `DataSources.isDataSourceCreated(String)` | None
+| `DataSourceSupport.getInactiveNames()` and `getInactiveOrHealthCheckExcludedNames()` | `AgroalDataSourceUtil.activeDataSourceNames()` or `ReactiveDataSourceUtil.activeDataSourceNames()`, and `DataSourceSupport.getHealthCheckExcludedNames()`
+| `DataSourceUtil.dataSourceInactive(String)` | None
+|===
 
 == Narayana JTA
 
@@ -263,6 +307,24 @@ Multi<Person> people() {
 }
 ----
 
+== Infinispan Client
+
+=== Removed deprecated caching annotations
+
+The `@CacheResult`, `@CacheInvalidate` and `@CacheInvalidateAll` annotations from the `io.quarkus.infinispan.client` package, deprecated since 3.11, have been removed.
+Add the `quarkus-infinispan-cache` extension and use the annotations from the `io.quarkus.cache` package instead:
+
+[source,java]
+----
+// Before
+import io.quarkus.infinispan.client.CacheResult;
+
+// After
+import io.quarkus.cache.CacheResult;
+----
+
+See the https://quarkus.io/guides/cache-infinispan-reference[Infinispan Cache guide] for more information.
+
 == Extension developers
 
 === Removed deprecated APIs
@@ -283,4 +345,19 @@ The following APIs have been removed:
 | `QuarkusProjectHelper.getExtensionCatalog(String)` | 2.1 | `QuarkusProjectHelper.getCatalogResolver().resolveExtensionCatalog(quarkusVersion)`
 | `QuarkusProjectHelper.getProject(Path, String)` and `getProject(Path, BuildTool, String)` | 2.1 | `QuarkusProjectHelper.getProject(Path, ExtensionCatalog, BuildTool)`, with the catalog resolved as above
 | `PersistenceUnitUtil.legacySingleExtensionInstanceForPersistenceUnit(...)` | 2.3 | `PersistenceUnitUtil.singleExtensionInstanceForPersistenceUnit(...)`
+| `IoUtils.readFile(Path)` | 3.12 | `Files.readString(path, StandardCharsets.UTF_8)`
+| `Capability.METRICS` | 3.9 | `Optional<MetricsCapabilityBuildItem>`. The build item is only produced when the metrics extension is enabled.
+| `AnnotationsTransformer` based constructors and methods of `AnnotationsTransformerBuildItem` (ArC and Quarkus REST), `RestClientAnnotationsTransformerBuildItem`, `BeanProcessor.Builder`, `EndpointIndexer.Builder` and `ResteasyReactiveDeploymentManager.ScanStep` | 3.12 | The `AnnotationTransformation` variants. Code passing an `AnnotationsTransformer` instance still compiles. A lambda needs to be converted to an `AnnotationTransformation`.
+| `DatabaseKindDialectBuildItem` constructors | 3.12 | `DatabaseKindDialectBuildItem.forCoreDialect(...)` for Hibernate ORM core dialects, or `forThirdPartyDialect(...)` for community and third-party dialects
+| `KubernetesInitContainerBuildItem` constructor | 3.18 | `KubernetesInitContainerBuildItem.create(...)` and the `with...(...)` methods
+| `AgroalConnectionConfigurer.disableSslSupport(String, AgroalDataSourceConfigurationSupplier)` | 3.18 | Implement `disableSslSupport(String, AgroalDataSourceConfigurationSupplier, Map<String, String>)`
+| `DataSourcesReactiveBuildTimeConfig` and `DataSourcesReactiveRuntimeConfig`: `defaultDataSource()`, `namedDataSources()` and `getDataSourceReactive...Config(String)` | 3.16 | `dataSources()`, which includes the default datasource
+| `ReactiveDatasourceHealthCheck.getPoolName(Bean)` | 3.16 | `ReactiveDataSourceUtil.dataSourceName(Bean)`
+| `UnconfiguredDataSourceFlywayContainer` | 3.17 | None, it was never instantiated by Quarkus.
+| `io.quarkus.hibernate.search.orm.elasticsearch.runtime.HibernateSearchConfigUtil` | 3.18 | `io.quarkus.hibernate.search.backend.elasticsearch.common.runtime.HibernateSearchConfigUtil`
+| `NonBlockingReturnTypeBuildItem` | 3.10 | A `MethodScannerBuildItem` with a `MethodScanner` whose `isMethodSignatureAsync(MethodInfo)` returns `true` for the return type
+| `UnwrappedExceptionBuildItem.getThrowableClass()` | 3.14 | `getThrowableClassName()`
+| `ResteasyReactiveResourceInfo.getActualDeclaringClassName()` and the matching constructor parameter | 3.13 | `ServerResourceMethod.getActualDeclaringClassName()`
+| `DevResourceLifecycleManager.config(ModulesConfiguration)` | 3.13 | Implement `config(ModulesConfiguration, ExtensionsCatalog)`, which is now abstract
+| `RepositorySupport.getOne(...)` and `getById(...)` | 3.13 | `RepositorySupport.getReferenceById(...)`. Spring Data repositories declaring `getOne` or `getById` keep working.
 |===
