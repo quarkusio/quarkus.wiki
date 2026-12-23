@@ -7,6 +7,21 @@ We highly recommend the use of https://quarkus.io/guides/update-quarkus[`quarkus
 Items marked below with :gear: :white_check_mark: are automatically handled by https://quarkus.io/guides/update-quarkus[`quarkus update`].
 ====
 
+== Maven
+
+=== Removed deprecated goals and parameters
+
+The following Maven plugin goals and parameters have been removed:
+
+[cols="2,1,3", options="header"]
+|===
+| Removed | Deprecated Since | Replacement
+
+| `prepare` goal | 1.8 | `generate-code`
+| `prepare-tests` goal | 1.8 | `generate-code-tests`
+| `skipOriginalJarRename` parameter of the `build` goal | 1.11 | None. Remove it from your configuration.
+|===
+
 == Gradle
 
 === Removed deprecated tasks
@@ -24,20 +39,175 @@ The following Gradle tasks have been removed:
 When native is enabled, the Gradle plugin now sets `quarkus.package.jar.enabled` to `false` by default, so `-Dquarkus.native.enabled=true` alone is enough to build a native executable.
 Setting `quarkus.package.jar.enabled=true` explicitly together with native still fails, because the Gradle plugin builds either a native executable or a JAR, not both.
 
-== Maven
+== Configuration
 
-=== Removed deprecated goals and parameters
+=== Passwords and secrets in configuration are now secret keys
 
-The following Maven plugin goals and parameters have been removed:
+Runtime configuration properties that hold passwords, keys or tokens are now declared as `io.smallrye.config.Secret` (see the list below). Build time properties are not affected.
+Quarkus extensions and values injected with `@ConfigProperty` keep working as before, but these properties are now handled as secret keys:
 
-[cols="2,1,3", options="header"]
-|===
-| Removed | Deprecated Since | Replacement
+* Reading them programmatically with `Config#getValue`, `Config#getOptionalValue` or `Config#getConfigValue` throws `java.lang.SecurityException: SRCFG00024: Not allowed to access secret key <name>`.
+* They are no longer returned by `Config#getPropertyNames()`.
+* A property that references one of them in an expression, for example `my.url=jdbc:postgresql://user:${quarkus.datasource.password}@host/db`, fails the same way when read programmatically. The exception names the referenced secret key, not the property being read.
+* The Dev UI configuration editor and the Dev console `config` command show their values as `\***`.
 
-| `prepare` goal | 1.8 | `generate-code`
-| `prepare-tests` goal | 1.8 | `generate-code-tests`
-| `skipOriginalJarRename` parameter of the `build` goal | 1.11 | None. Remove it from your configuration.
-|===
+If you must read a secret key programmatically, wrap the read in `io.smallrye.config.SecretKeys#doUnlocked`:
+
+[source,java]
+----
+String password = SecretKeys.doUnlocked(
+        () -> ConfigProvider.getConfig().getValue("quarkus.datasource.password", String.class));
+----
+
+If you inject the runtime config mapping interfaces of an extension, the converted members now return `Optional<Secret<String>>` (or `Secret<String>`) instead of `Optional<String>` (or `String`), for example `DataSourceRuntimeConfig#password()`, `VertxHttpConfig#encryptionKey()`, `CertificateConfig#keyStorePassword()`, `RedisClientConfig#password()`, `RestClientsConfig#trustStorePassword()` and the TLS registry `*StoreConfig#password()`.
+Call `Secret#get()` to get the value:
+
+[source,java]
+----
+// Before
+Optional<String> password = dataSourceRuntimeConfig.password();
+
+// After
+Optional<String> password = dataSourceRuntimeConfig.password().map(Secret::get);
+----
+
+See https://quarkus.io/version/main/guides/config-secrets#read-secret-keys[Read Secret Keys] for more information, and https://quarkus.io/version/main/guides/config-mappings#config-mapping-secrets[Secrets in config mappings] to declare secrets in your own config mappings.
+
+The following properties are affected, including their named (for example `quarkus.datasource."name".password`) and profile-specific (for example `%prod.quarkus.datasource.password`) variants:
+
+* datasource:
+** `quarkus.datasource.password`
+
+* elasticsearch-rest-client:
+** `quarkus.elasticsearch.api-key`
+** `quarkus.elasticsearch.password`
+
+* elytron-security-ldap:
+** `quarkus.security.ldap.dir-context.password`
+
+* elytron-security-oauth2:
+** `quarkus.oauth2.client-secret`
+
+* elytron-security-properties-file:
+** `quarkus.security.users.embedded.users."users"`
+
+* flyway:
+** `quarkus.flyway.password`
+
+* grpc:
+** `quarkus.grpc.clients."client-name".tls.key-certificate-jks.password`
+** `quarkus.grpc.clients."client-name".tls.key-certificate-p12.password`
+** `quarkus.grpc.clients."client-name".tls.trust-certificate-jks.password`
+** `quarkus.grpc.clients."client-name".tls.trust-certificate-p12.password`
+
+* hibernate-search-orm-elasticsearch:
+** `quarkus.hibernate-search-orm.elasticsearch.password`
+
+* hibernate-search-standalone-elasticsearch:
+** `quarkus.hibernate-search-standalone.elasticsearch.password`
+
+* infinispan-client:
+** `quarkus.infinispan-client."client-name".key-store-password`
+** `quarkus.infinispan-client."client-name".password`
+** `quarkus.infinispan-client."client-name".trust-store-password`
+** `quarkus.infinispan-client.key-store-password`
+** `quarkus.infinispan-client.password`
+** `quarkus.infinispan-client.trust-store-password`
+
+* kafka-streams:
+** `quarkus.kafka-streams.ssl.key.password`
+** `quarkus.kafka-streams.ssl.keystore.key`
+** `quarkus.kafka-streams.ssl.keystore.password`
+** `quarkus.kafka-streams.ssl.truststore.password`
+
+* keycloak-admin-client-common:
+** `quarkus.keycloak.admin-client.client-secret`
+** `quarkus.keycloak.admin-client.password`
+
+* kubernetes-client:
+** `quarkus.kubernetes-client.client-key-data`
+** `quarkus.kubernetes-client.client-key-passphrase`
+** `quarkus.kubernetes-client.password`
+** `quarkus.kubernetes-client.proxy-password`
+** `quarkus.kubernetes-client.token`
+
+* liquibase:
+** `quarkus.liquibase.password`
+
+* mailer:
+** `quarkus.mailer.dkim.private-key`
+** `quarkus.mailer.password`
+
+* mongodb-client:
+** `quarkus.mongodb.credentials.password`
+
+* opentelemetry:
+** `quarkus.otel.exporter.otlp.logs.proxy-options.password`
+** `quarkus.otel.exporter.otlp.metrics.proxy-options.password`
+** `quarkus.otel.exporter.otlp.proxy-options.password`
+** `quarkus.otel.exporter.otlp.traces.proxy-options.password`
+
+* proxy-registry:
+** `quarkus.proxy."named-proxy-configs".password`
+** `quarkus.proxy.password`
+
+* reactive-datasource:
+** `quarkus.datasource.reactive.key-certificate-jks.password`
+** `quarkus.datasource.reactive.key-certificate-pfx.password`
+** `quarkus.datasource.reactive.trust-certificate-jks.password`
+** `quarkus.datasource.reactive.trust-certificate-pfx.password`
+
+* redis-client:
+** `quarkus.redis.password`
+** `quarkus.redis.tls.key-certificate-jks.password`
+** `quarkus.redis.tls.key-certificate-pfx.password`
+** `quarkus.redis.tls.trust-certificate-jks.password`
+** `quarkus.redis.tls.trust-certificate-pfx.password`
+
+* rest-client-config:
+** `quarkus.rest-client."client".key-store-password`
+** `quarkus.rest-client."client".trust-store-password`
+** `quarkus.rest-client.key-store-password`
+** `quarkus.rest-client.trust-store-password`
+** `<client FQN or configKey>/mp-rest/keyStorePassword` (MicroProfile REST Client name)
+** `<client FQN or configKey>/mp-rest/trustStorePassword` (MicroProfile REST Client name)
+
+* rest-csrf:
+** `quarkus.rest-csrf.token-signature-key`
+
+* spring-cloud-config-client:
+** `quarkus.spring-cloud-config.key-password`
+** `quarkus.spring-cloud-config.key-store-password`
+** `quarkus.spring-cloud-config.password`
+** `quarkus.spring-cloud-config.trust-store-password`
+
+* ssh:
+** `quarkus.aesh.ssh.password`
+
+* tls-registry:
+** `quarkus.tls."tls-bucket-name".key-store.jks.alias-password`
+** `quarkus.tls."tls-bucket-name".key-store.jks.password`
+** `quarkus.tls."tls-bucket-name".key-store.p12.alias-password`
+** `quarkus.tls."tls-bucket-name".key-store.p12.password`
+** `quarkus.tls."tls-bucket-name".key-store.pem."key-certs".password`
+** `quarkus.tls."tls-bucket-name".trust-store.jks.password`
+** `quarkus.tls."tls-bucket-name".trust-store.p12.password`
+** `quarkus.tls.key-store.jks.alias-password`
+** `quarkus.tls.key-store.jks.password`
+** `quarkus.tls.key-store.p12.alias-password`
+** `quarkus.tls.key-store.p12.password`
+** `quarkus.tls.key-store.pem."key-certs".password`
+** `quarkus.tls.trust-store.jks.password`
+** `quarkus.tls.trust-store.p12.password`
+
+* vertx-http:
+** `quarkus.http.auth.session.encryption-key`
+** `quarkus.http.ssl.certificate.key-store-alias-password`
+** `quarkus.http.ssl.certificate.key-store-password`
+** `quarkus.http.ssl.certificate.trust-store-password`
+** `quarkus.management.ssl.certificate.key-store-alias-password`
+** `quarkus.management.ssl.certificate.key-store-password`
+** `quarkus.management.ssl.certificate.trust-store-password`
 
 == ArC
 
