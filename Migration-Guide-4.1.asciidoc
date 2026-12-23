@@ -54,6 +54,167 @@ Note that `getInterceptorBindings(Class)` returns a `Set`, while `findIterceptor
 The `MultipartFormDataOutput.getFormData()` method, deprecated since 3.13, has been removed.
 Use `getAllFormData()` instead, which returns all the parts registered with the same name, and not only the last one.
 
+== Datasources
+
+=== Agroal metrics require Micrometer to be enabled
+
+When `quarkus.datasource.jdbc.metrics.enabled` is not set, Agroal collects metrics if `quarkus.datasource.metrics.enabled` is `true` and a metrics extension is present.
+A metrics extension is now only considered present if it is enabled, so with `quarkus.micrometer.enabled=false` Agroal metrics are no longer collected.
+Set `quarkus.datasource.jdbc.metrics.enabled=true` to keep collecting them.
+
+=== Removed deprecated datasource lookup methods
+
+The following methods, deprecated since 3.17, have been removed:
+
+[cols="1,1", options="header"]
+|===
+| Removed | Replacement
+
+| `DataSources.getActiveDataSourceNames()` | `AgroalDataSourceUtil.activeDataSourceNames()`
+| `DataSources.getDataSource(String)` | `AgroalDataSourceUtil.dataSourceInstance(String)`, or `AgroalDataSourceUtil.dataSourceIfActive(String)`. Call `ClientProxy.unwrap(...)` on the result if you need the unwrapped datasource.
+| `DataSources.isDataSourceCreated(String)` | None
+| `DataSourceSupport.getInactiveNames()` and `getInactiveOrHealthCheckExcludedNames()` | `AgroalDataSourceUtil.activeDataSourceNames()` or `ReactiveDataSourceUtil.activeDataSourceNames()`, and `DataSourceSupport.getHealthCheckExcludedNames()`
+| `DataSourceUtil.dataSourceInactive(String)` | None
+|===
+
+== Hibernate ORM
+
+=== Multitenancy: `TenantResolver` and `TenantConnectionResolver` require `@PersistenceUnitExtension`
+
+`TenantResolver` and `TenantConnectionResolver` beans are now only picked up when qualified with `@PersistenceUnitExtension`.
+Beans without a qualifier, or qualified with `@PersistenceUnit("...")`, were still accepted with a deprecation warning since 2.3, and are now ignored:
+
+* An unqualified `TenantResolver` fails at runtime with `No instance of TenantResolver was found for persistence unit ...`.
+* An unqualified `TenantConnectionResolver` is silently replaced by the Quarkus-defined one, which resolves connections from the persistence unit datasource.
+
+[source,java]
+----
+// Before
+@RequestScoped
+public class CustomTenantResolver implements TenantResolver { ... }
+
+@PersistenceUnit("inventory")
+@RequestScoped
+public class InventoryTenantResolver implements TenantResolver { ... }
+
+// After
+@PersistenceUnitExtension
+@RequestScoped
+public class CustomTenantResolver implements TenantResolver { ... }
+
+@PersistenceUnitExtension("inventory")
+@RequestScoped
+public class InventoryTenantResolver implements TenantResolver { ... }
+----
+
+The `TenantConnectionResolver` beans defined by Quarkus are also qualified with `@PersistenceUnitExtension` now, instead of `@Default` for the default persistence unit, and `@Named` and `@PersistenceUnit` for named ones.
+
+== Narayana JTA
+
+=== Removed deprecated `QuarkusTransaction` methods and `RunOptions`
+
+The `QuarkusTransaction.run(...)`, `QuarkusTransaction.call(...)` and `QuarkusTransaction.runOptions()` methods, and the `RunOptions` class, deprecated since 2.16, have been removed.
+Use the transaction runners instead:
+
+[cols="1,1", options="header"]
+|===
+| Removed | Replacement
+
+| `QuarkusTransaction.run(task)` | `QuarkusTransaction.requiringNew().run(task)`
+| `QuarkusTransaction.call(task)` | `QuarkusTransaction.requiringNew().call(task)`
+| `QuarkusTransaction.run(options, task)` | `QuarkusTransaction.runner(semantics).run(task)`
+| `QuarkusTransaction.call(options, task)` | `QuarkusTransaction.runner(semantics).call(task)`
+| `QuarkusTransaction.runOptions()` | `QuarkusTransaction.requiringNew()`, `joiningExisting()`, `disallowingExisting()`, `suspendingExisting()` or `runner(TransactionSemantics)`
+| `RunOptions.Semantic` | `TransactionSemantics` (same constant names)
+| `RunOptions.ExceptionResult` | `TransactionExceptionResult` (same constant names)
+|===
+
+The `timeout(int)` and `exceptionHandler(...)` options are available on the runner. For example:
+
+[source,java]
+----
+// Before
+QuarkusTransaction.run(QuarkusTransaction.runOptions()
+        .semantic(RunOptions.Semantic.JOIN_EXISTING)
+        .timeout(10)
+        .exceptionHandler(e -> RunOptions.ExceptionResult.COMMIT),
+        () -> { ... });
+
+// After
+QuarkusTransaction.joiningExisting()
+        .timeout(10)
+        .exceptionHandler(e -> TransactionExceptionResult.COMMIT)
+        .run(() -> { ... });
+----
+
+== Hibernate Validator
+
+=== Removed deprecated `HibernateValidatorFactoryCustomizer`
+
+The `io.quarkus.hibernate.validator.HibernateValidatorFactoryCustomizer` interface, deprecated since 2.11, has been removed.
+Implement `io.quarkus.hibernate.validator.ValidatorFactoryCustomizer` instead. The `customize(BaseHibernateValidatorConfiguration<?>)` method is the same, so only the implemented interface needs to change.
+
+== Reactive Routes
+
+=== Removed deprecated `ReactiveRoutes` streaming methods
+
+The `ReactiveRoutes.asEventStream(...)`, `ReactiveRoutes.asJsonStream(...)` and `ReactiveRoutes.asJsonArray(...)` methods, deprecated since 2.6, have been removed.
+Return the `Multi` directly and set the `produces` attribute of `@Route` instead:
+
+[cols="1,1", options="header"]
+|===
+| Removed | Replacement
+
+| `ReactiveRoutes.asEventStream(multi)` | `@Route(produces = ReactiveRoutes.EVENT_STREAM)`
+| `ReactiveRoutes.asJsonStream(multi)` | `@Route(produces = ReactiveRoutes.ND_JSON)`
+| `ReactiveRoutes.asJsonArray(multi)` | `@Route(produces = ReactiveRoutes.APPLICATION_JSON)`
+|===
+
+For example:
+
+[source,java]
+----
+// Before
+@Route(path = "/people")
+Multi<Person> people() {
+    return ReactiveRoutes.asEventStream(Multi.createFrom().items(
+            new Person("superman", 1),
+            new Person("batman", 2)));
+}
+
+// After
+@Route(path = "/people", produces = ReactiveRoutes.EVENT_STREAM)
+Multi<Person> people() {
+    return Multi.createFrom().items(
+            new Person("superman", 1),
+            new Person("batman", 2));
+}
+----
+
+== Infinispan Client
+
+=== Removed deprecated caching annotations
+
+The `@CacheResult`, `@CacheInvalidate` and `@CacheInvalidateAll` annotations from the `io.quarkus.infinispan.client` package, deprecated since 3.11, have been removed.
+Add the `quarkus-infinispan-cache` extension and use the annotations from the `io.quarkus.cache` package instead:
+
+[source,java]
+----
+// Before
+import io.quarkus.infinispan.client.CacheResult;
+
+// After
+import io.quarkus.cache.CacheResult;
+----
+
+See the https://quarkus.io/guides/cache-infinispan-reference[Infinispan Cache guide] for more information.
+
+== Redis Cache
+
+=== Removed deprecated `RedisCache.getDefaultValueType()`
+
+The `RedisCache.getDefaultValueType()` method, deprecated since 3.16, has been removed. There is no replacement.
+
 == OIDC
 
 === New custom JWT claim validator interface
@@ -163,167 +324,6 @@ To keep reporting it while the channel is disabled, enable it explicitly:
 ----
 quarkus.messaging.health."application-org.acme.MyConsumer#consume".enabled=true
 ----
-
-== Datasources
-
-=== Agroal metrics require Micrometer to be enabled
-
-When `quarkus.datasource.jdbc.metrics.enabled` is not set, Agroal collects metrics if `quarkus.datasource.metrics.enabled` is `true` and a metrics extension is present.
-A metrics extension is now only considered present if it is enabled, so with `quarkus.micrometer.enabled=false` Agroal metrics are no longer collected.
-Set `quarkus.datasource.jdbc.metrics.enabled=true` to keep collecting them.
-
-=== Removed deprecated datasource lookup methods
-
-The following methods, deprecated since 3.17, have been removed:
-
-[cols="1,1", options="header"]
-|===
-| Removed | Replacement
-
-| `DataSources.getActiveDataSourceNames()` | `AgroalDataSourceUtil.activeDataSourceNames()`
-| `DataSources.getDataSource(String)` | `AgroalDataSourceUtil.dataSourceInstance(String)`, or `AgroalDataSourceUtil.dataSourceIfActive(String)`. Call `ClientProxy.unwrap(...)` on the result if you need the unwrapped datasource.
-| `DataSources.isDataSourceCreated(String)` | None
-| `DataSourceSupport.getInactiveNames()` and `getInactiveOrHealthCheckExcludedNames()` | `AgroalDataSourceUtil.activeDataSourceNames()` or `ReactiveDataSourceUtil.activeDataSourceNames()`, and `DataSourceSupport.getHealthCheckExcludedNames()`
-| `DataSourceUtil.dataSourceInactive(String)` | None
-|===
-
-== Narayana JTA
-
-=== Removed deprecated `QuarkusTransaction` methods and `RunOptions`
-
-The `QuarkusTransaction.run(...)`, `QuarkusTransaction.call(...)` and `QuarkusTransaction.runOptions()` methods, and the `RunOptions` class, deprecated since 2.16, have been removed.
-Use the transaction runners instead:
-
-[cols="1,1", options="header"]
-|===
-| Removed | Replacement
-
-| `QuarkusTransaction.run(task)` | `QuarkusTransaction.requiringNew().run(task)`
-| `QuarkusTransaction.call(task)` | `QuarkusTransaction.requiringNew().call(task)`
-| `QuarkusTransaction.run(options, task)` | `QuarkusTransaction.runner(semantics).run(task)`
-| `QuarkusTransaction.call(options, task)` | `QuarkusTransaction.runner(semantics).call(task)`
-| `QuarkusTransaction.runOptions()` | `QuarkusTransaction.requiringNew()`, `joiningExisting()`, `disallowingExisting()`, `suspendingExisting()` or `runner(TransactionSemantics)`
-| `RunOptions.Semantic` | `TransactionSemantics` (same constant names)
-| `RunOptions.ExceptionResult` | `TransactionExceptionResult` (same constant names)
-|===
-
-The `timeout(int)` and `exceptionHandler(...)` options are available on the runner. For example:
-
-[source,java]
-----
-// Before
-QuarkusTransaction.run(QuarkusTransaction.runOptions()
-        .semantic(RunOptions.Semantic.JOIN_EXISTING)
-        .timeout(10)
-        .exceptionHandler(e -> RunOptions.ExceptionResult.COMMIT),
-        () -> { ... });
-
-// After
-QuarkusTransaction.joiningExisting()
-        .timeout(10)
-        .exceptionHandler(e -> TransactionExceptionResult.COMMIT)
-        .run(() -> { ... });
-----
-
-== Hibernate ORM
-
-=== Multitenancy: `TenantResolver` and `TenantConnectionResolver` require `@PersistenceUnitExtension`
-
-`TenantResolver` and `TenantConnectionResolver` beans are now only picked up when qualified with `@PersistenceUnitExtension`.
-Beans without a qualifier, or qualified with `@PersistenceUnit("...")`, were still accepted with a deprecation warning since 2.3, and are now ignored:
-
-* An unqualified `TenantResolver` fails at runtime with `No instance of TenantResolver was found for persistence unit ...`.
-* An unqualified `TenantConnectionResolver` is silently replaced by the Quarkus-defined one, which resolves connections from the persistence unit datasource.
-
-[source,java]
-----
-// Before
-@RequestScoped
-public class CustomTenantResolver implements TenantResolver { ... }
-
-@PersistenceUnit("inventory")
-@RequestScoped
-public class InventoryTenantResolver implements TenantResolver { ... }
-
-// After
-@PersistenceUnitExtension
-@RequestScoped
-public class CustomTenantResolver implements TenantResolver { ... }
-
-@PersistenceUnitExtension("inventory")
-@RequestScoped
-public class InventoryTenantResolver implements TenantResolver { ... }
-----
-
-The `TenantConnectionResolver` beans defined by Quarkus are also qualified with `@PersistenceUnitExtension` now, instead of `@Default` for the default persistence unit, and `@Named` and `@PersistenceUnit` for named ones.
-
-== Hibernate Validator
-
-=== Removed deprecated `HibernateValidatorFactoryCustomizer`
-
-The `io.quarkus.hibernate.validator.HibernateValidatorFactoryCustomizer` interface, deprecated since 2.11, has been removed.
-Implement `io.quarkus.hibernate.validator.ValidatorFactoryCustomizer` instead. The `customize(BaseHibernateValidatorConfiguration<?>)` method is the same, so only the implemented interface needs to change.
-
-== Reactive Routes
-
-=== Removed deprecated `ReactiveRoutes` streaming methods
-
-The `ReactiveRoutes.asEventStream(...)`, `ReactiveRoutes.asJsonStream(...)` and `ReactiveRoutes.asJsonArray(...)` methods, deprecated since 2.6, have been removed.
-Return the `Multi` directly and set the `produces` attribute of `@Route` instead:
-
-[cols="1,1", options="header"]
-|===
-| Removed | Replacement
-
-| `ReactiveRoutes.asEventStream(multi)` | `@Route(produces = ReactiveRoutes.EVENT_STREAM)`
-| `ReactiveRoutes.asJsonStream(multi)` | `@Route(produces = ReactiveRoutes.ND_JSON)`
-| `ReactiveRoutes.asJsonArray(multi)` | `@Route(produces = ReactiveRoutes.APPLICATION_JSON)`
-|===
-
-For example:
-
-[source,java]
-----
-// Before
-@Route(path = "/people")
-Multi<Person> people() {
-    return ReactiveRoutes.asEventStream(Multi.createFrom().items(
-            new Person("superman", 1),
-            new Person("batman", 2)));
-}
-
-// After
-@Route(path = "/people", produces = ReactiveRoutes.EVENT_STREAM)
-Multi<Person> people() {
-    return Multi.createFrom().items(
-            new Person("superman", 1),
-            new Person("batman", 2));
-}
-----
-
-== Infinispan Client
-
-=== Removed deprecated caching annotations
-
-The `@CacheResult`, `@CacheInvalidate` and `@CacheInvalidateAll` annotations from the `io.quarkus.infinispan.client` package, deprecated since 3.11, have been removed.
-Add the `quarkus-infinispan-cache` extension and use the annotations from the `io.quarkus.cache` package instead:
-
-[source,java]
-----
-// Before
-import io.quarkus.infinispan.client.CacheResult;
-
-// After
-import io.quarkus.cache.CacheResult;
-----
-
-See the https://quarkus.io/guides/cache-infinispan-reference[Infinispan Cache guide] for more information.
-
-== Redis Cache
-
-=== Removed deprecated `RedisCache.getDefaultValueType()`
-
-The `RedisCache.getDefaultValueType()` method, deprecated since 3.16, has been removed. There is no replacement.
 
 == Extension developers
 
