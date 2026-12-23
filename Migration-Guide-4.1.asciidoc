@@ -54,12 +54,6 @@ Note that `getInterceptorBindings(Class)` returns a `Set`, while `findIterceptor
 The `MultipartFormDataOutput.getFormData()` method, deprecated since 3.13, has been removed.
 Use `getAllFormData()` instead, which returns all the parts registered with the same name, and not only the last one.
 
-== Redis Cache
-
-=== Removed deprecated `RedisCache.getDefaultValueType()`
-
-The `RedisCache.getDefaultValueType()` method, deprecated since 3.16, has been removed. There is no replacement.
-
 == OIDC
 
 === New custom JWT claim validator interface
@@ -324,6 +318,12 @@ import io.quarkus.cache.CacheResult;
 ----
 
 See the https://quarkus.io/guides/cache-infinispan-reference[Infinispan Cache guide] for more information.
+
+== Redis Cache
+
+=== Removed deprecated `RedisCache.getDefaultValueType()`
+
+The `RedisCache.getDefaultValueType()` method, deprecated since 3.16, has been removed. There is no replacement.
 
 == Extension developers
 
