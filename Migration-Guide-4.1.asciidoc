@@ -148,3 +148,66 @@ To keep reporting it while the channel is disabled, enable it explicitly:
 ----
 quarkus.messaging.health."application-org.acme.MyConsumer#consume".enabled=true
 ----
+
+== Narayana JTA
+
+=== Removed deprecated `QuarkusTransaction` methods and `RunOptions`
+
+The `QuarkusTransaction.run(...)`, `QuarkusTransaction.call(...)` and `QuarkusTransaction.runOptions()` methods, and the `RunOptions` class, deprecated since 2.16, have been removed.
+Use the transaction runners instead:
+
+[cols="1,1", options="header"]
+|===
+| Removed | Replacement
+
+| `QuarkusTransaction.run(task)` | `QuarkusTransaction.requiringNew().run(task)`
+| `QuarkusTransaction.call(task)` | `QuarkusTransaction.requiringNew().call(task)`
+| `QuarkusTransaction.run(options, task)` | `QuarkusTransaction.runner(semantics).run(task)`
+| `QuarkusTransaction.call(options, task)` | `QuarkusTransaction.runner(semantics).call(task)`
+| `QuarkusTransaction.runOptions()` | `QuarkusTransaction.requiringNew()`, `joiningExisting()`, `disallowingExisting()`, `suspendingExisting()` or `runner(TransactionSemantics)`
+| `RunOptions.Semantic` | `TransactionSemantics` (same constant names)
+| `RunOptions.ExceptionResult` | `TransactionExceptionResult` (same constant names)
+|===
+
+The `timeout(int)` and `exceptionHandler(...)` options are available on the runner. For example:
+
+[source,java]
+----
+// Before
+QuarkusTransaction.run(QuarkusTransaction.runOptions()
+        .semantic(RunOptions.Semantic.JOIN_EXISTING)
+        .timeout(10)
+        .exceptionHandler(e -> RunOptions.ExceptionResult.COMMIT),
+        () -> { ... });
+
+// After
+QuarkusTransaction.joiningExisting()
+        .timeout(10)
+        .exceptionHandler(e -> TransactionExceptionResult.COMMIT)
+        .run(() -> { ... });
+----
+
+== Hibernate Validator
+
+=== Removed deprecated `HibernateValidatorFactoryCustomizer`
+
+The `io.quarkus.hibernate.validator.HibernateValidatorFactoryCustomizer` interface, deprecated since 2.11, has been removed.
+Implement `io.quarkus.hibernate.validator.ValidatorFactoryCustomizer` instead. The `customize(BaseHibernateValidatorConfiguration<?>)` method is the same, so only the implemented interface needs to change.
+
+== Extension developers
+
+=== Removed deprecated APIs
+
+The following APIs have been removed:
+
+[cols="2,1,3", options="header"]
+|===
+| Removed | Deprecated Since | Replacement
+
+| `io.quarkus.maven.ArtifactCoords` | 2.11 | `io.quarkus.maven.dependency.ArtifactCoords`. Replace the constructors with `ArtifactCoords.jar(...)`, `ArtifactCoords.pom(...)`, `ArtifactCoords.of(...)` or `ArtifactCoords.fromString(...)`.
+| `io.quarkus.maven.ArtifactKey` | 2.11 | `io.quarkus.maven.dependency.ArtifactKey`. Replace the constructors with `ArtifactKey.of(...)`, `ArtifactKey.ga(...)` or `ArtifactKey.fromString(...)`. `new ArtifactKey(groupId, artifactId)` is `ArtifactKey.ga(groupId, artifactId)`, while `ArtifactKey.of(groupId, artifactId)` sets the type to `jar`.
+| `ArtifactDependency.of(String, String, String)` | 2.7 | `Dependency.of(groupId, artifactId, version)`
+| `org.jboss.resteasy.reactive.server.spi.RuntimeConfigurableServerRestHandler` | 2.14 | `GenericRuntimeConfigurableServerRestHandler<RuntimeConfiguration>`, with `getConfigurationClass()` returning `RuntimeConfiguration.class`
+| `io.quarkus.vertx.deployment.CopyVertxContextDataBuildItem` | 2.8 | None, it did nothing. Remove any references to it.
+| `io.quarkus.arc.deployment.RecorderBeanInitializedBuildItem` | 2.8 | None. Use `SyntheticBeanBuildItem` to initialize beans, instead of initializing them through a recorder.
+|===
