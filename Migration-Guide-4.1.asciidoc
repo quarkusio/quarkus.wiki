@@ -187,12 +187,81 @@ QuarkusTransaction.joiningExisting()
         .run(() -> { ... });
 ----
 
+== Hibernate ORM
+
+=== Multitenancy: `TenantResolver` and `TenantConnectionResolver` require `@PersistenceUnitExtension`
+
+`TenantResolver` and `TenantConnectionResolver` beans are now only picked up when qualified with `@PersistenceUnitExtension`.
+Beans without a qualifier, or qualified with `@PersistenceUnit("...")`, were still accepted with a deprecation warning since 2.3, and are now ignored:
+
+* An unqualified `TenantResolver` fails at runtime with `No instance of TenantResolver was found for persistence unit ...`.
+* An unqualified `TenantConnectionResolver` is silently replaced by the Quarkus-defined one, which resolves connections from the persistence unit datasource.
+
+[source,java]
+----
+// Before
+@RequestScoped
+public class CustomTenantResolver implements TenantResolver { ... }
+
+@PersistenceUnit("inventory")
+@RequestScoped
+public class InventoryTenantResolver implements TenantResolver { ... }
+
+// After
+@PersistenceUnitExtension
+@RequestScoped
+public class CustomTenantResolver implements TenantResolver { ... }
+
+@PersistenceUnitExtension("inventory")
+@RequestScoped
+public class InventoryTenantResolver implements TenantResolver { ... }
+----
+
+The `TenantConnectionResolver` beans defined by Quarkus are also qualified with `@PersistenceUnitExtension` now, instead of `@Default` for the default persistence unit, and `@Named` and `@PersistenceUnit` for named ones.
+
 == Hibernate Validator
 
 === Removed deprecated `HibernateValidatorFactoryCustomizer`
 
 The `io.quarkus.hibernate.validator.HibernateValidatorFactoryCustomizer` interface, deprecated since 2.11, has been removed.
 Implement `io.quarkus.hibernate.validator.ValidatorFactoryCustomizer` instead. The `customize(BaseHibernateValidatorConfiguration<?>)` method is the same, so only the implemented interface needs to change.
+
+== Reactive Routes
+
+=== Removed deprecated `ReactiveRoutes` streaming methods
+
+The `ReactiveRoutes.asEventStream(...)`, `ReactiveRoutes.asJsonStream(...)` and `ReactiveRoutes.asJsonArray(...)` methods, deprecated since 2.6, have been removed.
+Return the `Multi` directly and set the `produces` attribute of `@Route` instead:
+
+[cols="1,1", options="header"]
+|===
+| Removed | Replacement
+
+| `ReactiveRoutes.asEventStream(multi)` | `@Route(produces = ReactiveRoutes.EVENT_STREAM)`
+| `ReactiveRoutes.asJsonStream(multi)` | `@Route(produces = ReactiveRoutes.ND_JSON)`
+| `ReactiveRoutes.asJsonArray(multi)` | `@Route(produces = ReactiveRoutes.APPLICATION_JSON)`
+|===
+
+For example:
+
+[source,java]
+----
+// Before
+@Route(path = "/people")
+Multi<Person> people() {
+    return ReactiveRoutes.asEventStream(Multi.createFrom().items(
+            new Person("superman", 1),
+            new Person("batman", 2)));
+}
+
+// After
+@Route(path = "/people", produces = ReactiveRoutes.EVENT_STREAM)
+Multi<Person> people() {
+    return Multi.createFrom().items(
+            new Person("superman", 1),
+            new Person("batman", 2));
+}
+----
 
 == Extension developers
 
@@ -210,4 +279,8 @@ The following APIs have been removed:
 | `org.jboss.resteasy.reactive.server.spi.RuntimeConfigurableServerRestHandler` | 2.14 | `GenericRuntimeConfigurableServerRestHandler<RuntimeConfiguration>`, with `getConfigurationClass()` returning `RuntimeConfiguration.class`
 | `io.quarkus.vertx.deployment.CopyVertxContextDataBuildItem` | 2.8 | None, it did nothing. Remove any references to it.
 | `io.quarkus.arc.deployment.RecorderBeanInitializedBuildItem` | 2.8 | None. Use `SyntheticBeanBuildItem` to initialize beans, instead of initializing them through a recorder.
+| `Extensions.toCoords(Extension)` | 2.0 | `extension.getArtifact()`
+| `QuarkusProjectHelper.getExtensionCatalog(String)` | 2.1 | `QuarkusProjectHelper.getCatalogResolver().resolveExtensionCatalog(quarkusVersion)`
+| `QuarkusProjectHelper.getProject(Path, String)` and `getProject(Path, BuildTool, String)` | 2.1 | `QuarkusProjectHelper.getProject(Path, ExtensionCatalog, BuildTool)`, with the catalog resolved as above
+| `PersistenceUnitUtil.legacySingleExtensionInstanceForPersistenceUnit(...)` | 2.3 | `PersistenceUnitUtil.singleExtensionInstanceForPersistenceUnit(...)`
 |===
